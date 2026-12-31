@@ -287,7 +287,7 @@ export default function ServiceDetails({
       ],
       featuresBn: [
         'মডুলার ক্লিন কোড আর্কিটেকচার',
-        'আনলিমিটেড ডোমেইন ব্যবহার লাইসেন্স',
+        'আনলিমিটেড ডোমেইন সেটআপ সুবিধা',
         'রেস্ট এপিআই (REST API) ইন্টিগ্রেশন',
         'রিয়েল-টাইম পুশ নোটিফিকেশন'
       ],
@@ -789,7 +789,7 @@ export default function ServiceDetails({
                   </button>
 
                   <a 
-                    href={`https://wa.me/966570511931?text=Hello%20WebzoneBD%2C%20I%20am%20interested%20in%20${encodeURIComponent(service.title)}.`}
+                    href={`https://wa.me/8801864000005?text=Hello%20WebzoneBD%2C%20I%20am%20interested%20in%20${encodeURIComponent(service.title)}.`}
                     target="_blank"
                     rel="noreferrer"
                     className={`w-full py-2.5 px-4 rounded-xl border transition-colors text-xs font-black flex items-center justify-center gap-1.5 ${isDark ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20' : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}`}
@@ -973,7 +973,7 @@ export default function ServiceDetails({
                         { k: 'Server Engine', v: 'NodeJS Express compiled with Bun / PHP 8.2+ OOP' },
                         { k: 'UI Stack', v: 'React 19, Vite, Tailwind CSS v4' },
                         { k: 'Database Client', v: 'PostgreSQL or MySQL configured with Drizzle ORM' },
-                        { k: 'License Status', v: 'GPL 100% Open Source (Self-Owned Unlimited Resell)' },
+                        { k: 'Source Access', v: '100% Complete Source Code (Self-Hosted & Customizable)' },
                         { k: 'Setup Script', v: 'cPanel / Cloud Run Git Integration Auto-Deploy script included' },
                         { k: 'Core Audits', v: 'SQL Injection Proof, CSRF guards, Schema.org pre-indexed' },
                         { k: 'SSL & Domain', v: 'Free 1-Year SSL & High-Speed NVMe SSD Cloud Hosting' }
@@ -1383,7 +1383,7 @@ export default function ServiceDetails({
                     if (onOrderWhatsApp) {
                       onOrderWhatsApp(service.title, pricingTiers[activePackageTab].name);
                     } else {
-                      window.open(`https://wa.me/966570511931?text=Hello%20WebzoneBD%2C%20I%20want%20to%20order%20${encodeURIComponent(service.title)}%20-${pricingTiers[activePackageTab].name}`, '_blank');
+                      window.open(`https://wa.me/8801864000005?text=Hello%20WebzoneBD%2C%20I%20want%20to%20order%20${encodeURIComponent(service.title)}%20-${pricingTiers[activePackageTab].name}`, '_blank');
                     }
                   }}
                   className="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs uppercase tracking-wide rounded-xl flex items-center justify-center gap-1.5 transition-all text-center border border-emerald-500/20 active:scale-95 cursor-pointer"

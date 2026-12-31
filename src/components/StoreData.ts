@@ -88,9 +88,9 @@ export const defaultStoreCategories: StoreCategory[] = [
     name: "Digital Product Store",
     nameBn: "ডিজিটাল প্রোডাক্ট স্টোর",
     nameAr: "متجر المنتجات الرقمية",
-    description: "Sell license keys, digital files, and templates with self-checkout.",
-    descriptionBn: "ডিজিটাল লাইসেন্স কী ও ডাউনলোড ফাইল বিক্রির অটোমেটেড স্টোর।",
-    descriptionAr: "بيع وتوزيع برمجيات تراخيص الاستخدام والملفات مع الدفع التلقائي."
+    description: "Sell digital files, scripts, and templates with instant self-checkout.",
+    descriptionBn: "ডিজিটাল প্রোডাক্ট, স্ক্রিপ্ট ও ডাউনলোড ফাইল বিক্রির অটোমেটেড স্টোর।",
+    descriptionAr: "بيع وتوزيع الملفات الرقمية والقوالب والسكربتات مع الدفع التلقائي."
   },
   {
     id: "php-scripts",
@@ -237,6 +237,9 @@ export const getSeedProducts = (): Product[] => {
       const badgeList = ['Best Seller', 'Trending', 'New', 'Hot Deal', 'Featured', 'Verified'];
       const badge = badgeList[(Math.floor(stubPrice + i)) % badgeList.length];
 
+      const tierStep = Math.max(2, Math.round(stubPrice * 0.18));
+      const tierPrice = stubPrice + (i * tierStep);
+
       list.push({
         id: `prod-seed-${catId}-${indexStr}`,
         name: title,
@@ -244,8 +247,8 @@ export const getSeedProducts = (): Product[] => {
         nameAr: arabics[i],
         category: catId,
         subCategory: `${catId}-sub-${indexStr}`,
-        price: stubPrice + (i * 10),
-        discountPrice: isPromo ? Math.round((stubPrice + (i * 10)) * 0.7) : undefined,
+        price: tierPrice,
+        discountPrice: isPromo ? Math.round(tierPrice * 0.8) : undefined,
         rating: parseFloat((4.5 + (i * 0.2)).toFixed(2)),
         reviewsCount: reviews,
         downloadsCount: downloads,
@@ -299,7 +302,7 @@ export const getSeedProducts = (): Product[] => {
     ["Ready News Portal Website", "Ready E-Commerce Website", "Ready Digital Store Website"],
     ["রেডি নিউজ পোর্টাল ওয়েবসাইট", "রেডি ই-কমার্স ওয়েবসাইট", "রেডি ডিজিটাল স্টোর ওয়েবসাইট"],
     ["موقع إخباري جاهز للتدشين", "متجر إلكتروني جاهز بالكامل", "متجر منتجات رقمية جاهز للتفعيل"],
-    249,
+    59,
     ["Ready Website", "Live site", "Ready Portal"],
     ["photo-1542831371-29b0f74f9713", "photo-1557821552-17105176677c", "photo-1472851294608-062f824d29cc"]
   );
@@ -310,7 +313,7 @@ export const getSeedProducts = (): Product[] => {
     ["Premium Business Theme", "Agency Theme Pro", "Multipurpose Theme"],
     ["প্রিমিয়াম বিজনেস ওয়ার্ডপ্রেস থিম", "এজেন্সি থিম প্রো", "বহুমুখী মাল্টিপারপাস থিম"],
     ["قالب الأعمال التجاري ووردبريس", "قالب وكالة التصميم والتسويق", "القالب المتعدد الشامل"],
-    39,
+    12,
     ["WP Theme", "WordPress", "Elementor Theme"],
     ["photo-1517694712202-14dd9538aa97", "photo-1551434678-e076c223a692", "photo-1486312338219-ce68d2c6f44d"]
   );
@@ -321,7 +324,7 @@ export const getSeedProducts = (): Product[] => {
     ["SEO Toolkit Pro", "Security Shield Pro", "AI Content Generator"],
     ["এসইও টুলকিট প্রো প্লাগিন", "সিকিউরিটি শিল্ড প্রো", "এআই কনটেন্ট রাইটার প্লাগিন"],
     ["حزمة تحسين محركات البحث برو", "درع الأمن وبوابة الحماية القصوى", "مولد المحتوى الذكي ووردبريس"],
-    29,
+    9,
     ["Plugin", "WP Plugin", "Useful Tools"],
     ["photo-1516321318423-f06f85e504b3", "photo-1550751827-4bd374c3f58b", "photo-1677442136019-21780efad99a"]
   );
@@ -332,7 +335,7 @@ export const getSeedProducts = (): Product[] => {
     ["News Portal Pro", "Newspaper Website Bundle", "Auto News Publishing System"],
     ["নিউজ পোর্টাল প্রো পিএইচপি", "নিউজপেপার ওয়েবসাইট কম্বো", "অটো নিউজ পাবলিশিং সিস্টেম"],
     ["نظام بورتال الأخبار الاحترافي", "حزمة الصحف والمجلات المتكاملة", "نشر أخبار قوقل التلقائي ديسكভার"],
-    99,
+    39,
     ["News script", "Mag", "Portal"],
     ["photo-1504711434969-e33886168f5c", "photo-1526470608268-f674ce90ebd4", "photo-1451187580459-43490279c0fa"]
   );
@@ -343,7 +346,7 @@ export const getSeedProducts = (): Product[] => {
     ["Premium WooCommerce Solution", "Multi-Vendor Marketplace", "Shopify Custom OS Hub"],
     ["প্রিমিয়াম উকমার্স সলিউশন", "ডায়নামিক মাল্টি-ভেন্ডর মার্কেটপ্লেস", "শপিফাই কাস্টম ওএস ওয়ান-ক্লিক"],
     ["باقة ووكومرس المتكاملة للمبيعات", "سوق التجار المتكامل ومتعدد البائعين", "موقع شوبيفاي المخصص بأحدث هيكل"],
-    129,
+    49,
     ["WooCommerce", "Cart", "E-com"],
     ["photo-1557821552-17105176677c", "photo-1522202176988-66273c2fd55f", "photo-1511512578047-dfb367046420"]
   );
@@ -354,7 +357,7 @@ export const getSeedProducts = (): Product[] => {
     ["Ready Microjob Website", "WorkupJob Clone", "Freelance Marketplace Solution"],
     ["তৈরি স্পেশাল মাইক্রোজব সাইট", "ওয়ার্কআপজব ক্লোন স্ক্রিপ্ট", "ফ্রিল্যান্স মার্কেটপ্লেস পোর্টাল"],
     ["موقع تشغيل المائكرو جوب للأعمال", "برمجية مستنسخة من وورك اب جوب", "حلول بوابات التوظيف والعمل الحر"],
-    149,
+    55,
     ["Microjob", "WorkupJob", "Freelance"],
     ["photo-1515378791036-0648a3ef77b2", "photo-1522071820081-009f0129c71c", "photo-1507537297725-24a1c029d3ca"]
   );
@@ -365,7 +368,7 @@ export const getSeedProducts = (): Product[] => {
     ["SMM Panel Website", "Social Media Marketing Platform", "Reseller SMM Panel"],
     ["ইন্সট্যান্ট এসএমএম প্যানেল ওয়েবসাইট", "সোশ্যাল মিডিয়া মার্কেটিং স্ক্রিপ্ট", "রিসেলার এসএমএম এপিআই প্যানেল"],
     ["موقع لوحة SMM الجاهز للربط", "منصة متطورة لتسويق حسابات التواصل", "لوحات SMM مخصصة للموزعين والمتاجر"],
-    49,
+    24,
     ["SMM Panel", "API Panel", "Social Provider"],
     ["photo-1611162617213-7d7a39e9b1d7", "photo-1611162616305-c69b3fa7fbe0", "photo-1432821596592-e2c18b78144f"]
   );
@@ -373,11 +376,11 @@ export const getSeedProducts = (): Product[] => {
   // 8. Digital Product Store
   createDemoItems(
     "digital-product-store",
-    ["Theme Marketplace", "Digital Download Store", "License Management Platform"],
-    ["থিম এবং ফাইল সেলিং মার্কেটপ্লেস", "ডিজিটাল ডাউনলোড স্টোর স্ক্রিপ্ট", "লাইসেন্স ও অ্যাক্টিভেশন ম্যানেজমেন্ট"],
-    ["سوق لبيع القوالب والملفات الرقمية", "متجر التحميل المباشر للمنتجات", "نظام توزيع تراخيص ومفاتيح البرامج"],
-    89,
-    ["Envato Clone", "Downloads Store", "License key"],
+    ["Theme Marketplace", "Digital Download Store", "Digital Asset Platform"],
+    ["থিম এবং ফাইল সেলিং মার্কেটপ্লেস", "ডিজিটাল ডাউনলোড স্টোর স্ক্রিপ্ট", "ডিজিটাল প্রোডাক্ট ডেলিভারি প্ল্যাটফর্ম"],
+    ["سوق لبيع القوالب والملفات الرقمية", "متجر التحميل المباشر للمنتجات", "نظام توزيع وإدارة الملفات الرقمية"],
+    34,
+    ["Envato Clone", "Downloads Store", "Digital delivery"],
     ["photo-1523275335684-37898b6baf30", "photo-1593642532400-2682810df593", "photo-1454165804606-c3d57bc86b40"]
   );
 
@@ -387,7 +390,7 @@ export const getSeedProducts = (): Product[] => {
     ["Microjob Script", "Betting Script", "SMM Panel Script"],
     ["প্রফেশনাল মাইক্রোজব পিএইচপি স্ক্রিপ্ট", "বেটিং এবং গেমিং কাস্টম স্ক্রিপ্ট", "এডভান্স এসএমএম প্যানেল স্ক্রিপ্ট"],
     ["سكربت العمل المصغر PHP نظيف", "سكربت ألعاب التوقع والتداول", "مجموعة سكربت SMM المدفوعة الجاهزة"],
-    49,
+    22,
     ["PHP", "Web utility", "Pure scripts"],
     ["photo-1542831371-29b0f74f9713", "photo-1531403009284-440f080d1e12", "photo-1550751827-4bd374c3f58b"]
   );
@@ -398,7 +401,7 @@ export const getSeedProducts = (): Product[] => {
     ["School ERP", "Business CRM", "Inventory ERP"],
     ["স্মার্ট স্কুল ইআরপি সফটওয়্যার", "অটোমেটেড বিজনেস সিআরএম পোর্টাল", "ইনভেন্টরি অ্যান্ড একাউন্টস ইআরপি"],
     ["نظام المدرسة المتكامل التعليمي ERP", "برنامج CRM المخصص لإدارة العملاء", "إدارة المخازن النقدية والحسابات ERP"],
-    199,
+    69,
     ["School ERP", "CRM", "Inventory System"],
     ["photo-1507238691740-187a5b1d37b8", "photo-1552581230-c01bc0d48453", "photo-1586528116311-ad8dd3c8310d"]
   );
@@ -409,7 +412,7 @@ export const getSeedProducts = (): Product[] => {
     ["News App Source Code", "E-Commerce App", "Delivery App"],
     ["নিউজ মোবাইল অ্যাপস সোর্স কোড", "ই-কমার্স ফ্লাটার মোবাইল অ্যাপ", "হোম ডেলিভারি সম্পূর্ণ অ্যাপ সোর্স"],
     ["كود تطبيق الأخبار فلاتر متجاوب", "تطبيق المتجر الإلكتروني للآيفون", "تطبيق خدمات الشحن والتوصيل المتكامل"],
-    119,
+    49,
     ["Flutter", "React Native", "Android source"],
     ["photo-1512941937669-90a1b58e7e9c", "photo-1555421689-491a97ff2040", "photo-1526738549149-8e07eca6c147"]
   );
@@ -420,7 +423,7 @@ export const getSeedProducts = (): Product[] => {
     ["SSLCommerz Integration", "bKash Payment Module", "Nagad Payment Gateway"],
     ["এসএসএলকমার্জ অটোমেটেড প্লাগইন", "বিকাশ ইনস্ট্যান্ট পেমেন্ট রিসিভার", "নগদ পেমেন্ট গেটওয়ে মডিউল"],
     ["بوابة دفع اس اس ال كوميرز", "وحدة دفع بيكاش المفعلة بالكامل", "موديول سداد نقاد للمبيعات السريعة"],
-    29,
+    10,
     ["Payments bKash", "SSLCommerz", "Payment modules"],
     ["photo-1559526324-4b87b5e36e44", "photo-1563013544-824ae1d704d3", "photo-1556742049-0cfed4f6a45d"]
   );
@@ -431,7 +434,7 @@ export const getSeedProducts = (): Product[] => {
     ["Dollar Exchange Platform", "Currency Trading Website", "Dollar Marketplace Script"],
     ["ডলার বাই সেল এক্সচেঞ্জ প্ল্যাটফর্ম", "কারেন্সি ট্রেডিং রিয়েলটাইম সাইট", "ডলার কেনাবেচা করার ডাইনামিক স্ক্রিপ্ট"],
     ["منصة تبادل وسداد الدولار الرقمية", "موقع تداول العملات ريت حقيقي", "سكربت تبادل أرصدة بنوك إلكترونية"],
-    159,
+    49,
     ["Currency exchanger", "Exchange", "Dollar buy-sell"],
     ["photo-1621416894569-0f39ed31d247", "photo-1590283603385-17ffb3a7f29f", "photo-1611974789855-9c2a0a7236a3"]
   );
@@ -442,7 +445,7 @@ export const getSeedProducts = (): Product[] => {
     ["Premium News Blogger Theme", "Portfolio Minimal Blogger", "AdSense Optimized Blogger"],
     ["প্রিমিয়াম নিউজ ব্লগার টেমপ্লেট", "পোর্টফোলিও মিনিমাল ব্লগার থিম", "অ্যাডসেন্স অপ্টিমাইজড সেরা ব্লগার থিম"],
     ["قالب بلوجر الإخباري ذو المظهر الأنيق", "قالب السيرة الذاتية البسيط بلوقر", "قالب بلوجر مهيأ بالكامل لادسنس"],
-    12,
+    6,
     ["Blogger theme", "Blogspot XML", "Instant load"],
     ["photo-1499750310107-5fef28a66643", "photo-1488190211105-8b0e65b80b4e", "photo-1457369804613-52c61a468e7d"]
   );
@@ -453,7 +456,7 @@ export const getSeedProducts = (): Product[] => {
     ["Multi-tenant SaaS CRM", "AI Chat Agency SaaS", "Project Management Grid"],
     ["মাল্টি-ট্যানেন্ট সাস ইআরএম সফটওয়্যার", "এআই চ্যাট এজেন্সি সাস প্ল্যাটফর্ম", "প্রজেক্ট ম্যানেজমেন্ট গ্রিড সফটওয়্যার"],
     ["برنامج CRM متعدد المستأجرين سحابي", "أكاديمية الذكاء الاصطناعي SaaS", "جدولة وإدارة مشاريع الفريق SaaS"],
-    189,
+    65,
     ["SaaS CRM", "Multi tenant", "AI Application"],
     ["photo-1551434678-e076c223a692", "photo-1618005182384-a83a8bd57fbe", "photo-1507238691740-187a5b1d37b8"]
   );
@@ -464,7 +467,7 @@ export const getSeedProducts = (): Product[] => {
     ["Creative Agency Portal", "Marketing Agency Web", "Digital Brand Showcase"],
     ["ক্রিয়েটিভ এজেন্সি ইনফো পোর্টাল", "নিউজ জেনারেশন মার্কেটিং ওয়েবসাইট", "ডিজিটাল ব্র্যান্ড কাস্টম শোকেস"],
     ["موقع وكالة التصميم والإبداع الرقمي", "صفحة الهبوط لوكالات التسويق الالكتروني", "منصة عرض الهويات وبناء العلامات"],
-    59,
+    25,
     ["Agency Web", "Creative", "Bootstrap"],
     ["photo-1454165804606-c3d57bc86b40", "photo-1542744173-8e0856c166d5", "photo-1517245386807-bb43f82c33c4"]
   );
@@ -475,7 +478,7 @@ export const getSeedProducts = (): Product[] => {
     ["Corporate Business Hub", "Consulting Pro Website", "Startup Launchpage"],
     ["কর্পোরেট বিজনেস হাব ওয়েবসাইট", "কনসাল্টিং প্রফেশনাল ওয়েবসাইট", "স্টার্টআপ লঞ্চপ্যাড ল্যান্ডিং পেজ"],
     ["موقع الشركات والمجموعات القابضة", "موقع استشارات النظم والحلول", "موقع التعريف للشركات الناشئة ستارت اب"],
-    59,
+    25,
     ["Corporate", "Business", "Startup Page"],
     ["photo-1486406146926-c627a92ad1ab", "photo-1491975474562-1f4e30bc9468", "photo-1551836022-d5d88e9218df"]
   );
@@ -486,7 +489,7 @@ export const getSeedProducts = (): Product[] => {
     ["Designer Creative Portfolio", "Developer Portfolio Pro", "Photography Gallery Studio"],
     ["আকর্ষণীয় ডিজাইনার ক্রিয়েটিভ পোর্টফোলিও", "প্রফেশনাল ডেভেলপার পোর্টফোলিও", "ফটোগ্রাফি গ্যালারি ডিজিটাল স্টুডিও"],
     ["معرض أعمال المصممين والمطورين ثلاثي", "ملف أعمال المطور الاحترافي المرموز", "معرض صور استوديو فوتوغرافي متفاعل"],
-    49,
+    18,
     ["Portfolio", "My site", "Tailwind site"],
     ["photo-1507679799987-c73779587ccf", "photo-1517694712202-14dd9538aa97", "photo-1452587925148-ce544e77e70d"]
   );
@@ -497,7 +500,7 @@ export const getSeedProducts = (): Product[] => {
     ["College Dynamic Portal", "Online Course LMS", "School Classic Site"],
     ["কলেজ ডায়নামিক ইনফো পোর্টাল", "অনলাইন লার্নিং ম্যানেজমেন্ট এলএমএস", "স্কুল ক্লাসিক রেসপন্সিভ ওয়েবসাইট"],
     ["موقع الكليات والمعاهد الديناميكي", "منصة لبيع الدورات نظام LMS ذكي", "موقع المدارس والاقسام الابتدائية الكلاسيكي"],
-    99,
+    42,
     ["School web", "LMS", "Course sales"],
     ["photo-1523050854058-8df90110c9f1", "photo-1516321318423-f06f85e504b3", "photo-1503676260728-1c00da094a0b"]
   );
@@ -508,7 +511,7 @@ export const getSeedProducts = (): Product[] => {
     ["Hosting Website", "WHMCS Setup", "Domain Reseller Website"],
     ["প্রফেশনাল হোস্টিং ও ডোমেইন ওয়েবসাইট", "ডব্লিউএইচএমসিএস সম্পূর্ণ সেটআপ গাইড", "ডোমেইন রিসেলার অটোমেটেড ওয়েবসাইট"],
     ["موقع خدمات الاستضافة جاهز كليا", "تثبيت وإعداد بوابة WHMCS سداد تلقائي", "موقع الموزعين لبيع النطاقات وسجلات قوقل"],
-    119,
+    45,
     ["Hosting", "WHMCS", "Domain shop"],
     ["photo-1558494949-ef010cbdcc31", "photo-1563986768609-322da13575f3", "photo-1551836022-b5d88e9218df"]
   );

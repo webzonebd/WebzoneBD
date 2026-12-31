@@ -45,6 +45,7 @@ import {
   Cell as RechartCell
 } from 'recharts';
 import { motion, AnimatePresence } from 'motion/react';
+import { downloadInvoicePdf, printInvoicePdf } from '../utils/generateInvoicePdf';
 
 interface PermissionSet {
   manage_products: boolean;
@@ -1118,7 +1119,7 @@ export default function AdminPanel({
         leadsList.push({
           id: data.id || docSnapshot.id,
           name: data.name || 'Anonymous Lead',
-          phone: data.whatsapp || data.phone || '+966570511931',
+          phone: data.whatsapp || data.phone || '+8801864000005',
           service: data.service || 'Custom Service Solution',
           budget: data.budget ? (data.budget.includes('$') ? data.budget : `$${data.budget}`) : '$150',
           date: (data.createdAt || '').split('T')[0] || '2026-06-24',
@@ -2372,7 +2373,7 @@ export default function AdminPanel({
       doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
       doc.text('Dhaka Office: House 4, Block F, Banani Road, Dhaka 1213', 15, 63);
       doc.text('Saudi Arabia Online Node Support Hub', 15, 67);
-      doc.text('Contact WhatsApp: +966-570511931', 15, 71);
+      doc.text('Contact WhatsApp: +8801864000005', 15, 71);
       doc.text('Email: support@webzonebd.com', 15, 75);
 
       // Client details
@@ -7557,6 +7558,166 @@ export default function AdminPanel({
           </main>
         </div>
       </div>
+
+      {/* OFFICIAL COMMERCIAL INVOICE PREVIEW & GENERATE MODAL */}
+      <AnimatePresence>
+        {selectedOrderForInvoiceModal && (
+          <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4 overflow-y-auto bg-black/60 backdrop-blur-sm">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 15 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 15 }}
+              transition={{ duration: 0.2 }}
+              className={`relative w-full max-w-3xl rounded-3xl shadow-2xl border overflow-hidden flex flex-col text-left ${
+                isDark ? 'bg-[#0f172a] border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
+              }`}
+            >
+              {/* Header banner */}
+              <div className="p-6 border-b border-slate-100 dark:border-slate-800 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white flex items-center justify-between">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black tracking-widest uppercase bg-white/20 text-white">
+                      Official Invoice Document
+                    </span>
+                    <span className="text-xs font-mono font-bold opacity-80">
+                      #{getOrderSerial(selectedOrderForInvoiceModal.id)}
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-black mt-1">Commercial Invoice & Payment Receipt</h3>
+                </div>
+                <button
+                  onClick={() => setSelectedOrderForInvoiceModal(null)}
+                  className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition cursor-pointer"
+                  aria-label="Close"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Invoice Body with Order & Transaction Details */}
+              <div className="p-6 space-y-6 max-h-[75vh] overflow-y-auto text-xs">
+                {/* Meta Summary Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-slate-150 dark:border-slate-800">
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Billed To (Customer)</span>
+                    <p className="text-sm font-black text-slate-800 dark:text-slate-150">{selectedOrderForInvoiceModal.customerName || 'Direct Customer'}</p>
+                    <p className="text-slate-500 font-mono mt-0.5">{selectedOrderForInvoiceModal.customerEmail || 'billing@customer.com'}</p>
+                    {selectedOrderForInvoiceModal.customerPhone && (
+                      <p className="text-slate-500 font-mono text-[11px] mt-0.5">📞 {selectedOrderForInvoiceModal.customerPhone}</p>
+                    )}
+                    {selectedOrderForInvoiceModal.companyName && (
+                      <p className="text-slate-500 text-[11px] mt-0.5">🏢 {selectedOrderForInvoiceModal.companyName}</p>
+                    )}
+                  </div>
+                  <div className="sm:text-right space-y-1 font-mono">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1 font-sans">Invoice Meta</span>
+                    <p><span className="text-slate-400">Order ID:</span> <strong className="text-indigo-600 dark:text-cyan-400">{selectedOrderForInvoiceModal.id}</strong></p>
+                    <p><span className="text-slate-400">Date Issued:</span> <span>{selectedOrderForInvoiceModal.date || new Date().toISOString().slice(0, 10)}</span></p>
+                    <p><span className="text-slate-400">Order Status:</span> <span className="capitalize font-bold text-emerald-500">{selectedOrderForInvoiceModal.status || 'completed'}</span></p>
+                  </div>
+                </div>
+
+                {/* Transaction Details Card */}
+                <div className="p-4 rounded-2xl bg-slate-900 text-slate-300 border border-slate-800 space-y-3 font-mono">
+                  <div className="flex items-center justify-between pb-2 border-b border-slate-800">
+                    <div className="flex items-center gap-2">
+                      <CreditCard className="w-4 h-4 text-cyan-400" />
+                      <span className="font-sans font-black text-white text-xs uppercase tracking-wider">Transaction Details</span>
+                    </div>
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                      ✓ {selectedOrderForInvoiceModal.paymentStatus?.toUpperCase() || 'PAID'}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px]">
+                    <div>
+                      <span className="text-slate-500 text-[10px] block">TRANSACTION ID / HASH</span>
+                      <span className="font-bold text-white break-all">{selectedOrderForInvoiceModal.transactionId || `TXN-WZ-${selectedOrderForInvoiceModal.id}`}</span>
+                    </div>
+                    <div>
+                      <span className="text-slate-500 text-[10px] block">PAYMENT GATEWAY</span>
+                      <span className="font-bold text-white">{selectedOrderForInvoiceModal.paymentMethod || 'bKash Merchant Pay'}</span>
+                    </div>
+                    <div>
+                      <span className="text-slate-500 text-[10px] block">SETTLEMENT CURRENCY</span>
+                      <span className="font-bold text-white">USD ($) / Auto-Converted</span>
+                    </div>
+                    <div>
+                      <span className="text-slate-500 text-[10px] block">VERIFICATION PROTOCOL</span>
+                      <span className="text-cyan-300 font-bold flex items-center gap-1">
+                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Webzone Certified Authentic
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Itemized Table */}
+                <div className="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="bg-slate-100 dark:bg-slate-800/60 font-bold text-slate-500 dark:text-slate-400 text-[11px]">
+                        <th className="p-3">Item Description</th>
+                        <th className="p-3 text-center">Qty</th>
+                        <th className="p-3 text-right">Price</th>
+                        <th className="p-3 text-right">Total</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100 dark:divide-slate-800/40">
+                      <tr>
+                        <td className="p-3">
+                          <p className="font-bold text-slate-800 dark:text-slate-200">{selectedOrderForInvoiceModal.itemTitle}</p>
+                          <span className="text-[10px] text-slate-400 font-mono">Digital License & Cloud Delivery</span>
+                        </td>
+                        <td className="p-3 text-center font-mono">1</td>
+                        <td className="p-3 text-right font-mono">{formatPrice(selectedOrderForInvoiceModal.price)}</td>
+                        <td className="p-3 text-right font-mono font-bold">{formatPrice(selectedOrderForInvoiceModal.price)}</td>
+                      </tr>
+                    </tbody>
+                    <tfoot>
+                      <tr className="bg-slate-50 dark:bg-slate-900/60 font-mono text-[11px]">
+                        <td colSpan={3} className="p-3 text-right font-bold text-slate-500">Grand Total Net Paid:</td>
+                        <td className="p-3 text-right font-black text-sm text-indigo-600 dark:text-cyan-400">
+                          {formatPrice(selectedOrderForInvoiceModal.price)}
+                        </td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+              </div>
+
+              {/* Modal Footer with Generate Invoice PDF & Print buttons */}
+              <div className="p-5 border-t border-slate-150 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex flex-col sm:flex-row items-center justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={() => setSelectedOrderForInvoiceModal(null)}
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-250 dark:border-slate-700 font-bold text-slate-600 dark:text-slate-350 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer text-xs"
+                >
+                  Close
+                </button>
+                <button
+                  type="button"
+                  onClick={() => printInvoicePdf(selectedOrderForInvoiceModal, formatPrice(selectedOrderForInvoiceModal.price))}
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-slate-250 dark:border-slate-700 bg-white dark:bg-slate-800 font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition cursor-pointer text-xs flex items-center justify-center gap-1.5"
+                >
+                  <Printer className="w-3.5 h-3.5 text-indigo-500 dark:text-cyan-400" />
+                  <span>Print Invoice</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    downloadInvoicePdf(selectedOrderForInvoiceModal, formatPrice(selectedOrderForInvoiceModal.price));
+                    triggerToast(`📄 Printable Invoice PDF generated for #${selectedOrderForInvoiceModal.id}!`);
+                  }}
+                  className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black transition cursor-pointer text-xs flex items-center justify-center gap-2 shadow-lg shadow-blue-500/25"
+                >
+                  <FileText className="w-4 h-4" />
+                  <span>Generate Invoice (PDF)</span>
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

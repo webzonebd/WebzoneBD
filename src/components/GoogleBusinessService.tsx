@@ -164,7 +164,7 @@ export default function GoogleBusinessService({
   };
 
   const handleConsultation = () => {
-    const waLink = "https://wa.me/966570511931?text=Hi%20WebzoneBD,%20I%20want%20to%20order%20the%20Google%20Business%20Profile%20Setup%20Service.";
+    const waLink = "https://wa.me/8801864000005?text=Hi%20WebzoneBD,%20I%20want%20to%20order%20the%20Google%20Business%20Profile%20Setup%20Service.";
     window.open(waLink, '_blank');
   };
 

@@ -575,7 +575,7 @@ export default function AuthPopup({
             name: socialName,
             username: socialUsername,
             email: socialEmail,
-            phone: '+966570511931',
+            phone: '+8801864000005',
             role: 'customer' as UserRole,
             password: 'socialpassword',
             avatar: socialAvatar,
@@ -1477,7 +1477,7 @@ export default function AuthPopup({
                     <div className="pt-2 text-[10px] space-y-0.5 text-slate-500 dark:text-slate-450">
                       <p>Website: <a href="https://www.webzonebd.com" className="text-cyan-500">https://www.webzonebd.com</a></p>
                       <p>Email: info@webzonebd.com</p>
-                      <p>WhatsApp: +966 570511931</p>
+                      <p>WhatsApp: +8801864000005</p>
                     </div>
 
                     <div className="pt-3 border-t border-slate-100 dark:border-slate-850 font-sans text-[10px]">

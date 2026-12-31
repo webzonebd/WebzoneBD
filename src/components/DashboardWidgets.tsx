@@ -1644,7 +1644,7 @@ export const DashboardWidgets: React.FC<DashboardWidgetsProps> = ({
               </div>
               
               <div className="mt-4 z-10">
-                <p className="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-none bg-clip-text text-transparent bg-gradient-to-r from-emerald-500 to-teal-600 dark:from-white dark:to-slate-100 font-mono">
+                <p className="inline-block text-xl sm:text-2xl font-extrabold tracking-tight leading-tight bg-clip-text text-transparent bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-300 dark:to-cyan-300 font-mono">
                   {formatPrice(effectiveTotalSpent)}
                 </p>
                 <span className="text-[9px] sm:text-[10px] font-semibold text-slate-400 dark:text-slate-500 mt-1 block">
@@ -1672,7 +1672,7 @@ export const DashboardWidgets: React.FC<DashboardWidgetsProps> = ({
               </div>
               
               <div className="mt-4 z-10">
-                <p className="text-2.5xl sm:text-3xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-none bg-clip-text text-transparent bg-gradient-to-r from-amber-500 to-orange-600 dark:from-white dark:to-slate-100 font-mono">
+                <p className="inline-block text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight bg-clip-text text-transparent bg-gradient-to-r from-amber-600 to-orange-600 dark:from-amber-300 dark:to-orange-300 font-mono">
                   {activeTicketsCount}
                 </p>
                 <span className="text-[9px] sm:text-[10px] font-semibold text-slate-400 dark:text-slate-500 mt-1 block">
@@ -1703,7 +1703,7 @@ export const DashboardWidgets: React.FC<DashboardWidgetsProps> = ({
               </div>
               
               <div className="mt-4 z-10">
-                <p className="text-2.5xl sm:text-3xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-none bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-purple-600 dark:from-white dark:to-slate-100">
+                <p className="inline-block text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-300 dark:to-violet-300">
                   {services.length}
                 </p>
                 <span className="text-[9px] sm:text-[10px] font-semibold text-slate-400 dark:text-slate-500 mt-1 block">
@@ -1732,7 +1732,7 @@ export const DashboardWidgets: React.FC<DashboardWidgetsProps> = ({
               </div>
               
               <div className="mt-4 z-10">
-                <p className="text-2.5xl sm:text-3xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-none bg-clip-text text-transparent bg-gradient-to-r from-cyan-500 to-blue-600 dark:from-white dark:to-slate-100">
+                <p className="inline-block text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight bg-clip-text text-transparent bg-gradient-to-r from-cyan-600 to-blue-600 dark:from-cyan-300 dark:to-blue-300">
                   {domains.length}
                 </p>
                 <span className="text-[9px] sm:text-[10px] font-semibold text-slate-400 dark:text-slate-500 mt-1 block">
@@ -1761,7 +1761,7 @@ export const DashboardWidgets: React.FC<DashboardWidgetsProps> = ({
               </div>
               
               <div className="mt-4 z-10">
-                <p className="text-2.5xl sm:text-3xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-none bg-clip-text text-transparent bg-gradient-to-r from-emerald-500 to-teal-600 dark:from-white dark:to-slate-100">
+                <p className="inline-block text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight bg-clip-text text-transparent bg-gradient-to-r from-emerald-600 to-teal-600 dark:from-emerald-300 dark:to-teal-300">
                   {hostingPackages.length}
                 </p>
                 <span className="text-[9px] sm:text-[10px] font-semibold text-slate-400 dark:text-slate-500 mt-1 block">
@@ -1790,7 +1790,7 @@ export const DashboardWidgets: React.FC<DashboardWidgetsProps> = ({
               </div>
               
               <div className="mt-4 z-10">
-                <p className="text-2.5xl sm:text-3xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-none bg-clip-text text-transparent bg-gradient-to-r from-rose-500 to-pink-600 dark:from-white dark:to-slate-100">
+                <p className="inline-block text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight bg-clip-text text-transparent bg-gradient-to-r from-rose-600 to-pink-600 dark:from-rose-300 dark:to-pink-300">
                   {orders.length}
                 </p>
                 <span className="text-[9px] sm:text-[10px] font-semibold text-slate-400 dark:text-slate-500 mt-1 block">

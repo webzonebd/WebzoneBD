@@ -50,7 +50,7 @@ export const MegaMenuDesktop: React.FC<MegaMenuDesktopProps> = ({
     }
     timeoutRef.current = setTimeout(() => {
       setActiveMenu(null);
-    }, 160);
+    }, 220);
   };
 
   // Close mega menu on click navigation
@@ -95,13 +95,13 @@ export const MegaMenuDesktop: React.FC<MegaMenuDesktopProps> = ({
   };
 
   return (
-    <nav className="hidden md:flex items-center space-x-1 lg:space-x-1.5" aria-label="Modern Mega Navigation">
+    <nav className="hidden md:flex items-center space-x-0.5 lg:space-x-1 xl:space-x-1.5" aria-label="Modern Mega Navigation">
       
       {/* 1. HOME BUTTON */}
       <button
         id="nav-link-home"
         onClick={() => handleNavigate('home')}
-        className={`px-3 py-2 rounded-xl text-xs font-bold font-sans transition-all duration-150 cursor-pointer ${
+        className={`md:px-2 lg:px-3 xl:px-3.5 py-1.5 rounded-xl md:text-[11.5px] lg:text-[13px] font-bold font-sans whitespace-nowrap transition-all duration-150 cursor-pointer ${
           currentPage === 'home'
             ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400 border border-blue-200/80 dark:border-blue-900/60 font-black shadow-xs'
             : 'text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60'
@@ -112,21 +112,20 @@ export const MegaMenuDesktop: React.FC<MegaMenuDesktopProps> = ({
 
       {/* 2. SERVICES MEGA MENU */}
       <div 
-        className="relative"
         onMouseEnter={() => handleMouseEnter('services')}
         onMouseLeave={handleMouseLeave}
       >
         <button
           id="nav-link-services"
           onClick={() => handleNavigate('services', 'all', 'webzone_target_services_tab')}
-          className={`px-3 py-2 rounded-xl text-xs font-bold font-sans transition-all duration-150 flex items-center gap-1.5 cursor-pointer ${
+          className={`md:px-2 lg:px-3 xl:px-3.5 py-1.5 rounded-xl md:text-[11.5px] lg:text-[13px] font-bold font-sans whitespace-nowrap transition-all duration-150 flex items-center gap-1 lg:gap-1.5 cursor-pointer ${
             currentPage === 'services' || activeMenu === 'services'
               ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400 border border-blue-200/80 dark:border-blue-900/60 font-black shadow-xs'
               : 'text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60'
           }`}
         >
           <span>{t.services}</span>
-          <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-250 ${activeMenu === 'services' ? 'rotate-180 text-blue-600 dark:text-cyan-400' : ''}`} />
+          <ChevronDown className={`w-3 h-3 lg:w-3.5 lg:h-3.5 transition-transform duration-250 ${activeMenu === 'services' ? 'rotate-180 text-blue-600 dark:text-cyan-400' : ''}`} />
         </button>
 
         {/* Mega Menu Dropdown */}
@@ -137,14 +136,14 @@ export const MegaMenuDesktop: React.FC<MegaMenuDesktopProps> = ({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 6, scale: 0.98 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="absolute left-1/2 -translate-x-[35%] lg:-translate-x-[42%] top-full pt-2.5 w-[940px] lg:w-[1060px] xl:w-[1160px] z-50 origin-top text-left pointer-events-auto"
+              className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[720px] max-w-[calc(100vw-2rem)] lg:w-[980px] xl:w-[1140px] z-50 origin-top text-left pointer-events-auto"
             >
-              <div className="relative p-6 rounded-[24px] bg-white/95 dark:bg-[#0B1120]/95 backdrop-blur-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.25)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] overflow-hidden">
+              <div className="relative p-5 lg:p-6 rounded-[24px] bg-white/95 dark:bg-[#0B1120]/95 backdrop-blur-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.25)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] overflow-hidden">
                 {/* Rainbow top brand accent line */}
                 <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-blue-500 via-indigo-500 to-cyan-400" />
 
-                {/* 5 Distinct Service Columns */}
-                <div className="grid grid-cols-5 gap-4.5">
+                {/* 5 Distinct Service Columns (3x2 on Tablet, 5 across on Desktop) */}
+                <div className="grid grid-cols-3 lg:grid-cols-5 gap-3.5 lg:gap-4.5">
                   
                   {/* Column 1: Web Design & WordPress */}
                   <div className="space-y-2.5">
@@ -383,21 +382,20 @@ export const MegaMenuDesktop: React.FC<MegaMenuDesktopProps> = ({
 
       {/* 3. HOSTING & CLOUD MEGA MENU */}
       <div 
-        className="relative"
         onMouseEnter={() => handleMouseEnter('hosting')}
         onMouseLeave={handleMouseLeave}
       >
         <button
           id="nav-link-hosting"
           onClick={() => handleNavigate('hosting', 'bdix', 'webzone_target_hosting_tab')}
-          className={`px-3 py-2 rounded-xl text-xs font-bold font-sans transition-all duration-150 flex items-center gap-1.5 cursor-pointer ${
+          className={`md:px-2 lg:px-3 xl:px-3.5 py-1.5 rounded-xl md:text-[11.5px] lg:text-[13px] font-bold font-sans whitespace-nowrap transition-all duration-150 flex items-center gap-1 lg:gap-1.5 cursor-pointer ${
             currentPage === 'hosting' || activeMenu === 'hosting'
               ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400 border border-blue-200/80 dark:border-blue-900/60 font-black shadow-xs'
               : 'text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60'
           }`}
         >
           <span>{t.hosting}</span>
-          <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-250 ${activeMenu === 'hosting' ? 'rotate-180 text-blue-600 dark:text-cyan-400' : ''}`} />
+          <ChevronDown className={`w-3 h-3 lg:w-3.5 lg:h-3.5 transition-transform duration-250 ${activeMenu === 'hosting' ? 'rotate-180 text-blue-600 dark:text-cyan-400' : ''}`} />
         </button>
 
         {/* Mega Menu Dropdown */}
@@ -408,13 +406,13 @@ export const MegaMenuDesktop: React.FC<MegaMenuDesktopProps> = ({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 6, scale: 0.98 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="absolute left-1/2 -translate-x-[40%] lg:-translate-x-[48%] top-full pt-2.5 w-[920px] lg:w-[1040px] xl:w-[1140px] z-50 origin-top text-left pointer-events-auto"
+              className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[720px] max-w-[calc(100vw-2rem)] lg:w-[960px] xl:w-[1120px] z-50 origin-top text-left pointer-events-auto"
             >
-              <div className="relative p-6 rounded-[24px] bg-white/95 dark:bg-[#0B1120]/95 backdrop-blur-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.25)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] overflow-hidden">
+              <div className="relative p-5 lg:p-6 rounded-[24px] bg-white/95 dark:bg-[#0B1120]/95 backdrop-blur-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.25)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] overflow-hidden">
                 {/* Rainbow top brand accent line */}
                 <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-400" />
 
-                <div className="grid grid-cols-12 gap-5.5">
+                <div className="grid grid-cols-12 gap-4 lg:gap-5.5">
                   
                   {/* Left 8 Cols: Hosting Options Grid */}
                   <div className="col-span-8 space-y-4">
@@ -442,7 +440,7 @@ export const MegaMenuDesktop: React.FC<MegaMenuDesktopProps> = ({
                         <div
                           key={idx}
                           onClick={() => handleNavigate('hosting', item.id, 'webzone_target_hosting_tab')}
-                          className="group/item flex items-start gap-3 p-2.5 rounded-2xl bg-slate-50/50 dark:bg-slate-900/40 hover:bg-indigo-50/70 dark:hover:bg-indigo-950/40 border border-slate-150/70 dark:border-slate-800/60 hover:border-indigo-300 dark:hover:border-indigo-700/50 cursor-pointer transition-all duration-200"
+                          className="group/item flex items-start gap-3 p-2.5 rounded-2xl bg-slate-50/50 dark:bg-slate-900/40 hover:bg-indigo-50/70 dark:hover:bg-indigo-950/40 border border-slate-200/70 dark:border-slate-800/60 hover:border-indigo-300 dark:hover:border-indigo-700/50 cursor-pointer transition-all duration-200"
                         >
                           <div className="p-2 rounded-xl bg-white dark:bg-slate-800 text-indigo-600 dark:text-cyan-400 group-hover/item:bg-indigo-600 group-hover/item:text-white shadow-xs transition-colors shrink-0">
                             <Server className="w-4 h-4" />
@@ -531,21 +529,20 @@ export const MegaMenuDesktop: React.FC<MegaMenuDesktopProps> = ({
 
       {/* 4. STORE & GPL MARKETPLACE MEGA MENU */}
       <div 
-        className="relative"
         onMouseEnter={() => handleMouseEnter('store')}
         onMouseLeave={handleMouseLeave}
       >
         <button
           id="nav-link-store"
           onClick={() => handleNavigate('marketplace')}
-          className={`px-3 py-2 rounded-xl text-xs font-bold font-sans transition-all duration-150 flex items-center gap-1.5 cursor-pointer ${
+          className={`md:px-2 lg:px-3 xl:px-3.5 py-1.5 rounded-xl md:text-[11.5px] lg:text-[13px] font-bold font-sans whitespace-nowrap transition-all duration-150 flex items-center gap-1 lg:gap-1.5 cursor-pointer ${
             currentPage === 'marketplace' || activeMenu === 'store'
               ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400 border border-blue-200/80 dark:border-blue-900/60 font-black shadow-xs'
               : 'text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60'
           }`}
         >
           <span>{t.store}</span>
-          <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-250 ${activeMenu === 'store' ? 'rotate-180 text-blue-600 dark:text-cyan-400' : ''}`} />
+          <ChevronDown className={`w-3 h-3 lg:w-3.5 lg:h-3.5 transition-transform duration-250 ${activeMenu === 'store' ? 'rotate-180 text-blue-600 dark:text-cyan-400' : ''}`} />
         </button>
 
         {/* Mega Menu Dropdown */}
@@ -556,16 +553,16 @@ export const MegaMenuDesktop: React.FC<MegaMenuDesktopProps> = ({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 6, scale: 0.98 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="absolute left-1/2 -translate-x-[50%] lg:-translate-x-[55%] top-full pt-2.5 w-[920px] lg:w-[1020px] xl:w-[1120px] z-50 origin-top text-left pointer-events-auto"
+              className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[720px] max-w-[calc(100vw-2rem)] lg:w-[980px] xl:w-[1120px] z-50 origin-top text-left pointer-events-auto"
             >
-              <div className="relative p-6 rounded-[24px] bg-white/95 dark:bg-[#0B1120]/95 backdrop-blur-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.25)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] overflow-hidden">
+              <div className="relative p-5 lg:p-6 rounded-[24px] bg-white/95 dark:bg-[#0B1120]/95 backdrop-blur-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.25)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] overflow-hidden">
                 {/* Top brand line */}
                 <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-emerald-500 via-teal-500 to-purple-600" />
 
-                <div className="grid grid-cols-12 gap-6">
+                <div className="grid grid-cols-12 gap-4 lg:gap-6">
                   
-                  {/* Left 9 Cols: Store Categories */}
-                  <div className="col-span-9 grid grid-cols-3 gap-4.5">
+                  {/* Left Cols: Store Categories */}
+                  <div className="col-span-8 lg:col-span-9 grid grid-cols-2 lg:grid-cols-3 gap-3.5 lg:gap-4.5">
                     
                     {/* Category 1: Website Templates */}
                     <div className="space-y-2.5">
@@ -677,8 +674,8 @@ export const MegaMenuDesktop: React.FC<MegaMenuDesktopProps> = ({
 
                   </div>
 
-                  {/* Right 3 Cols: Featured Promo Card */}
-                  <div className="col-span-3 flex flex-col justify-between p-5 rounded-2xl bg-gradient-to-br from-emerald-600 via-teal-700 to-indigo-800 text-white relative overflow-hidden shadow-lg shadow-emerald-600/20">
+                  {/* Right Cols: Featured Promo Card */}
+                  <div className="col-span-4 lg:col-span-3 flex flex-col justify-between p-5 rounded-2xl bg-gradient-to-br from-emerald-600 via-teal-700 to-indigo-800 text-white relative overflow-hidden shadow-lg shadow-emerald-600/20">
                     <div className="space-y-3 relative z-10">
                       <span className="inline-block text-[8px] uppercase tracking-wider font-extrabold bg-white/15 px-2 py-0.5 rounded-full border border-white/20">
                         🔥 GPL Flash Sale
@@ -709,21 +706,20 @@ export const MegaMenuDesktop: React.FC<MegaMenuDesktopProps> = ({
 
       {/* 5. PORTFOLIO MEGA MENU */}
       <div 
-        className="relative"
         onMouseEnter={() => handleMouseEnter('portfolio')}
         onMouseLeave={handleMouseLeave}
       >
         <button
           id="nav-link-portfolio"
           onClick={() => handleNavigate('portfolio')}
-          className={`px-3 py-2 rounded-xl text-xs font-bold font-sans transition-all duration-150 flex items-center gap-1.5 cursor-pointer ${
+          className={`md:px-2 lg:px-3 xl:px-3.5 py-1.5 rounded-xl md:text-[11.5px] lg:text-[13px] font-bold font-sans whitespace-nowrap transition-all duration-150 flex items-center gap-1 lg:gap-1.5 cursor-pointer ${
             currentPage === 'portfolio' || activeMenu === 'portfolio'
               ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400 border border-blue-200/80 dark:border-blue-900/60 font-black shadow-xs'
               : 'text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60'
           }`}
         >
           <span>{t.portfolio}</span>
-          <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-250 ${activeMenu === 'portfolio' ? 'rotate-180 text-blue-600 dark:text-cyan-400' : ''}`} />
+          <ChevronDown className={`w-3 h-3 lg:w-3.5 lg:h-3.5 transition-transform duration-250 ${activeMenu === 'portfolio' ? 'rotate-180 text-blue-600 dark:text-cyan-400' : ''}`} />
         </button>
 
         {/* Mega Menu Dropdown */}
@@ -734,12 +730,12 @@ export const MegaMenuDesktop: React.FC<MegaMenuDesktopProps> = ({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 6, scale: 0.98 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="absolute left-1/2 -translate-x-[60%] lg:-translate-x-[68%] top-full pt-2.5 w-[840px] lg:w-[920px] z-50 origin-top text-left pointer-events-auto"
+              className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[700px] max-w-[calc(100vw-2rem)] lg:w-[900px] xl:w-[940px] z-50 origin-top text-left pointer-events-auto"
             >
-              <div className="relative p-6 rounded-[24px] bg-white/95 dark:bg-[#0B1120]/95 backdrop-blur-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.25)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] overflow-hidden">
+              <div className="relative p-5 lg:p-6 rounded-[24px] bg-white/95 dark:bg-[#0B1120]/95 backdrop-blur-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.25)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-blue-600 via-indigo-500 to-cyan-400" />
 
-                <div className="grid grid-cols-12 gap-5">
+                <div className="grid grid-cols-12 gap-4 lg:gap-5">
                   
                   {/* Left 8 Cols: Showcase Categories */}
                   <div className="col-span-8 space-y-3.5">
@@ -761,7 +757,7 @@ export const MegaMenuDesktop: React.FC<MegaMenuDesktopProps> = ({
                         <div
                           key={idx}
                           onClick={() => handleNavigate('portfolio')}
-                          className="group p-2.5 rounded-xl bg-slate-50/70 dark:bg-slate-900/40 hover:bg-blue-50 dark:hover:bg-blue-950/40 border border-slate-150/70 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700/50 cursor-pointer transition-all duration-150 flex items-start gap-2.5"
+                          className="group p-2.5 rounded-xl bg-slate-50/70 dark:bg-slate-900/40 hover:bg-blue-50 dark:hover:bg-blue-950/40 border border-slate-200/70 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700/50 cursor-pointer transition-all duration-150 flex items-start gap-2.5"
                         >
                           <div className="mt-0.5 p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-cyan-400 group-hover:bg-blue-100/50 dark:group-hover:bg-blue-950/50 group-hover:scale-110 group-hover:shadow-sm transition-all duration-200 ease-out shrink-0 transform-gpu">
                             <item.icon className="w-3.5 h-3.5 transition-transform duration-200 ease-out group-hover:scale-105" />
@@ -831,21 +827,20 @@ export const MegaMenuDesktop: React.FC<MegaMenuDesktopProps> = ({
 
       {/* 6. BLOGS MEGA MENU */}
       <div 
-        className="relative"
         onMouseEnter={() => handleMouseEnter('blogs')}
         onMouseLeave={handleMouseLeave}
       >
         <button
           id="nav-link-blogs"
           onClick={() => handleNavigate('blog')}
-          className={`px-3 py-2 rounded-xl text-xs font-bold font-sans transition-all duration-150 flex items-center gap-1.5 cursor-pointer ${
+          className={`md:px-2 lg:px-3 xl:px-3.5 py-1.5 rounded-xl md:text-[11.5px] lg:text-[13px] font-bold font-sans whitespace-nowrap transition-all duration-150 flex items-center gap-1 lg:gap-1.5 cursor-pointer ${
             currentPage === 'blog' || activeMenu === 'blogs'
               ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-cyan-400 border border-blue-200/80 dark:border-blue-900/60 font-black shadow-xs'
               : 'text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800/60'
           }`}
         >
           <span>{t.blogs}</span>
-          <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-250 ${activeMenu === 'blogs' ? 'rotate-180 text-blue-600 dark:text-cyan-400' : ''}`} />
+          <ChevronDown className={`w-3 h-3 lg:w-3.5 lg:h-3.5 transition-transform duration-250 ${activeMenu === 'blogs' ? 'rotate-180 text-blue-600 dark:text-cyan-400' : ''}`} />
         </button>
 
         {/* Mega Menu Dropdown */}
@@ -856,12 +851,12 @@ export const MegaMenuDesktop: React.FC<MegaMenuDesktopProps> = ({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 6, scale: 0.98 }}
               transition={{ duration: 0.18, ease: 'easeOut' }}
-              className="absolute right-0 top-full pt-2.5 w-[780px] lg:w-[860px] z-50 origin-top text-left pointer-events-auto"
+              className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-[680px] max-w-[calc(100vw-2rem)] lg:w-[860px] z-50 origin-top text-left pointer-events-auto"
             >
-              <div className="relative p-6 rounded-[24px] bg-white/95 dark:bg-[#0B1120]/95 backdrop-blur-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.25)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] overflow-hidden">
+              <div className="relative p-5 lg:p-6 rounded-[24px] bg-white/95 dark:bg-[#0B1120]/95 backdrop-blur-2xl border border-slate-200/80 dark:border-slate-800/90 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.25)] dark:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.8)] overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-purple-500 via-indigo-500 to-cyan-400" />
 
-                <div className="grid grid-cols-3 gap-5">
+                <div className="grid grid-cols-3 gap-4 lg:gap-5">
                   
                   {/* Column 1: Tech Blog & Insights */}
                   <div className="space-y-2.5">
@@ -976,7 +971,7 @@ export const MegaMenuDesktop: React.FC<MegaMenuDesktopProps> = ({
       <button
         id="nav-link-offers"
         onClick={() => handleNavigate('offers')}
-        className={`px-3 py-2 rounded-xl text-xs font-bold font-sans transition-all duration-150 cursor-pointer flex items-center gap-1.5 ${
+        className={`md:px-2 lg:px-3 xl:px-3.5 py-1.5 rounded-xl md:text-[11.5px] lg:text-[13px] font-bold font-sans whitespace-nowrap transition-all duration-150 cursor-pointer flex items-center gap-1 lg:gap-1.5 ${
           currentPage === 'offers'
             ? 'bg-rose-500/20 text-rose-600 dark:text-rose-400 font-extrabold border border-rose-500/30 shadow-xs'
             : 'bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/20 shadow-xs'

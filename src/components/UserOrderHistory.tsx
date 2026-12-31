@@ -3,11 +3,12 @@ import {
   Search, Filter, Calendar, Clock, CreditCard, ChevronDown, ChevronUp, AlertCircle,
   CheckCircle2, Truck, RefreshCw, ArrowUpDown, ShieldCheck, ExternalLink, 
   Copy, MessageCircle, HelpCircle, Inbox, Tag, Award, Sparkles, Plus,
-  X, Download, Printer, MessageSquare
+  X, Download, Printer, MessageSquare, FileText
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Order, Language, Currency, UserSession } from '../types';
 import OrderProjectChat from './OrderProjectChat';
+import { downloadInvoicePdf, printInvoicePdf } from '../utils/generateInvoicePdf';
 
 interface UserOrderHistoryProps {
   orders: Order[];
@@ -109,6 +110,11 @@ export default function UserOrderHistory({
       bn: 'ইনভয়েস বিবরণ ও রসিদ মুদ্রণ',
       ar: 'عرض وطباعة تفاصيل الفاتورة'
     },
+    generateInvoice: {
+      en: 'Generate Invoice',
+      bn: 'ইনভয়েস তৈরি করুন 🧾',
+      ar: 'إنشاء الفاتورة 🧾'
+    },
     trackingSteps: {
       placed: { en: 'Order Received', bn: 'অর্ডার ও পেমেন্ট প্রাপ্ত', ar: 'تم استلام الطلب' },
       processing: { en: 'Development Phase', bn: 'ডেভেলপমেন্ট পর্যায়', ar: 'مرحلة التطوير' },
@@ -137,6 +143,38 @@ export default function UserOrderHistory({
     setCopiedOrderId(id);
     triggerToast(l('copySuccess'));
     setTimeout(() => setCopiedOrderId(null), 2000);
+  };
+
+  const handleGenerateInvoicePdf = (orderToExport: Order, autoPrint = false) => {
+    setIsDownloadingInvoice(orderToExport.id);
+    try {
+      if (autoPrint) {
+        printInvoicePdf(orderToExport, {
+          currency,
+          customerName: user?.name || user?.username,
+          customerEmail: user?.email,
+          customerPhone: (user as any)?.phone,
+          companyName: orderToExport.companyName
+        });
+        triggerToast(language === 'bn' ? `🖨️ ইনভয়েস প্রিন্ট ভিউ তৈরি হয়েছে!` : `🖨️ Printable PDF invoice generated for Order #${getOrderSerial(orderToExport.id)}!`);
+      } else {
+        downloadInvoicePdf(orderToExport, {
+          currency,
+          customerName: user?.name || user?.username,
+          customerEmail: user?.email,
+          customerPhone: (user as any)?.phone,
+          companyName: orderToExport.companyName
+        });
+        triggerToast(language === 'bn' ? `📥 ইনভয়েস PDF ডাউনলোড হয়েছে!` : `📥 Official PDF Invoice generated for Order #${getOrderSerial(orderToExport.id)}!`);
+      }
+    } catch (err) {
+      console.error('Invoice generation failed', err);
+      triggerToast('⚠️ Error generating printable invoice PDF.');
+    } finally {
+      setTimeout(() => {
+        setIsDownloadingInvoice(null);
+      }, 600);
+    }
   };
 
   // Compute stats based on actual orders
@@ -171,7 +209,7 @@ export default function UserOrderHistory({
       },
       {
         id: 'WZD-' + Math.floor(100000 + Math.random() * 900000),
-        itemTitle: 'Multi-Vendor E-Commerce Laravel Core Pro (Extended License)',
+        itemTitle: 'Multi-Vendor E-Commerce Laravel Core Pro (Agency Package)',
         price: 249.00,
         date: dateMinus2,
         paymentMethod: 'bKash Merchant Pay',
@@ -778,7 +816,7 @@ export default function UserOrderHistory({
                                       ⌛ Verification pending
                                     </span>
                                     <p className="text-[11px] text-slate-400 leading-normal">
-                                      Our software operations unit is preparing the setup license key. Verification takes less than 3 hours typically.
+                                      Our software operations unit is preparing your package download files. Verification takes less than 3 hours typically.
                                     </p>
                                   </div>
                                 )}
@@ -797,6 +835,27 @@ export default function UserOrderHistory({
                                     <span>{l('downloadProduct')}</span>
                                   </a>
                                 )}
+
+                                {/* Direct Generate Invoice PDF Button */}
+                                <button
+                                  type="button"
+                                  onClick={() => handleGenerateInvoicePdf(ord, false)}
+                                  disabled={isDownloadingInvoice === ord.id}
+                                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-[11px] font-black text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 shadow-sm transition cursor-pointer active:scale-95 disabled:opacity-50"
+                                  title="Generate official printable PDF invoice with order ID and transaction details"
+                                >
+                                  {isDownloadingInvoice === ord.id ? (
+                                    <>
+                                      <RefreshCw className="w-3.5 h-3.5 animate-spin text-white" />
+                                      <span>Generating...</span>
+                                    </>
+                                  ) : (
+                                    <>
+                                      <FileText className="w-3.5 h-3.5 text-white" />
+                                      <span>{l('generateInvoice')}</span>
+                                    </>
+                                  )}
+                                </button>
 
                                 <button
                                   onClick={() => {
@@ -818,7 +877,7 @@ export default function UserOrderHistory({
                                 </button>
                                 
                                 <a
-                                  href={`https://wa.me/966570511931?text=${encodeURIComponent(`Hello WebzoneBD! I need assistance with my Order ID #${ord.id}${ord.transactionId ? ` (TrxID: ${ord.transactionId})` : ''}`)}`}
+                                  href={`https://wa.me/8801864000005?text=${encodeURIComponent(`Hello WebzoneBD! I need assistance with my Order ID #${ord.id}${ord.transactionId ? ` (TrxID: ${ord.transactionId})` : ''}`)}`}
                                   target="_blank"
                                   rel="noreferrer noopener"
                                   className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-[11px] font-black text-slate-700 hover:text-slate-900 border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 hover:dark:bg-slate-850 shadow-xs transition"
@@ -902,6 +961,16 @@ export default function UserOrderHistory({
                 
                 <div className="flex items-center gap-2">
                   <span className="text-[10px] font-mono text-slate-400 hidden sm:inline-block tracking-wider uppercase font-bold">#{getOrderSerial(selectedOrderForModal.id)}</span>
+                  <button
+                    onClick={() => handleGenerateInvoicePdf(selectedOrderForModal, false)}
+                    disabled={isDownloadingInvoice !== null}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition cursor-pointer disabled:opacity-50"
+                    title="Generate Invoice (PDF)"
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">{t.generateInvoice}</span>
+                    <span className="sm:hidden">PDF</span>
+                  </button>
                   <button
                     onClick={() => {
                       setSelectedOrderForModal(null);
@@ -999,7 +1068,7 @@ export default function UserOrderHistory({
                   {/* Target Delivery & Cloud Parameters info */}
                   <div className="p-4 rounded-2xl border border-slate-150 dark:border-slate-800 space-y-2.5 bg-white dark:bg-slate-900/50">
                     <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 block font-mono">
-                      {language === 'bn' ? 'ডিপ্লয়মেন্ট ও ডেলিভারি ঠিকানা' : language === 'ar' ? 'عنوان التسليم والترخيص' : 'Deployment License Destination'}
+                      {language === 'bn' ? 'ডিপ্লয়মেন্ট ও ডেলিভারি ঠিকানা' : language === 'ar' ? 'عنوان التسليم والنطاق' : 'Deployment Destination'}
                     </span>
                     <div className="space-y-1 text-slate-600 dark:text-slate-300">
                       <p className="font-extrabold text-slate-800 dark:text-slate-205">
@@ -1007,7 +1076,7 @@ export default function UserOrderHistory({
                       </p>
                       <div className="pt-0.5 text-[10px] text-slate-550 dark:text-slate-400 space-y-0.5">
                         <div className="flex items-center gap-1 font-mono">
-                          <span>License Domain: </span>
+                          <span>Target Domain: </span>
                           <span className="text-[#2563EB] dark:text-cyan-405 underline">clientdomain-{selectedOrderForModal.id.slice(4)}.com</span>
                         </div>
                         <p className="text-[9.5px] text-slate-405 mt-1">
@@ -1040,7 +1109,7 @@ export default function UserOrderHistory({
                           {selectedOrderForModal.itemTitle}
                         </p>
                         <p className="text-[10px] text-slate-400 leading-normal font-medium">
-                          Multi-tier digital software download package license with setup configuration assist.
+                          Multi-tier digital software download package with setup configuration assist.
                         </p>
                       </div>
                       <div className="col-span-4 text-right font-mono font-black text-slate-900 dark:text-white self-center">
@@ -1114,39 +1183,30 @@ export default function UserOrderHistory({
               {/* Modal Footer Controls */}
               <div className="p-5 border-t border-slate-155 dark:border-slate-800 bg-slate-50 dark:bg-[#111827] flex flex-col sm:flex-row items-center justify-end gap-3.5">
                 <button
-                  onClick={() => {
-                    const docId = selectedOrderForModal.id;
-                    setIsDownloadingInvoice(docId);
-                    setTimeout(() => {
-                      setIsDownloadingInvoice(null);
-                      triggerToast(`📥 Invoice WZ-${docId} printed to your cache!`);
-                      window.print();
-                    }, 1100);
-                  }}
+                  onClick={() => handleGenerateInvoicePdf(selectedOrderForModal, false)}
                   disabled={isDownloadingInvoice !== null}
-                  className="w-full sm:flex-1 inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl text-xs font-black text-white bg-indigo-600 hover:bg-indigo-700 dark:bg-[#2563EB] dark:hover:bg-blue-700 disabled:opacity-50 transition cursor-pointer shadow-md"
+                  className="w-full sm:flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-xs font-black text-white bg-indigo-600 hover:bg-indigo-700 dark:bg-[#2563EB] dark:hover:bg-blue-700 disabled:opacity-50 transition cursor-pointer shadow-md"
                 >
-                  {isDownloadingInvoice ? (
+                  {isDownloadingInvoice === selectedOrderForModal.id ? (
                     <>
                       <RefreshCw className="w-4 h-4 animate-spin text-white" />
                       <span>Generating Invoice PDF...</span>
                     </>
                   ) : (
                     <>
-                      <Download className="w-4 h-4" />
-                      <span>Download Invoice PDF</span>
+                      <FileText className="w-4 h-4" />
+                      <span>{t.generateInvoice} (PDF)</span>
                     </>
                   )}
                 </button>
 
                 <button
-                  onClick={() => {
-                    window.print();
-                  }}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-350 hover:bg-slate-205 dark:hover:bg-slate-800 border border-slate-205 dark:border-slate-800 transition cursor-pointer bg-white dark:bg-[#1e293b]"
+                  onClick={() => handleGenerateInvoicePdf(selectedOrderForModal, true)}
+                  disabled={isDownloadingInvoice !== null}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-350 hover:bg-slate-205 dark:hover:bg-slate-800 border border-slate-205 dark:border-slate-800 transition cursor-pointer bg-white dark:bg-[#1e293b] disabled:opacity-50"
                 >
                   <Printer className="w-4 h-4 text-indigo-505 dark:text-cyan-400" />
-                  <span>Print Receipt</span>
+                  <span>Print Invoice</span>
                 </button>
 
                 <button

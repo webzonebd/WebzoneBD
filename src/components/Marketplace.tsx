@@ -97,26 +97,38 @@ export default function Marketplace({
 
   // Products state (defaults to 60 products under 20 categories)
   const [products, setProducts] = useState<Product[]>(() => {
+    const STORE_PRICE_VERSION = 'bd-reasonable-2026-v1';
     const saved = localStorage.getItem('webzone_store_products');
     if (saved) {
       try {
         const parsed = JSON.parse(saved) as Product[];
+        const needsPriceSync = localStorage.getItem('webzone_store_products_price_v') !== STORE_PRICE_VERSION;
+        const seedPriceMap = needsPriceSync
+          ? new Map(getSeedProducts().map(sp => [sp.id, { price: sp.price, discountPrice: sp.discountPrice }]))
+          : null;
+
         return parsed.map(p => {
-          if (p.image) {
-            if (p.image.includes('photo-1460925895917-afdab827c52f')) {
-              p.image = p.image.replace('photo-1460925895917-afdab827c52f', 'photo-1557821552-17105176677c');
+          const updated = { ...p };
+          if (seedPriceMap && seedPriceMap.has(updated.id)) {
+            const nextPricing = seedPriceMap.get(updated.id)!;
+            updated.price = nextPricing.price;
+            updated.discountPrice = nextPricing.discountPrice;
+          }
+          if (updated.image) {
+            if (updated.image.includes('photo-1460925895917-afdab827c52f')) {
+              updated.image = updated.image.replace('photo-1460925895917-afdab827c52f', 'photo-1557821552-17105176677c');
             }
-            if (p.image.includes('photo-1504711434969-e33886168f5c')) {
-              p.image = p.image.replace('photo-1504711434969-e33886168f5c', 'photo-1585829365295-ab7cd400c167');
+            if (updated.image.includes('photo-1504711434969-e33886168f5c')) {
+              updated.image = updated.image.replace('photo-1504711434969-e33886168f5c', 'photo-1585829365295-ab7cd400c167');
             }
-            if (p.image.includes('photo-1499750310107-5fef28a66643')) {
-              p.image = p.image.replace('photo-1499750310107-5fef28a66643', 'photo-1486312338219-ce68d2c6f44d');
+            if (updated.image.includes('photo-1499750310107-5fef28a66643')) {
+              updated.image = updated.image.replace('photo-1499750310107-5fef28a66643', 'photo-1486312338219-ce68d2c6f44d');
             }
-            if (p.image.includes('photo-1522071820081-009f0129c71c')) {
-              p.image = p.image.replace('photo-1522071820081-009f0129c71c', 'photo-1516321318423-f06f85e504b3');
+            if (updated.image.includes('photo-1522071820081-009f0129c71c')) {
+              updated.image = updated.image.replace('photo-1522071820081-009f0129c71c', 'photo-1516321318423-f06f85e504b3');
             }
           }
-          return p;
+          return updated;
         });
       } catch (e) {
         return getSeedProducts();
@@ -136,6 +148,7 @@ export default function Marketplace({
 
   useEffect(() => {
     localStorage.setItem('webzone_store_products', JSON.stringify(products));
+    localStorage.setItem('webzone_store_products_price_v', 'bd-reasonable-2026-v1');
   }, [products]);
 
   // Admin and interaction toggles
@@ -286,7 +299,7 @@ export default function Marketplace({
   };
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [activeSubCategory, setActiveSubCategory] = useState<string>('all');
-  const [priceRange, setPriceRange] = useState<number>(300); // Max USD
+  const [priceRange, setPriceRange] = useState<number>(120); // Max USD
   const [selectedLicense, setSelectedLicense] = useState<string>('all');
   const [selectedBadge, setSelectedBadge] = useState<string>('all'); // Filter by Badge: Best Seller, etc
   const [sortBy, setSortBy] = useState<string>('featured'); // featured, sales, price-asc, price-desc, rating
@@ -985,16 +998,16 @@ export default function Marketplace({
     en: {
       heading: "Envato Digital Store Hub",
       subheading: "Secure, professional-grade source codes, SaaS applications, payment widgets, and custom portals with lifetime updates.",
-      searchPlaceholder: "Search themes, scripts, licenses, or solutions...",
+      searchPlaceholder: "Search themes, scripts, templates, or solutions...",
       filtersLabel: "Search Filters & Criteria",
       clearFilters: "Reset Matrix",
       categoryTitle: "Digital Categories",
-      licenseLabel: "License Grade",
+      licenseLabel: "Package Edition",
       badgeFilters: "Marketplace Badges",
       sortByLabel: "Sort Listing",
       priceLabel: "Max Price Value",
-      licenseRegular: "Regular Use License",
-      licenseExtended: "Extended Developer",
+      licenseRegular: "Standard Edition",
+      licenseExtended: "Agency / Pro Edition",
       licenseGeneral: "General Products",
       bestSeller: "Weekly Best Sellers",
       trendingBadge: "Trending Code",
@@ -1029,16 +1042,16 @@ export default function Marketplace({
     bn: {
       heading: "ওয়েবজোনবিডি প্রিমিয়াম প্রোডাক্ট স্টোর",
       subheading: "যাচাইকৃত সোর্স কোড, পিএইচপি স্ক্রিপ্ট, ওয়ার্ডপ্রেস থিম এবং মোবাইল অ্যাপ সোর্স কোডসমূহ এখানে পাবেন।",
-      searchPlaceholder: "থিম, স্ক্রিপ্ট, লাইসেন্স বা পেমেন্ট গেটওয়ে খুঁজুন...",
+      searchPlaceholder: "থিম, স্ক্রিপ্ট, টেমপ্লেট বা পেমেন্ট গেটওয়ে খুঁজুন...",
       filtersLabel: "ফিল্টার এবং ক্যাটাগরি",
       clearFilters: "সব রিসেট করুন",
       categoryTitle: "ডিজিটাল ক্যাটাগরিসমূহ",
-      licenseLabel: "লাইসেন্সের ধরণ",
+      licenseLabel: "প্যাকেজের ধরণ",
       badgeFilters: "মার্কেটপ্লেস ব্যাজ",
       sortByLabel: "ক্রমানুসারে সাজান",
       priceLabel: "সর্বোচ্চ বাজেট মূল্য",
-      licenseRegular: "সাধারণ লাইসেন্স",
-      licenseExtended: "বর্ধিত ডেভেলপার লাইসেন্স",
+      licenseRegular: "স্ট্যান্ডার্ড প্যাকেজ",
+      licenseExtended: "প্রো / এজেন্সি প্যাকেজ",
       licenseGeneral: "সাধারণ প্রোডাক্ট",
       bestSeller: "সাপ্তাহিক সর্বোচ্চ বিক্রিত",
       trendingBadge: "হট ও ট্রেন্ডিং আইটেম",
@@ -1072,17 +1085,17 @@ export default function Marketplace({
     },
     ar: {
       heading: "متجر ويب زون بي دي الرقمي المميز",
-      subheading: "سكربتات برمجية نظيفة، تطبيقات سحابية، بوابات دفع إلكترونية مع تراخيص استخدام مدى الحياة.",
+      subheading: "سكربتات برمجية نظيفة، تطبيقات سحابية، وبوابات دفع إلكترونية مع كود مصدري كامل.",
       searchPlaceholder: "البحث عن القوالب، أنظمة الحسابات، بوابات الدفع...",
       filtersLabel: "عناصر تصفية المنتجات",
       clearFilters: "إعادة ضبط",
       categoryTitle: "الأقسام المتاحة",
-      licenseLabel: "مستوى الترخيص",
+      licenseLabel: "نوع الباقة",
       badgeFilters: "أوسمة وشارات البيع",
       sortByLabel: "ترتيب حسب",
       priceLabel: "الحد الأقصى للسعر",
-      licenseRegular: "ترخيص استخدام عادي",
-      licenseExtended: "ترخيص المطورين الممتد",
+      licenseRegular: "الباقة القياسية",
+      licenseExtended: "باقة المطورين المتقدمة",
       licenseGeneral: "منتجات عامة",
       bestSeller: "الأعلى مبيعا هذا الأسبوع",
       trendingBadge: "برمجيات شائعة جداً",
@@ -1130,11 +1143,11 @@ export default function Marketplace({
   };
 
   return (
-    <section className="py-12 bg-neutral-50 dark:bg-[#030712] transition-colors duration-300" id="marketplace-envato-module">
+    <section className="pt-1 pb-12 bg-neutral-50 dark:bg-[#030712] transition-colors duration-300" id="marketplace-envato-module">
       
       {/* 🛠️ DEMO/DEVELOPER SWITCH TO ACTIVATE ADMINISTRATIVE CMS PANELS INSTANTLY ON PREVIEW */}
       {(user?.role === 'admin' || isAdmin) && (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 flex justify-end">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-2 flex justify-end">
           <button
             onClick={() => {
               const nextOpen = !openAdminPanel;
@@ -1294,14 +1307,14 @@ export default function Marketplace({
                           </div>
 
                           <div className="space-y-1">
-                            <label className="font-bold text-slate-600 dark:text-slate-400 block">License Type Option</label>
+                            <label className="font-bold text-slate-600 dark:text-slate-400 block">Package Edition Option</label>
                             <select
                               value={productForm.licenseType}
                               onChange={e => setProductForm({...productForm, licenseType: e.target.value})}
                               className="w-full p-2 rounded-lg bg-white dark:bg-neutral-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-white block"
                             >
-                              <option value="regular">Regular License</option>
-                              <option value="extended">Extended License</option>
+                              <option value="regular">Standard Edition</option>
+                              <option value="extended">Pro / Agency Edition</option>
                               <option value="general">General Products</option>
                             </select>
                           </div>
@@ -2023,13 +2036,13 @@ export default function Marketplace({
       {/* -----------------------------------------------------------------
           CORE LAYOUT: SIDEBAR FILTERS MATRIX + PRODUCT LISTINGS GRID
           ----------------------------------------------------------------- */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-6 lg:gap-8 items-start">
         
         {/* LEFT COLUMN: FILTERS CONSOLE (SMART ENVATO UX) */}
         <div className={`col-span-1 lg:col-span-3 space-y-6 lg:block ${showFilters ? 'block' : 'hidden lg:block'}`}>
           <div className="p-6 bg-white dark:bg-[#0B0F19] rounded-3xl border border-slate-200/80 dark:border-slate-800/80 shadow-md shadow-slate-900/[0.01]">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-850 pb-4 mb-5">
-              <span className="text-sm font-extrabold text-slate-900 dark:text-neutral-150 flex items-center gap-1.5 font-display">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4 mb-5">
+              <span className="text-sm font-extrabold text-slate-900 dark:text-neutral-100 flex items-center gap-1.5 font-display">
                 <SlidersHorizontal className="w-4 h-4 text-blue-500 dark:text-cyan-400" />
                 {t.filtersLabel}
               </span>
@@ -2038,12 +2051,12 @@ export default function Marketplace({
                   setLocalSearch('');
                   setActiveCategory('all');
                   setActiveSubCategory('all');
-                  setPriceRange(300);
+                  setPriceRange(120);
                   setSelectedLicense('all');
                   setSelectedBadge('all');
                   setSortBy('featured');
                 }}
-                className="text-[10px] font-mono text-rose-500 hover:underline flex items-center gap-1"
+                className="text-[10px] font-mono text-rose-500 hover:underline flex items-center gap-1 cursor-pointer"
                 title="Reset filters matrix"
               >
                 <RefreshCw className="w-3 h-3" />
@@ -2052,7 +2065,7 @@ export default function Marketplace({
             </div>
 
             {/* Price Filter range */}
-            <div className="space-y-3 pb-5 border-b border-slate-100 dark:border-slate-850">
+            <div className="space-y-3 pb-5 border-b border-slate-100 dark:border-slate-800">
               <div className="flex justify-between items-center text-xs font-bold text-slate-700 dark:text-slate-300">
                 <span>{t.priceLabel}</span>
                 <span className="font-mono text-emerald-500 dark:text-emerald-400 font-extrabold">{formatPrice(priceRange)}</span>
@@ -2060,20 +2073,20 @@ export default function Marketplace({
               <input
                 type="range"
                 min="5"
-                max="300"
+                max="120"
                 step="5"
                 value={priceRange}
                 onChange={e => setPriceRange(Number(e.target.value))}
-                className="w-full h-1.5 bg-slate-100 dark:bg-slate-800/80 rounded-lg appearance-none cursor-pointer accent-indigo-600 dark:accent-cyan-450"
+                className="w-full h-1.5 bg-slate-100 dark:bg-slate-800/80 rounded-lg appearance-none cursor-pointer accent-indigo-600 dark:accent-cyan-400"
               />
-              <div className="flex justify-between text-[9px] font-mono text-slate-450">
+              <div className="flex justify-between text-[9px] font-mono text-slate-400">
                 <span>{formatPrice(5)}</span>
-                <span>{formatPrice(300)}</span>
+                <span>{formatPrice(120)}</span>
               </div>
             </div>
 
             {/* Category selection */}
-            <div className="space-y-3 py-5 border-b border-slate-100 dark:border-slate-850 text-left">
+            <div className="space-y-3 py-5 border-b border-slate-100 dark:border-slate-800 text-left">
               <h4 className="text-xs uppercase font-mono tracking-widest font-black text-slate-400">{t.categoryTitle}</h4>
               <div className="space-y-1 max-h-[240px] overflow-y-auto pr-1">
                 <button
@@ -2081,7 +2094,7 @@ export default function Marketplace({
                   className={`w-full flex items-center justify-between px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all border ${
                     activeCategory === 'all'
                       ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                      : 'border-transparent text-slate-600 dark:text-slate-350 hover:bg-slate-50 dark:hover:bg-slate-900'
+                      : 'border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900'
                   }`}
                 >
                   <span className="truncate">{language === 'bn' ? 'সকল আইটেম' : language === 'ar' ? 'عرض الكل' : 'All Digital Goods'}</span>
@@ -2101,7 +2114,7 @@ export default function Marketplace({
                       className={`w-full flex items-center justify-between px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all border ${
                         isSelected
                           ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                          : 'border-transparent text-slate-600 dark:text-slate-350 hover:bg-slate-105 dark:hover:bg-slate-900'
+                          : 'border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900'
                       }`}
                     >
                       <span className="truncate text-left">{language === 'bn' ? cat.nameBn : language === 'ar' ? cat.nameAr : cat.name}</span>
@@ -2116,7 +2129,7 @@ export default function Marketplace({
 
             {/* Sub-Category selection matching chosen parent */}
             {activeCategory !== 'all' && (
-              <div className="space-y-3 py-5 border-b border-slate-100 dark:border-slate-850 text-left">
+              <div className="space-y-3 py-5 border-b border-slate-100 dark:border-slate-800 text-left">
                 <h4 className="text-xs uppercase font-mono tracking-widest font-black text-slate-400">Sub Taxonomy Filter</h4>
                 <div className="space-y-1">
                   <button
@@ -2148,7 +2161,7 @@ export default function Marketplace({
             )}
 
             {/* License options */}
-            <div className="space-y-2 py-5 border-b border-slate-105 dark:border-slate-850 text-left">
+            <div className="space-y-2 py-5 border-b border-slate-100 dark:border-slate-800 text-left">
               <h4 className="text-xs uppercase font-mono tracking-widest font-black text-slate-400">{t.licenseLabel}</h4>
               <div className="space-y-1">
                 {(['all', 'regular', 'extended', 'general'] as const).map(lic => (
@@ -2158,10 +2171,10 @@ export default function Marketplace({
                     className={`w-full text-left px-2.5 py-1.5 text-xs font-semibold rounded-lg transition ${
                       selectedLicense === lic
                         ? 'bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-bold'
-                        : 'text-slate-550 dark:text-slate-400 hover:bg-slate-50'
+                        : 'text-slate-500 dark:text-slate-400 hover:bg-slate-50'
                     }`}
                   >
-                    {lic === 'all' ? 'All Developer Licenses' : lic === 'regular' ? t.licenseRegular : lic === 'extended' ? t.licenseExtended : t.licenseGeneral}
+                    {lic === 'all' ? (language === 'bn' ? 'সব প্যাকেজ' : language === 'ar' ? 'جميع الباقات' : 'All Editions') : lic === 'regular' ? t.licenseRegular : lic === 'extended' ? t.licenseExtended : t.licenseGeneral}
                   </button>
                 ))}
               </div>
@@ -2177,8 +2190,8 @@ export default function Marketplace({
                     onClick={() => setSelectedBadge(badge)}
                     className={`px-2.5 py-1.5 text-[10px] font-mono font-bold uppercase tracking-wider rounded-md border transition cursor-pointer ${
                       selectedBadge === badge
-                        ? 'bg-indigo-600 border-indigo-650 text-white'
-                        : 'border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-350 hover:bg-slate-50'
+                        ? 'bg-indigo-600 border-indigo-600 text-white'
+                        : 'border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-300 hover:bg-slate-50'
                     }`}
                   >
                     {badge === 'all' ? 'Show All' : badge}
@@ -2561,7 +2574,7 @@ export default function Marketplace({
               <MarketplaceGridSkeleton count={productsPerPage} />
             </div>
           ) : processedProducts.length === 0 ? (
-            <div className="text-center py-20 bg-white dark:bg-[#0B0F19] rounded-3xl border border-slate-150 dark:border-slate-850 p-6 space-y-3">
+            <div className="text-center py-20 bg-white dark:bg-[#0B0F19] rounded-3xl border border-slate-200 dark:border-slate-800 p-6 space-y-3">
               <Sliders className="w-14 h-14 mx-auto text-slate-300 stroke-[1.2] shrink-0" />
               <p className="text-base font-extrabold text-slate-800 dark:text-white">{t.noMatched}</p>
               <button
@@ -2569,18 +2582,18 @@ export default function Marketplace({
                   setLocalSearch('');
                   setActiveCategory('all');
                   setActiveSubCategory('all');
-                  setPriceRange(300);
+                  setPriceRange(120);
                   setSelectedLicense('all');
                   setSelectedBadge('all');
                 }}
-                className="px-4 py-2 bg-indigo-650 hover:bg-indigo-700 text-white rounded-xl text-xs font-black cursor-pointer shadow"
+                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-black cursor-pointer shadow"
               >
                 Reset Search Criteria
               </button>
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="marketplace-products-grid">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-6" id="marketplace-products-grid">
               
               {paginatedProducts.map((product) => {
                 const hasDiscount = product.discountPrice !== undefined;
@@ -2616,7 +2629,7 @@ export default function Marketplace({
                     <div className="relative z-10 flex flex-col justify-between h-full w-full bg-white dark:bg-[#0B0F19] rounded-[23px] overflow-hidden">
                       
                       {/* Image with zoom and badging */}
-                      <div className="relative h-44 w-full overflow-hidden bg-slate-50 dark:bg-neutral-950 border-b border-slate-100 dark:border-slate-850">
+                      <div className="relative h-44 w-full overflow-hidden bg-slate-50 dark:bg-neutral-950 border-b border-slate-100 dark:border-slate-800">
                         <img
                           src={product.image}
                           alt={product.name}
@@ -2627,10 +2640,10 @@ export default function Marketplace({
                         {/* Badges styling matching specification */}
                         {product.badge && (
                           <span className={`absolute top-4 left-4 px-2.5 py-1 text-[9px] font-mono font-black text-white rounded-lg flex items-center gap-1 shadow-md uppercase tracking-wider animate-pulse ${
-                            product.badge === 'Best Seller' ? 'bg-gradient-to-r from-amber-500 to-orange-650' :
-                            product.badge === 'Trending' ? 'bg-gradient-to-r from-purple-600 to-pink-650' :
+                            product.badge === 'Best Seller' ? 'bg-gradient-to-r from-amber-500 to-orange-600' :
+                            product.badge === 'Trending' ? 'bg-gradient-to-r from-purple-600 to-pink-600' :
                             product.badge === 'New' ? 'bg-gradient-to-r from-blue-600 to-sky-500' :
-                            product.badge === 'Hot Deal' ? 'bg-gradient-to-r from-rose-500 to-red-750' :
+                            product.badge === 'Hot Deal' ? 'bg-gradient-to-r from-rose-500 to-red-700' :
                             'bg-gradient-to-r from-emerald-500 to-teal-600'
                           }`}>
                             <Sparkles className="w-3 h-3" />
@@ -3085,7 +3098,7 @@ export default function Marketplace({
                   {/* Right specs metadata box */}
                   <div className="md:col-span-4 p-5 bg-slate-50 dark:bg-neutral-950 rounded-2xl border border-slate-200 dark:border-slate-900 space-y-4 text-xs">
                     <div className="space-y-1 pb-3 border-b border-slate-200 dark:border-slate-900">
-                      <p className="font-bold text-slate-450 uppercase tracking-wide">Developer License</p>
+                      <p className="font-bold text-slate-450 uppercase tracking-wide">Full Package</p>
                       <div className="flex items-center justify-between">
                         <span className="font-mono text-xl font-black text-emerald-500">
                           {formatPrice(activeProduct.discountPrice || activeProduct.price)}

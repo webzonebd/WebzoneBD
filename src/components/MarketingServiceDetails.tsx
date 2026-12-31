@@ -309,7 +309,7 @@ export default function MarketingServiceDetails({
 
   const handleWhatsAppConsult = () => {
     const waText = encodeURIComponent(`Hi WebzoneBD! I am interested in ordering your "Digital & Social Media Marketing (SMM)" premium service. Can we discuss?`);
-    window.open(`https://wa.me/966570511931?text=${waText}`, '_blank');
+    window.open(`https://wa.me/8801864000005?text=${waText}`, '_blank');
   };
 
   return (
@@ -358,7 +358,7 @@ export default function MarketingServiceDetails({
               <span>{t.verifiedSMM}</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4.5xl md:text-5xl lg:text-6xl font-black font-display tracking-tight leading-none bg-gradient-to-r from-[#2563EB] via-[#8B5CF6] to-[#EC4899] bg-clip-text text-transparent">
+            <h1 className="inline-block text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black font-display tracking-tight leading-tight pb-1.5 bg-gradient-to-r from-[#1D4ED8] via-[#7C3AED] to-[#DB2777] dark:from-[#60A5FA] dark:via-[#A78BFA] dark:to-[#F472B6] bg-clip-text text-transparent">
               {t.mainTitle}
             </h1>
 

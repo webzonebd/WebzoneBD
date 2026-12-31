@@ -20,7 +20,7 @@ import DigitalWebDevelopment from './DigitalWebDevelopment';
 import MarketingServiceDetails from './MarketingServiceDetails';
 import ServiceDetails from './ServiceDetails';
 import ServiceCard3D from './ServiceCard3D';
-import ServicesHeroBgAnimation from './ServicesHeroBgAnimation';
+import ServicesHeroSpotlightSlider, { HeroSpotlightSlideId } from './ServicesHeroSpotlightSlider';
 import { 
   catalogServicesData, 
   fixedPackagesData, 
@@ -185,7 +185,8 @@ export const tailoredCategoriesList = [
     borderHover: 'hover:border-blue-500/60 dark:hover:border-cyan-400/60',
     iconBg: 'bg-blue-500/10 text-blue-600 dark:text-cyan-400',
     startingPrice: '$49',
-    startingPriceBn: '৫,০০০ ৳'
+    startingPriceBn: '৫,০০০ ৳',
+    startingPriceUsd: 49
   },
   {
     id: 'ecommerce',
@@ -206,7 +207,8 @@ export const tailoredCategoriesList = [
     borderHover: 'hover:border-emerald-500/60 dark:hover:border-emerald-400/60',
     iconBg: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
     startingPrice: '$99',
-    startingPriceBn: '১০,০০০ ৳'
+    startingPriceBn: '১০,০০০ ৳',
+    startingPriceUsd: 99
   },
   {
     id: 'digital-marketing',
@@ -227,7 +229,8 @@ export const tailoredCategoriesList = [
     borderHover: 'hover:border-purple-500/60 dark:hover:border-purple-400/60',
     iconBg: 'bg-purple-500/10 text-purple-600 dark:text-purple-400',
     startingPrice: '$39',
-    startingPriceBn: '৩,৫০০ ৳'
+    startingPriceBn: '৩,৫০০ ৳',
+    startingPriceUsd: 39
   },
   {
     id: 'google-business',
@@ -248,7 +251,8 @@ export const tailoredCategoriesList = [
     borderHover: 'hover:border-amber-500/60 dark:hover:border-amber-400/60',
     iconBg: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
     startingPrice: '$29',
-    startingPriceBn: '২,৫০০ ৳'
+    startingPriceBn: '২,৫০০ ৳',
+    startingPriceUsd: 29
   },
   {
     id: 'business-software',
@@ -269,7 +273,8 @@ export const tailoredCategoriesList = [
     borderHover: 'hover:border-indigo-500/60 dark:hover:border-indigo-400/60',
     iconBg: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400',
     startingPrice: '$119',
-    startingPriceBn: '১২,০০০ ৳'
+    startingPriceBn: '১২,০০০ ৳',
+    startingPriceUsd: 119
   },
   {
     id: 'mobile-app-development',
@@ -290,7 +295,8 @@ export const tailoredCategoriesList = [
     borderHover: 'hover:border-cyan-500/60 dark:hover:border-cyan-400/60',
     iconBg: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400',
     startingPrice: '$249',
-    startingPriceBn: '২৫,০০০ ৳'
+    startingPriceBn: '২৫,০০০ ৳',
+    startingPriceUsd: 249
   },
   {
     id: 'graphic-design',
@@ -311,7 +317,8 @@ export const tailoredCategoriesList = [
     borderHover: 'hover:border-rose-500/60 dark:hover:border-rose-400/60',
     iconBg: 'bg-rose-500/10 text-rose-600 dark:text-rose-400',
     startingPrice: '$25',
-    startingPriceBn: '২,০০০ ৳'
+    startingPriceBn: '২,০০০ ৳',
+    startingPriceUsd: 25
   },
   {
     id: 'whmcs-solutions',
@@ -332,7 +339,8 @@ export const tailoredCategoriesList = [
     borderHover: 'hover:border-violet-500/60 dark:hover:border-violet-400/60',
     iconBg: 'bg-violet-500/10 text-violet-600 dark:text-violet-400',
     startingPrice: '$49',
-    startingPriceBn: '৪,৫০০ ৳'
+    startingPriceBn: '৪,৫০০ ৳',
+    startingPriceUsd: 49
   }
 ];
 
@@ -2050,9 +2058,13 @@ export default function Services({
 
   // Conversion helpers based on locale currency settings
   const formatPrice = (usdAmount: number) => {
-    const rate = currency === 'BDT' ? 115 : currency === 'SAR' ? 3.75 : 1;
-    const symbol = currency === 'BDT' ? '৳' : currency === 'SAR' ? 'SAR ' : '$';
-    return `${symbol}${Math.round(usdAmount * rate).toLocaleString()}`;
+    const rate =
+      currencySettings?.rates?.[currency] ??
+      (currency === 'BDT' ? 118.5 : currency === 'SAR' ? 3.75 : 1);
+    const symbol = currency === 'BDT' ? '৳' : currency === 'SAR' ? '﷼' : '$';
+    return `${symbol}${Math.round(usdAmount * rate).toLocaleString(
+      currency === 'BDT' && language === 'bn' ? 'bn-BD' : 'en-US'
+    )}`;
   };
 
   const renderPrice = (usdAmount: number, className = "") => {
@@ -2210,9 +2222,9 @@ export default function Services({
       
       {/* 1. HOME PAGE SERVICES SECTION (Top Cards + Tailored Categories ONLY) */}
       {!selectedService && isHomePage && (
-        <div className="space-y-10 sm:space-y-14 animate-in fade-in duration-300">
+        <div className="space-y-10 sm:space-y-14 lg:space-y-16 animate-in fade-in duration-300">
           {/* Header */}
-          <div className="text-center space-y-3 max-w-4xl mx-auto">
+          <div className="text-center space-y-3 md:space-y-4 max-w-4xl mx-auto">
             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black font-mono tracking-wider text-indigo-700 bg-indigo-50 border border-indigo-200 dark:text-cyan-400 dark:bg-cyan-400/10 dark:border-cyan-400/20 uppercase shadow-xs">
               <Sparkles className="w-4 h-4 text-amber-500 animate-pulse" />
               <span>{language === 'bn' ? 'ওয়েবজোনবিডি প্রিমিয়াম সার্ভিস ইকোসিস্টেম' : language === 'ar' ? 'منظومة خدمات وحلول ويب زون المتقدمة' : 'WebzoneBD Premium Service Ecosystem'}</span>
@@ -2230,12 +2242,12 @@ export default function Services({
           </div>
 
           {/* Top Fast Launch Action Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 max-w-7xl mx-auto text-left">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 md:gap-5 max-w-7xl mx-auto text-left">
             {/* Card 1: Custom Project Cost Estimator */}
             <motion.div
               whileHover={{ y: -5, scale: 1.02 }}
               transition={{ type: "spring", stiffness: 450, damping: 26 }}
-              className="relative group overflow-hidden p-3.5 sm:p-4 rounded-2xl bg-gradient-to-br from-emerald-500/15 via-teal-500/10 to-cyan-500/15 hover:from-emerald-500/25 hover:to-teal-500/25 border-2 border-emerald-500/50 dark:bg-slate-900/95 dark:hover:bg-slate-850 dark:border-emerald-500/60 shadow-lg shadow-emerald-500/10 hover:shadow-xl hover:shadow-emerald-500/25 flex flex-col justify-between text-left transition-all duration-300"
+              className="relative group overflow-hidden p-3.5 sm:p-4 md:p-5 rounded-2xl bg-gradient-to-br from-emerald-500/15 via-teal-500/10 to-cyan-500/15 hover:from-emerald-500/25 hover:to-teal-500/25 border-2 border-emerald-500/50 dark:bg-slate-900/95 dark:hover:bg-slate-800/80 dark:border-emerald-500/60 shadow-lg shadow-emerald-500/10 hover:shadow-xl hover:shadow-emerald-500/25 flex flex-col justify-between text-left transition-all duration-300"
             >
               <div className="absolute top-0 inset-x-0 h-[2.5px] bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400" />
               <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/25 dark:via-white/10 to-transparent pointer-events-none z-10" />
@@ -2303,7 +2315,7 @@ export default function Services({
             <motion.div
               whileHover={{ y: -5, scale: 1.02 }}
               transition={{ type: "spring", stiffness: 450, damping: 26 }}
-              className="relative group overflow-hidden p-3.5 sm:p-4 rounded-2xl bg-white/90 hover:bg-blue-50/40 border-2 border-neutral-200/90 dark:bg-slate-900/95 dark:hover:bg-blue-950/30 dark:border-neutral-800 hover:border-blue-500 dark:hover:border-cyan-400 shadow-lg shadow-neutral-200/50 dark:shadow-none hover:shadow-xl hover:shadow-blue-500/20 flex flex-col justify-between text-left transition-all duration-300"
+              className="relative group overflow-hidden p-3.5 sm:p-4 md:p-5 rounded-2xl bg-white/90 hover:bg-blue-50/40 border-2 border-neutral-200/90 dark:bg-slate-900/95 dark:hover:bg-blue-950/30 dark:border-neutral-800 hover:border-blue-500 dark:hover:border-cyan-400 shadow-lg shadow-neutral-200/50 dark:shadow-none hover:shadow-xl hover:shadow-blue-500/20 flex flex-col justify-between text-left transition-all duration-300"
             >
               <div className="absolute top-0 inset-x-0 h-[2.5px] bg-gradient-to-r from-blue-400 via-cyan-400 to-indigo-400 opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-blue-400/20 dark:via-cyan-400/15 to-transparent pointer-events-none z-10" />
@@ -2367,7 +2379,7 @@ export default function Services({
             <motion.div
               whileHover={{ y: -5, scale: 1.02 }}
               transition={{ type: "spring", stiffness: 450, damping: 26 }}
-              className="relative group overflow-hidden p-3.5 sm:p-4 rounded-2xl bg-white/90 hover:bg-amber-50/40 border-2 border-neutral-200/90 dark:bg-slate-900/95 dark:hover:bg-amber-950/30 dark:border-neutral-800 hover:border-amber-500 dark:hover:border-amber-400 shadow-lg shadow-neutral-200/50 dark:shadow-none hover:shadow-xl hover:shadow-amber-500/20 flex flex-col justify-between text-left transition-all duration-300"
+              className="relative group overflow-hidden p-3.5 sm:p-4 md:p-5 rounded-2xl bg-white/90 hover:bg-amber-50/40 border-2 border-neutral-200/90 dark:bg-slate-900/95 dark:hover:bg-amber-950/30 dark:border-neutral-800 hover:border-amber-500 dark:hover:border-amber-400 shadow-lg shadow-neutral-200/50 dark:shadow-none hover:shadow-xl hover:shadow-amber-500/20 flex flex-col justify-between text-left transition-all duration-300"
             >
               <div className="absolute top-0 inset-x-0 h-[2.5px] bg-gradient-to-r from-amber-400 via-orange-400 to-yellow-400 opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-amber-400/20 dark:via-amber-400/15 to-transparent pointer-events-none z-10" />
@@ -2431,7 +2443,7 @@ export default function Services({
             <motion.div
               whileHover={{ y: -5, scale: 1.02 }}
               transition={{ type: "spring", stiffness: 450, damping: 26 }}
-              className="relative group overflow-hidden p-3.5 sm:p-4 rounded-2xl bg-white/90 hover:bg-purple-50/40 border-2 border-neutral-200/90 dark:bg-slate-900/95 dark:hover:bg-purple-950/30 dark:border-neutral-800 hover:border-purple-500 dark:hover:border-purple-400 shadow-lg shadow-neutral-200/50 dark:shadow-none hover:shadow-xl hover:shadow-purple-500/20 flex flex-col justify-between text-left transition-all duration-300"
+              className="relative group overflow-hidden p-3.5 sm:p-4 md:p-5 rounded-2xl bg-white/90 hover:bg-purple-50/40 border-2 border-neutral-200/90 dark:bg-slate-900/95 dark:hover:bg-purple-950/30 dark:border-neutral-800 hover:border-purple-500 dark:hover:border-purple-400 shadow-lg shadow-neutral-200/50 dark:shadow-none hover:shadow-xl hover:shadow-purple-500/20 flex flex-col justify-between text-left transition-all duration-300"
             >
               <div className="absolute top-0 inset-x-0 h-[2.5px] bg-gradient-to-r from-purple-400 via-fuchsia-400 to-pink-400 opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-purple-400/20 dark:via-purple-400/15 to-transparent pointer-events-none z-10" />
@@ -2492,130 +2504,10 @@ export default function Services({
             </motion.div>
           </div>
 
-          {/* TAILORED CATEGORIES SECTION */}
-          <div className="space-y-6 pt-2">
-            <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 border-b border-neutral-200/80 dark:border-slate-800/80 pb-4">
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-blue-600 dark:bg-cyan-400 animate-ping inline-block" />
-                  <h3 className="text-lg sm:text-2xl font-black text-neutral-900 dark:text-white tracking-tight">
-                    {language === 'bn' ? 'টেইলর্ড ও বিশেষায়িত সার্ভিস ক্যাটাগরি' : language === 'ar' ? 'الفئات المصممة خصيصاً لاحتياجاتك' : 'Tailored Service Categories'}
-                  </h3>
-                </div>
-                <p className="text-xs text-neutral-500 dark:text-slate-400 mt-1">
-                  {language === 'bn' 
-                    ? 'আপনার প্রজেক্টের নির্দিষ্ট ক্যাটাগরিতে ক্লিক করে পূর্ণাঙ্গ সার্ভিস তালিকা ও প্যাকেজ দেখুন।' 
-                    : 'Click any tailored domain below to explore deep service packages, pricing, and specs.'}
-                </p>
-              </div>
-              <button
-                onClick={() => {
-                  setCurrentPage('services');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-cyan-400 hover:text-blue-700 dark:hover:text-cyan-300 cursor-pointer group"
-              >
-                <span>{language === 'bn' ? 'সব ক্যাটাগরি ব্রাউজ করুন' : 'Browse All Categories'}</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-              </button>
-            </div>
-
-            {/* Grid of Tailored Category Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-              {tailoredCategoriesList.map((cat) => {
-                const IconComp = cat.icon;
-                return (
-                  <div
-                    key={cat.id}
-                    onClick={() => {
-                      if (cat.id === 'google-business') {
-                        localStorage.setItem('webzone_target_services_tab', 'google-business');
-                        setActiveTab('google-business');
-                      } else {
-                        localStorage.setItem('webzone_target_services_tab', 'catalog');
-                        setActiveTab('custom-services');
-                        setActiveCategoryFilter(cat.id);
-                      }
-                      setCurrentPage('services');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className={`relative group rounded-2xl sm:rounded-3xl p-5 sm:p-6 bg-gradient-to-b ${cat.gradient} bg-white dark:bg-slate-900/90 border border-neutral-200/90 dark:border-slate-800 ${cat.borderHover} transition-all duration-300 hover:-translate-y-1.5 shadow-md hover:shadow-2xl cursor-pointer flex flex-col justify-between text-left`}
-                  >
-                    <div>
-                      {/* Top Row: Icon & Pill Badge */}
-                      <div className="flex items-center justify-between gap-2 mb-4">
-                        <div className={`p-3 rounded-2xl ${cat.iconBg} group-hover:scale-110 transition-transform`}>
-                          <IconComp className="w-6 h-6" />
-                        </div>
-                        <span className={`px-2.5 py-1 rounded-full text-[10px] font-black tracking-wide uppercase ${cat.badgeColor}`}>
-                          {language === 'bn' ? cat.badgeBn : cat.badge}
-                        </span>
-                      </div>
-
-                      {/* Category Title & Count */}
-                      <div className="space-y-1.5">
-                        <div className="flex items-baseline justify-between gap-2">
-                          <h4 className="text-sm sm:text-base font-black text-neutral-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors">
-                            {language === 'bn' ? cat.titleBn : language === 'ar' ? cat.titleAr : cat.title}
-                          </h4>
-                        </div>
-                        <span className="inline-block text-[11px] font-bold text-indigo-600 dark:text-indigo-400">
-                          {language === 'bn' ? cat.countBn : cat.count}
-                        </span>
-                        <p className="text-xs text-neutral-600 dark:text-slate-300 line-clamp-2 leading-relaxed pt-1">
-                          {language === 'bn' ? cat.descBn : language === 'ar' ? cat.descAr : cat.desc}
-                        </p>
-                      </div>
-
-                      {/* Tech & Feature Tags */}
-                      <div className="flex flex-wrap gap-1.5 pt-3.5">
-                        {cat.tags.map((tag, tagIdx) => (
-                          <span
-                            key={tagIdx}
-                            className="px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-neutral-100 dark:bg-slate-800 text-neutral-700 dark:text-slate-300 border border-neutral-200/60 dark:border-slate-700/60"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Bottom Action Strip */}
-                    <div className="pt-5 mt-4 border-t border-neutral-200/70 dark:border-slate-800/80 flex items-center justify-between gap-2">
-                      <div>
-                        <span className="text-[10px] text-neutral-400 dark:text-slate-400 block uppercase font-bold tracking-wider">
-                          {language === 'bn' ? 'শুরু মাত্র' : 'Starting at'}
-                        </span>
-                        <span className="text-xs sm:text-sm font-black text-neutral-900 dark:text-white">
-                          {language === 'bn' ? cat.startingPriceBn : cat.startingPrice}
-                        </span>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleOpenOrderModal(cat.title, 'Standard', true);
-                          }}
-                          title="WhatsApp Inquiry"
-                          className="p-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500 text-emerald-600 hover:text-white dark:text-emerald-400 dark:hover:text-white transition-all cursor-pointer"
-                        >
-                          <MessageCircle className="w-4 h-4" />
-                        </button>
-                        <div className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-neutral-900 group-hover:bg-blue-600 dark:bg-white/10 dark:group-hover:bg-cyan-500 text-white dark:text-white dark:group-hover:text-neutral-950 text-xs font-bold transition-all">
-                          <span>{language === 'bn' ? 'দেখুন' : 'Explore'}</span>
-                          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+          {/* Tailored Service Categories moved to homepage section directly below Hero */}
 
           {/* Bottom Explorer CTA Banner */}
-          <div className="relative rounded-2xl sm:rounded-3xl p-6 sm:p-10 bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-800 text-white overflow-hidden shadow-2xl text-left">
+          <div className="relative rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-12 bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-800 text-white overflow-hidden shadow-2xl text-left">
             <div className="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80')] bg-cover bg-center" />
             <div className="absolute -top-10 -right-10 w-60 h-60 bg-cyan-400/20 rounded-full blur-3xl" />
             <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
@@ -2659,366 +2551,32 @@ export default function Services({
         </div>
       )}
 
-      {/* 2. SERVICES PAGE HERO SECTION (Ultra-Premium Modern Tech Hero with Futuristic Dynamic Visual Architecture) */}
+      {/* 2. SERVICES PAGE HERO SECTION (Smart Architectural Card & 4-Service Highlight Slider) */}
       {!selectedService && !isHomePage && (
-        <motion.div 
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
-          className="relative max-w-[1360px] mx-auto rounded-3xl bg-white/80 dark:bg-slate-950/85 backdrop-blur-2xl text-neutral-900 border border-neutral-200/90 dark:border-cyan-500/25 p-6 sm:p-10 md:p-14 overflow-hidden shadow-2xl dark:shadow-[0_20px_60px_rgba(0,0,0,0.8),0_0_40px_rgba(6,182,212,0.1)] group"
-        >
-          {/* Animated Hero Top Edge Traveling Shimmer Beam */}
-          <div className="absolute top-0 left-0 right-0 h-[2.5px] overflow-hidden pointer-events-none z-20">
-            <div className="w-1/2 h-full bg-gradient-to-r from-transparent via-cyan-400 dark:via-cyan-300 to-transparent animate-hero-top-beam blur-[0.5px]" />
-          </div>
-
-          {/* Futuristic Cyber Corner Accents with pulsing neon glow */}
-          <div className="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-cyan-500/80 rounded-tl-3xl pointer-events-none z-10 animate-pulse" />
-          <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-indigo-500/80 rounded-tr-3xl pointer-events-none z-10 animate-pulse" style={{ animationDelay: '0.6s' }} />
-          <div className="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-emerald-500/80 rounded-bl-3xl pointer-events-none z-10 animate-pulse" style={{ animationDelay: '1.2s' }} />
-          <div className="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-purple-500/80 rounded-br-3xl pointer-events-none z-10 animate-pulse" style={{ animationDelay: '1.8s' }} />
-
-          {/* Service-Themed Animated Background Layer */}
-          <ServicesHeroBgAnimation language={language as 'en' | 'bn' | 'ar'} />
-          
-          <div className="relative z-10 max-w-6xl text-center mx-auto space-y-6 sm:space-y-7 pt-4 sm:pt-6">
-            {/* Eyebrow Badge */}
-            <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-[10px] sm:text-xs font-black font-mono tracking-wider text-indigo-700 bg-indigo-100/80 border border-indigo-300/70 dark:text-cyan-300 dark:bg-cyan-950/60 dark:border-cyan-500/40 uppercase shadow-sm">
-              <Sparkles className="w-4 h-4 text-cyan-500 dark:text-cyan-400 animate-pulse" />
-              <span>{language === 'bn' ? 'ওয়েবজোনবিডি এন্টারপ্রাইজ সার্ভিসেস ও ক্লাউড আর্কিটেকচার ২০২৬' : 'WebzoneBD Enterprise IT Services & Cloud Architecture 2026'}</span>
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping ml-1" />
-            </span>
-            
-            {/* Display Headline */}
-            <h1 className="text-xl xs:text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight font-display leading-[1.15] text-neutral-900 dark:text-white">
-              {language === 'bn' 
-                ? "আপনার ব্যবসাকে দিন নতুন গতি ও আধুনিক ডিজিটাল সক্ষমতা"
-                : "Empowering Your Business with Enterprise-Grade Digital Services"}
-            </h1>
-            
-            <p className="text-xs sm:text-sm md:text-base text-neutral-600 dark:text-slate-300 max-w-3xl mx-auto leading-relaxed font-sans">
-              {language === 'bn'
-                ? "কাস্টম সফটওয়্যার, হাই-স্পিড ওয়েবসাইট, ভেরিফাইড গুগল বিজনেস সেটআপ এবং আল্টিমেট গ্রোথ প্যাকেজ—আপনার স্বপ্নের প্রজেক্ট তৈরি করুন সহজে।"
-                : "Choose a custom enterprise engineering project, launch rapid business setups, or purchase fixed-price packages for guaranteed results."}
-            </p>
-
-            {/* Trust Metrics Pill Strip (Interactive Animated Cards) */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5 max-w-4xl mx-auto pt-1 text-left">
-              <motion.div 
-                whileHover={{ y: -3, scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                className="p-3 sm:p-3.5 rounded-2xl bg-white/85 dark:bg-slate-900/70 backdrop-blur-xl border border-neutral-200/90 dark:border-slate-800/80 flex items-center gap-3 shadow-sm hover:shadow-md hover:border-cyan-500/50 transition-all cursor-default group/trust"
-              >
-                <span className="text-xl sm:text-2xl transition-transform duration-300 group-hover/trust:scale-125 group-hover/trust:rotate-6">🏆</span>
-                <div>
-                  <div className="text-[11px] sm:text-xs font-black text-neutral-900 dark:text-white flex items-center gap-1.5">
-                    <span>500+ Projects</span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 animate-pulse" />
-                  </div>
-                  <div className="text-[9px] sm:text-[10px] text-neutral-500 dark:text-slate-400 font-mono">99.8% Success Rate</div>
-                </div>
-              </motion.div>
-
-              <motion.div 
-                whileHover={{ y: -3, scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                className="p-3 sm:p-3.5 rounded-2xl bg-white/85 dark:bg-slate-900/70 backdrop-blur-xl border border-neutral-200/90 dark:border-slate-800/80 flex items-center gap-3 shadow-sm hover:shadow-md hover:border-emerald-500/50 transition-all cursor-default group/trust"
-              >
-                <span className="text-xl sm:text-2xl transition-transform duration-300 group-hover/trust:scale-125 group-hover/trust:-rotate-6">⚡</span>
-                <div>
-                  <div className="text-[11px] sm:text-xs font-black text-neutral-900 dark:text-white flex items-center gap-1.5">
-                    <span>3-7 Days Delivery</span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  </div>
-                  <div className="text-[9px] sm:text-[10px] text-neutral-500 dark:text-slate-400 font-mono">Agile Sprints & SLA</div>
-                </div>
-              </motion.div>
-
-              <motion.div 
-                whileHover={{ y: -3, scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                className="p-3 sm:p-3.5 rounded-2xl bg-white/85 dark:bg-slate-900/70 backdrop-blur-xl border border-neutral-200/90 dark:border-slate-800/80 flex items-center gap-3 shadow-sm hover:shadow-md hover:border-purple-500/50 transition-all cursor-default group/trust"
-              >
-                <span className="text-xl sm:text-2xl transition-transform duration-300 group-hover/trust:scale-125 group-hover/trust:rotate-6">🛡️</span>
-                <div>
-                  <div className="text-[11px] sm:text-xs font-black text-neutral-900 dark:text-white flex items-center gap-1.5">
-                    <span>100% Code Quality</span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-purple-500 animate-pulse" />
-                  </div>
-                  <div className="text-[9px] sm:text-[10px] text-neutral-500 dark:text-slate-400 font-mono">Zero-Defect Standard</div>
-                </div>
-              </motion.div>
-
-              <motion.div 
-                whileHover={{ y: -3, scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                className="p-3 sm:p-3.5 rounded-2xl bg-white/85 dark:bg-slate-900/70 backdrop-blur-xl border border-neutral-200/90 dark:border-slate-800/80 flex items-center gap-3 shadow-sm hover:shadow-md hover:border-blue-500/50 transition-all cursor-default group/trust"
-              >
-                <span className="text-xl sm:text-2xl transition-transform duration-300 group-hover/trust:scale-125 group-hover/trust:-rotate-6">💬</span>
-                <div>
-                  <div className="text-[11px] sm:text-xs font-black text-neutral-900 dark:text-white flex items-center gap-1.5">
-                    <span>24/7 VIP Support</span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-                  </div>
-                  <div className="text-[9px] sm:text-[10px] text-neutral-500 dark:text-slate-400 font-mono">Direct WhatsApp Link</div>
-                </div>
-              </motion.div>
-            </div>
-
-            {/* Live Interactive Search Box with Trending Pills */}
-            <div className="max-w-[920px] mx-auto pt-2 space-y-3">
-              <div className="relative rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-neutral-300/90 dark:border-cyan-500/30 p-2 sm:p-2.5 flex items-center shadow-xl focus-within:border-cyan-500 dark:focus-within:border-cyan-400 focus-within:ring-2 focus-within:ring-cyan-500/20 dark:focus-within:ring-cyan-400/30 transition-all">
-                <Search className="w-5 h-5 text-neutral-400 dark:text-cyan-400 ml-2.5 sm:ml-3 shrink-0" />
-                <input 
-                  type="text" 
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={language === 'bn' 
-                    ? "সফটওয়্যার, এসইও, লারাভেল, হোস্টিং, ওয়ার্ডপ্রেস, মেটা অ্যাডস বা ই-কমার্স খুঁজুন..." 
-                    : "Search web development, SEO, Laravel, cloud hosting, marketing, POS software..."}
-                  className="w-full bg-transparent border-0 text-neutral-900 dark:text-white placeholder-neutral-400 dark:placeholder-slate-400 text-xs sm:text-sm py-1.5 sm:py-2 px-2 sm:px-3 focus:outline-none focus:ring-0 font-sans"
-                />
-                {searchQuery && (
-                  <button 
-                    onClick={() => setSearchQuery('')}
-                    className="p-1.5 text-neutral-400 hover:text-neutral-600 dark:text-slate-400 dark:hover:text-white rounded-lg hover:bg-neutral-100 dark:hover:bg-slate-800 transition-colors"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                )}
-              </div>
-
-              {/* Trending Quick Search Chips */}
-              <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-[11px]">
-                <span className="text-neutral-400 dark:text-slate-500 font-bold uppercase tracking-wider text-[10px] mr-1 font-mono">
-                  {language === 'bn' ? 'জনপ্রিয়:' : 'Trending:'}
-                </span>
-                {[
-                  { label: '🌐 Web Development', query: 'Web' },
-                  { label: '🛒 E-Commerce Store', query: 'Ecommerce' },
-                  { label: '📍 Google Maps', query: 'Google' },
-                  { label: '📈 Meta Ads', query: 'Marketing' },
-                  { label: '💻 POS Software', query: 'Software' },
-                  { label: '🎨 Graphic Design', query: 'Design' },
-                  { label: '☁️ WHMCS', query: 'WHMCS' }
-                ].map((chip, chipIdx) => (
-                  <button
-                    key={chipIdx}
-                    type="button"
-                    onClick={() => setSearchQuery(chip.query)}
-                    className="px-2.5 py-1 rounded-full bg-white/80 hover:bg-white dark:bg-slate-900/80 dark:hover:bg-slate-800 border border-neutral-200/90 dark:border-cyan-500/20 text-neutral-700 dark:text-slate-200 font-semibold cursor-pointer transition-all hover:scale-105 shadow-xs"
-                  >
-                    {chip.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Fast Launch Route Buttons (Top Cards for Services Page with Dynamic Animated Effects) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 max-w-6xl mx-auto pt-4 text-left">
-              {/* Card 1: Custom Project Cost Estimator */}
-              <motion.div
-                whileHover={{ y: -5, scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 450, damping: 26 }}
-                onClick={() => {
-                  setActiveTab('custom-services');
-                  setTimeout(() => {
-                    document.getElementById('custom-estimator-section')?.scrollIntoView({ behavior: 'smooth' });
-                  }, 150);
-                }}
-                className="relative group overflow-hidden p-4 sm:p-4.5 rounded-2xl bg-gradient-to-br from-emerald-500/15 via-teal-500/10 to-cyan-500/15 hover:from-emerald-500/25 hover:to-teal-500/25 border-2 border-emerald-500/50 dark:bg-slate-900/95 dark:hover:bg-slate-850 dark:border-emerald-500/60 shadow-lg shadow-emerald-500/10 hover:shadow-xl hover:shadow-emerald-500/25 flex flex-col justify-between text-left transition-all duration-300 cursor-pointer select-none"
-              >
-                {/* Top Accent Gradient Border Beam */}
-                <div className="absolute top-0 inset-x-0 h-[2.5px] bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400" />
-                
-                {/* Diagonal Light Sheen Shimmer Sweep on Hover */}
-                <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/25 dark:via-white/10 to-transparent pointer-events-none z-10" />
-
-                <div className="flex items-start gap-3">
-                  <div className="relative shrink-0">
-                    <span className="absolute inset-0 rounded-xl bg-emerald-400/40 animate-ping opacity-60 pointer-events-none" />
-                    <div className="relative p-2.5 sm:p-3 bg-emerald-500 group-hover:bg-emerald-600 text-white rounded-xl shadow-md shadow-emerald-500/30 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6">
-                      <Sliders className="w-4 h-4 sm:w-5 h-5 animate-pulse" />
-                    </div>
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <h4 className="text-xs sm:text-sm font-black text-neutral-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 truncate">
-                        {language === 'bn' ? "কাস্টম প্রজেক্ট কস্ট এস্টিমেটর" : "Custom Project Cost Estimator"}
-                      </h4>
-                      <span className="px-1.5 py-0.2 rounded-full text-[8px] font-black uppercase font-mono tracking-wider bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40 inline-flex items-center gap-1 shrink-0">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping inline-block" />
-                        {language === 'bn' ? "লাইভ" : "LIVE"}
-                      </span>
-                    </div>
-                    <p className="text-[10px] sm:text-[11px] text-neutral-600 dark:text-slate-300 line-clamp-1 mt-0.5 font-medium">
-                      {language === 'bn' ? "লাইভ বাজেট হিসাব ও রিকোয়ারমেন্ট পাঠান" : "Calculate instant budget & send specs"}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-3 pt-2.5 border-t border-emerald-500/20 dark:border-emerald-500/20 flex items-center justify-between w-full text-emerald-600 dark:text-emerald-400 text-xs font-bold">
-                  <span>{language === 'bn' ? 'এস্টিমেটর দেখুন' : 'Explore Estimator'}</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </motion.div>
-
-              {/* Card 2: Digital Web Development */}
-              <motion.div
-                whileHover={{ y: -5, scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 450, damping: 26 }}
-                onClick={() => {
-                  setActiveTab('digital-web-dev');
-                  setTimeout(() => {
-                    document.getElementById('services-tabs-anchor')?.scrollIntoView({ behavior: 'smooth' });
-                  }, 100);
-                }}
-                className={`relative group overflow-hidden p-4 sm:p-4.5 rounded-2xl shadow-lg flex flex-col justify-between text-left transition-all duration-300 cursor-pointer select-none ${
-                  activeTab === 'digital-web-dev'
-                    ? 'bg-blue-500/15 border-2 border-blue-500/90 dark:bg-blue-950/50 dark:border-blue-500 shadow-blue-500/20'
-                    : 'bg-white/90 hover:bg-blue-50/40 border-2 border-neutral-200/90 dark:bg-slate-900/95 dark:hover:bg-blue-950/30 dark:border-neutral-800 hover:border-blue-500 dark:hover:border-cyan-400 shadow-neutral-200/50 dark:shadow-none hover:shadow-xl hover:shadow-blue-500/20'
-                }`}
-              >
-                {/* Top Accent Gradient Border Beam */}
-                <div className="absolute top-0 inset-x-0 h-[2.5px] bg-gradient-to-r from-blue-400 via-cyan-400 to-indigo-400 opacity-0 group-hover:opacity-100 transition-opacity" />
-
-                {/* Diagonal Light Sheen Shimmer Sweep on Hover */}
-                <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-blue-400/20 dark:via-cyan-400/15 to-transparent pointer-events-none z-10" />
-
-                <div className="flex items-start gap-3">
-                  <div className="relative shrink-0">
-                    <span className="absolute inset-0 rounded-xl bg-blue-400/30 animate-pulse opacity-50 pointer-events-none" />
-                    <div className="relative p-2.5 sm:p-3 bg-blue-500/15 group-hover:bg-blue-600 rounded-xl text-blue-600 dark:text-cyan-400 group-hover:text-white transition-all duration-300 shadow-sm group-hover:scale-110 group-hover:rotate-12">
-                      <Globe className="w-4 h-4 sm:w-5 h-5 animate-pulse" />
-                    </div>
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <h4 className="text-xs sm:text-sm font-black text-neutral-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400 truncate">
-                        {language === 'bn' ? "ডিজিটাল ওয়েব ডেভেলপমেন্ট" : "Digital Web Development"}
-                      </h4>
-                      <span className="px-1.5 py-0.2 rounded-full text-[8px] font-black uppercase font-mono tracking-wider bg-blue-500/15 text-blue-700 dark:text-cyan-300 border border-blue-500/30 inline-flex items-center gap-1 shrink-0">
-                        {language === 'bn' ? "জনপ্রিয়" : "POPULAR"}
-                      </span>
-                    </div>
-                    <p className="text-[10px] sm:text-[11px] text-neutral-500 dark:text-slate-400 line-clamp-1 mt-0.5">
-                      {language === 'bn' ? "স্টার্টআপ ও কর্পোরেট ওয়েব অ্যাপ" : "Premium startup & corporate web apps"}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-3 pt-2.5 border-t border-neutral-200/60 dark:border-neutral-800/70 flex items-center justify-between w-full text-blue-600 dark:text-cyan-400 text-xs font-bold">
-                  <span>{language === 'bn' ? 'প্যাকেজসমূহ দেখুন' : 'Explore Packages'}</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </motion.div>
-
-              {/* Card 3: Google Business Setup */}
-              <motion.div
-                whileHover={{ y: -5, scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 450, damping: 26 }}
-                onClick={() => {
-                  setActiveTab('google-business');
-                  setTimeout(() => {
-                    document.getElementById('services-tabs-anchor')?.scrollIntoView({ behavior: 'smooth' });
-                  }, 100);
-                }}
-                className={`relative group overflow-hidden p-4 sm:p-4.5 rounded-2xl shadow-lg flex flex-col justify-between text-left transition-all duration-300 cursor-pointer select-none ${
-                  activeTab === 'google-business'
-                    ? 'bg-amber-500/15 border-2 border-amber-500/90 dark:bg-amber-950/50 dark:border-amber-500 shadow-amber-500/20'
-                    : 'bg-white/90 hover:bg-amber-50/40 border-2 border-neutral-200/90 dark:bg-slate-900/95 dark:hover:bg-amber-950/30 dark:border-neutral-800 hover:border-amber-500 dark:hover:border-amber-400 shadow-neutral-200/50 dark:shadow-none hover:shadow-xl hover:shadow-amber-500/20'
-                }`}
-              >
-                {/* Top Accent Gradient Border Beam */}
-                <div className="absolute top-0 inset-x-0 h-[2.5px] bg-gradient-to-r from-amber-400 via-orange-400 to-yellow-400 opacity-0 group-hover:opacity-100 transition-opacity" />
-
-                {/* Diagonal Light Sheen Shimmer Sweep on Hover */}
-                <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-amber-400/20 dark:via-amber-400/15 to-transparent pointer-events-none z-10" />
-
-                <div className="flex items-start gap-3">
-                  <div className="relative shrink-0">
-                    <span className="absolute inset-0 rounded-xl bg-amber-400/30 animate-pulse opacity-50 pointer-events-none" />
-                    <div className="relative p-2.5 sm:p-3 bg-amber-500/15 group-hover:bg-amber-500 rounded-xl text-amber-600 dark:text-amber-400 group-hover:text-white transition-all duration-300 shadow-sm group-hover:scale-110">
-                      <CheckCircle className="w-4 h-4 sm:w-5 h-5" />
-                    </div>
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <h4 className="text-xs sm:text-sm font-black text-neutral-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 truncate">
-                        {language === 'bn' ? "গুগল বিজনেস সেটআপ" : "Google Business Setup"}
-                      </h4>
-                      <span className="px-1.5 py-0.2 rounded-full text-[8px] font-black uppercase font-mono tracking-wider bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 inline-flex items-center gap-1 shrink-0">
-                        ⭐ {language === 'bn' ? "ভেরিফাইড" : "VERIFIED"}
-                      </span>
-                    </div>
-                    <p className="text-[10px] sm:text-[11px] text-neutral-500 dark:text-slate-400 line-clamp-1 mt-0.5">
-                      {language === 'bn' ? "ভেরিফাইড গুগল বিজনেস ও ম্যাপ" : "Verified Google Business profile map"}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-3 pt-2.5 border-t border-neutral-200/60 dark:border-neutral-800/70 flex items-center justify-between w-full text-amber-600 dark:text-amber-400 text-xs font-bold">
-                  <span>{language === 'bn' ? 'সেটআপ দেখুন' : 'Explore Setup'}</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </motion.div>
-
-              {/* Card 4: Business Growth Packages */}
-              <motion.div
-                whileHover={{ y: -5, scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 450, damping: 26 }}
-                onClick={() => {
-                  setActiveTab('growth-package');
-                  setTimeout(() => {
-                    document.getElementById('services-tabs-anchor')?.scrollIntoView({ behavior: 'smooth' });
-                  }, 100);
-                }}
-                className={`relative group overflow-hidden p-4 sm:p-4.5 rounded-2xl shadow-lg flex flex-col justify-between text-left transition-all duration-300 cursor-pointer select-none ${
-                  activeTab === 'growth-package'
-                    ? 'bg-purple-500/15 border-2 border-purple-500/90 dark:bg-purple-950/50 dark:border-purple-500 shadow-purple-500/20'
-                    : 'bg-white/90 hover:bg-purple-50/40 border-2 border-neutral-200/90 dark:bg-slate-900/95 dark:hover:bg-purple-950/30 dark:border-neutral-800 hover:border-purple-500 dark:hover:border-purple-400 shadow-neutral-200/50 dark:shadow-none hover:shadow-xl hover:shadow-purple-500/20'
-                }`}
-              >
-                {/* Top Accent Gradient Border Beam */}
-                <div className="absolute top-0 inset-x-0 h-[2.5px] bg-gradient-to-r from-purple-400 via-fuchsia-400 to-pink-400 opacity-0 group-hover:opacity-100 transition-opacity" />
-
-                {/* Diagonal Light Sheen Shimmer Sweep on Hover */}
-                <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-purple-400/20 dark:via-purple-400/15 to-transparent pointer-events-none z-10" />
-
-                <div className="flex items-start gap-3">
-                  <div className="relative shrink-0">
-                    <span className="absolute inset-0 rounded-xl bg-purple-400/30 animate-pulse opacity-50 pointer-events-none" />
-                    <div className="relative p-2.5 sm:p-3 bg-purple-500/15 group-hover:bg-purple-600 rounded-xl text-purple-600 dark:text-purple-400 group-hover:text-white transition-all duration-300 shadow-sm group-hover:scale-110 group-hover:-rotate-6">
-                      <TrendingUp className="w-4 h-4 sm:w-5 h-5 animate-pulse" />
-                    </div>
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <h4 className="text-xs sm:text-sm font-black text-neutral-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 truncate">
-                        {language === 'bn' ? "বিজনেস গ্রোথ প্যাকেজস" : "Business Growth Packages"}
-                      </h4>
-                      <span className="px-1.5 py-0.2 rounded-full text-[8px] font-black uppercase font-mono tracking-wider bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30 inline-flex items-center gap-1 shrink-0">
-                        🚀 {language === 'bn' ? "গ্রোথ" : "BOOST"}
-                      </span>
-                    </div>
-                    <p className="text-[10px] sm:text-[11px] text-neutral-500 dark:text-slate-400 line-clamp-1 mt-0.5">
-                      {language === 'bn' ? "ব্যবসা বৃদ্ধির মার্কেটিং প্যাকেজ" : "Full-suite digital optimization & growth"}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-3 pt-2.5 border-t border-neutral-200/60 dark:border-neutral-800/70 flex items-center justify-between w-full text-purple-600 dark:text-purple-400 text-xs font-bold">
-                  <span>{language === 'bn' ? 'গ্রোথ প্ল্যান দেখুন' : 'Explore Plans'}</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </motion.div>
-            </div>
-          </div>
-        </motion.div>
+        <ServicesHeroSpotlightSlider
+          language={language}
+          theme={theme}
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+          formatPrice={formatPrice}
+          onOpenEstimator={() => {
+            setActiveTab('custom-services');
+            setTimeout(() => {
+              document.getElementById('custom-estimator-section')?.scrollIntoView({ behavior: 'smooth' });
+            }, 150);
+          }}
+          onSelectSlide={(slideId: HeroSpotlightSlideId) => {
+            if (slideId === 'school-management') {
+              setActiveTab('all-services');
+              setActiveCategoryFilter('school-management');
+            } else {
+              setActiveTab(slideId);
+            }
+            setTimeout(() => {
+              document.getElementById('services-tabs-anchor')?.scrollIntoView({ behavior: 'smooth' });
+            }, 120);
+          }}
+        />
       )}
 
       {/* Anchor point to snap view */}
@@ -3779,8 +3337,8 @@ export default function Services({
         <div className="space-y-5">
           
           {/* Subpage menu tabs navigation (Horizontal, Full-Wide layout with custom UI gradients) */}
-          <div className="w-full max-w-7xl mx-auto px-2 sm:px-4 mb-4">
-            <div className="flex flex-nowrap md:flex-wrap items-center justify-start md:justify-center gap-2 sm:gap-3 p-2 bg-white/40 dark:bg-slate-950/20 backdrop-blur-xl rounded-2xl border border-white/60 dark:border-white/5 w-full overflow-x-auto scrollbar-none select-none shadow-xl shadow-neutral-100/40 dark:shadow-none">
+          <div className="w-full max-w-7xl mx-auto px-2 sm:px-4 md:px-6 lg:px-8 mb-4 md:mb-6">
+            <div className="flex flex-nowrap md:flex-wrap items-center justify-start md:justify-center gap-2 sm:gap-3 p-2 md:p-2.5 bg-white/40 dark:bg-slate-950/20 backdrop-blur-xl rounded-2xl border border-white/60 dark:border-white/5 w-full overflow-x-auto scrollbar-none select-none shadow-xl shadow-neutral-100/40 dark:shadow-none">
               {[
                 ...(!isHomePage ? [
                   { id: 'all-services', label: 'All Services', bn: 'সব সার্ভিসেস ক্যাটালগ', emoji: '🌐' },
@@ -3797,13 +3355,13 @@ export default function Services({
                 if (tabItem.id === 'all-services') {
                   activeGradientClass = 'bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 text-white shadow-xl shadow-blue-500/20';
                 } else if (tabItem.id === 'custom-services') {
-                  activeGradientClass = 'bg-gradient-to-r from-emerald-550 via-teal-550 to-emerald-500 text-white shadow-xl shadow-emerald-550/20';
+                  activeGradientClass = 'bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 text-white shadow-xl shadow-emerald-500/20';
                 } else if (tabItem.id === 'digital-web-dev') {
                   activeGradientClass = 'bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 text-white shadow-xl shadow-blue-500/20';
                 } else if (tabItem.id === 'google-business') {
                   activeGradientClass = 'bg-gradient-to-r from-amber-500 via-orange-500 to-yellow-500 text-white shadow-xl shadow-amber-500/20';
                 } else if (tabItem.id === 'growth-package') {
-                  activeGradientClass = 'bg-gradient-to-r from-purple-600 via-fuchsia-650 to-indigo-600 text-white shadow-xl shadow-purple-500/20';
+                  activeGradientClass = 'bg-gradient-to-r from-purple-600 via-fuchsia-600 to-indigo-600 text-white shadow-xl shadow-purple-500/20';
                 }
 
                 return (
@@ -3815,10 +3373,10 @@ export default function Services({
                         document.getElementById('services-tabs-anchor')?.scrollIntoView({ behavior: 'smooth' });
                       }, 100);
                     }}
-                    className={`flex items-center gap-2 px-4.5 py-2.5 rounded-xl text-xs font-black transition-all duration-300 cursor-pointer shrink-0 ${
+                    className={`flex items-center gap-2 px-4.5 py-2.5 rounded-xl text-xs md:text-[13px] font-black transition-all duration-300 cursor-pointer shrink-0 ${
                       isActive 
-                        ? `${activeGradientClass} scale-102 border-0` 
-                        : 'bg-white/40 dark:bg-slate-900/30 text-neutral-600 dark:text-slate-350 hover:bg-white/90 dark:hover:bg-slate-900/80 hover:text-neutral-900 dark:hover:text-white border-0 hover:shadow-md'
+                        ? `${activeGradientClass} scale-[1.02] border-0` 
+                        : 'bg-white/40 dark:bg-slate-900/30 text-neutral-600 dark:text-slate-300 hover:bg-white/90 dark:hover:bg-slate-900/80 hover:text-neutral-900 dark:hover:text-white border-0 hover:shadow-md'
                     }`}
                   >
                     <span>{tabItem.emoji}</span>
@@ -3888,10 +3446,10 @@ export default function Services({
                           ? 'bg-gradient-to-r from-emerald-500 via-green-500 to-teal-500 text-white shadow-md shadow-emerald-500/20 border border-emerald-400/20 animate-pulse'
                           : isActive
                             ? 'bg-blue-600 dark:bg-blue-500 text-white shadow-md shadow-blue-500/10'
-                            : 'bg-neutral-50 dark:bg-slate-950/65 text-neutral-600 dark:text-slate-350 hover:bg-neutral-100 dark:hover:bg-slate-900 border border-neutral-200/80 dark:border-slate-800'
+                            : 'bg-neutral-50 dark:bg-slate-950/65 text-neutral-600 dark:text-slate-300 hover:bg-neutral-100 dark:hover:bg-slate-900 border border-neutral-200/80 dark:border-slate-800'
                       }`}
                     >
-                      <IconComponent className={`w-3.5 h-3.5 ${isWa ? 'text-white animate-pulse' : isActive ? 'text-white' : 'text-neutral-405'}`} />
+                      <IconComponent className={`w-3.5 h-3.5 ${isWa ? 'text-white animate-pulse' : isActive ? 'text-white' : 'text-neutral-400'}`} />
                       <span>{localizedLabel}</span>
                     </motion.button>
                   );
@@ -3912,12 +3470,12 @@ export default function Services({
                       }
                     }
                   }}
-                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 pb-6"
+                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-7 pb-6 md:pb-10"
                 >
                   {filteredCatalogServices.length === 0 ? (
                     <div className="col-span-full text-center py-16 p-8 rounded-3xl bg-neutral-900/5 dark:bg-slate-950/20 border border-dashed border-neutral-300 dark:border-slate-800">
                       <HelpCircle className="w-12 h-12 text-blue-500 mx-auto animate-bounce" style={{ animationDuration: '3s' }} />
-                      <p className="mt-4 text-sm font-bold text-neutral-600 dark:text-slate-350 font-sans">
+                      <p className="mt-4 text-sm font-bold text-neutral-600 dark:text-slate-300 font-sans">
                         {language === 'bn' ? 'অনুরূপ কোনো কাস্টম সার্ভিস খুঁজে পাওয়া যায়নি।' : 'No matching Custom Services found with active filters.'}
                       </p>
                       <button
@@ -3925,7 +3483,7 @@ export default function Services({
                           setActiveCategoryFilter('all');
                           setSearchQuery('');
                         }}
-                        className="mt-4 px-4 py-2 bg-neutral-100 dark:bg-slate-850 hover:bg-neutral-200 dark:hover:bg-slate-800 text-xs text-blue-600 dark:text-cyan-400 font-extrabold rounded-xl border border-neutral-350 dark:border-slate-800 cursor-pointer"
+                        className="mt-4 px-4 py-2 bg-neutral-100 dark:bg-slate-800 hover:bg-neutral-200 dark:hover:bg-slate-700 text-xs text-blue-600 dark:text-cyan-400 font-extrabold rounded-xl border border-neutral-300 dark:border-slate-800 cursor-pointer"
                       >
                         {language === 'bn' ? 'ফিল্টার পরিষ্কার করুন' : 'Clear Filters to View All'}
                       </button>
@@ -4063,7 +3621,7 @@ export default function Services({
                             <div className="space-y-2">
                               <div className="flex items-center justify-between text-neutral-400 text-[10px] font-mono">
                                 <span>WebzoneBD IT</span>
-                                <span className="flex items-center gap-1 text-slate-550">
+                                <span className="flex items-center gap-1 text-slate-500">
                                   <span>{srv.projectsCompleted}+ {language === 'bn' ? 'প্রজেক্ট' : 'done'}</span>
                                 </span>
                               </div>
@@ -4071,12 +3629,12 @@ export default function Services({
                               <div className="relative group/title-container pb-1">
                                 <h3 
                                   onClick={() => handleSelectService(srv)}
-                                  className="cursor-pointer text-[18px] sm:text-[21px] font-black leading-snug transition-all duration-350 text-transparent bg-clip-text bg-gradient-to-r from-neutral-900 via-blue-950 to-indigo-950 dark:from-amber-200 dark:via-yellow-300 dark:to-amber-400 group-hover:from-blue-650 group-hover:via-indigo-650 group-hover:to-cyan-550 dark:group-hover:from-yellow-300 dark:group-hover:via-amber-450 dark:group-hover:to-rose-450"
+                                  className="cursor-pointer inline-block text-[18px] sm:text-[21px] font-black font-display leading-snug pb-0.5 transition-all duration-300 text-transparent bg-clip-text bg-gradient-to-r from-slate-900 via-blue-800 to-indigo-800 dark:from-amber-200 dark:via-yellow-300 dark:to-amber-400 group-hover:from-blue-600 group-hover:via-indigo-600 group-hover:to-cyan-500 dark:group-hover:from-yellow-300 dark:group-hover:via-amber-400 dark:group-hover:to-rose-400"
                                 >
                                   {language === 'bn' ? srv.titleBn : language === 'ar' ? srv.titleAr : srv.title}
                                 </h3>
                                 {/* Premium animated visual accent bar under title */}
-                                <div className="mt-2.5 h-[3.5px] w-20 bg-gradient-to-r from-blue-500 to-indigo-500 dark:from-amber-400 dark:to-amber-500 rounded-full group-hover:w-full group-hover:from-blue-600 group-hover:via-rose-500 group-hover:to-amber-450 transition-all duration-500 ease-out" />
+                                <div className="mt-2.5 h-[3.5px] w-20 bg-gradient-to-r from-blue-500 to-indigo-500 dark:from-amber-400 dark:to-amber-500 rounded-full group-hover:w-full group-hover:from-blue-600 group-hover:via-rose-500 group-hover:to-amber-400 transition-all duration-500 ease-out" />
                               </div>
 
                               <p className="text-[11px] sm:text-xs text-neutral-500 dark:text-slate-400 line-clamp-2 leading-relaxed h-8 md:h-10">
@@ -4086,7 +3644,7 @@ export default function Services({
 
                             {/* Key Features Included Section */}
                             <div className="border-t border-slate-100 dark:border-slate-800/80 pt-3">
-                              <span className="text-[9px] font-black text-neutral-400 dark:text-slate-550 uppercase tracking-wider block mb-1.5">
+                              <span className="text-[9px] font-black text-neutral-400 dark:text-slate-400 uppercase tracking-wider block mb-1.5">
                                 {language === 'bn' ? 'সার্ভিস সুবিধাসমূহ:' : 'Key Deliverables:'}
                               </span>
                               <ul className="space-y-1 min-h-[64px]">
@@ -4117,7 +3675,7 @@ export default function Services({
                                     color: "#6366f1"
                                   }}
                                   transition={{ type: "spring", stiffness: 450, damping: 15 }}
-                                  className="bg-neutral-100 dark:bg-slate-800 text-neutral-600 dark:text-slate-350 font-mono text-[9px] px-2 py-0.5 rounded border border-neutral-200/30 dark:border-slate-700/30 transition-all duration-350 cursor-default"
+                                  className="bg-neutral-100 dark:bg-slate-800 text-neutral-600 dark:text-slate-300 font-mono text-[9px] px-2 py-0.5 rounded border border-neutral-200/30 dark:border-slate-700/30 transition-all duration-350 cursor-default"
                                 >
                                   {tech}
                                 </motion.span>
@@ -4168,7 +3726,7 @@ export default function Services({
                                 transition={{ type: "spring", stiffness: 400, damping: 18 }}
                                 className="flex-1 min-w-[130px] rounded-xl bg-gradient-to-r from-amber-500/10 via-orange-500/5 to-transparent dark:from-amber-500/10 dark:via-yellow-500/5 dark:to-transparent p-2.5 border-l-4 border-l-amber-500 dark:border-l-amber-400 border-y border-r border-amber-100/50 dark:border-amber-900/10 shadow-xs cursor-default"
                               >
-                                <span className="text-[9px] font-black tracking-widest uppercase text-amber-600 dark:text-amber-450 flex items-center gap-1.5 mb-1 leading-none">
+                                <span className="text-[9px] font-black tracking-widest uppercase text-amber-600 dark:text-amber-400 flex items-center gap-1.5 mb-1 leading-none">
                                   <span>{language === 'bn' ? 'শুরু মাত্র' : 'STARTING AT'}</span>
                                   <span className="flex h-2 w-2 relative">
                                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
@@ -4192,14 +3750,14 @@ export default function Services({
                           </div>
 
                           {/* Footer Actions Panel */}
-                          <div className="p-4 bg-neutral-50 dark:bg-slate-950/40 border-t border-neutral-150 dark:border-slate-800/60 space-y-2 mt-auto">
+                          <div className="p-4 bg-neutral-50 dark:bg-slate-950/40 border-t border-neutral-200 dark:border-slate-800/60 space-y-2 mt-auto">
                             <div className="flex gap-2">
                               {/* View Details */}
                               <motion.button
                                 whileHover={{ scale: 1.03 }}
                                 whileTap={{ scale: 0.97 }}
                                 onClick={() => handleSelectService(srv)}
-                                className="flex-1 py-2.5 bg-neutral-200/60 hover:bg-neutral-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-neutral-850 dark:text-slate-200 text-[11px] font-bold rounded-xl transition-all duration-200 text-center cursor-pointer flex items-center justify-center gap-1 border border-neutral-300/40 dark:border-slate-700 focus:outline-none"
+                                className="flex-1 py-2.5 bg-neutral-200/60 hover:bg-neutral-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-neutral-800 dark:text-slate-200 text-[11px] font-bold rounded-xl transition-all duration-200 text-center cursor-pointer flex items-center justify-center gap-1 border border-neutral-300/40 dark:border-slate-700 focus:outline-none"
                               >
                                 <span>{language === 'bn' ? 'বিস্তারিত তথ্য' : 'View Details'}</span>
                               </motion.button>
@@ -4244,7 +3802,7 @@ export default function Services({
                   <div className="flex justify-center pt-6">
                     <button
                       onClick={() => setVisibleCount(prev => prev + 6)}
-                      className="group px-6 py-3 bg-white dark:bg-slate-900 border border-neutral-250 dark:border-slate-800 text-neutral-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-cyan-400 font-extrabold text-xs sm:text-sm rounded-xl shadow-md hover:shadow-xl hover:border-blue-500/30 transition-all duration-300 flex items-center gap-2 cursor-pointer"
+                      className="group px-6 py-3 bg-white dark:bg-slate-900 border border-neutral-200 dark:border-slate-800 text-neutral-800 dark:text-slate-200 hover:text-blue-600 dark:hover:text-cyan-400 font-extrabold text-xs sm:text-sm rounded-xl shadow-md hover:shadow-xl hover:border-blue-500/30 transition-all duration-300 flex items-center gap-2 cursor-pointer"
                     >
                       <span>{language === 'bn' ? 'আরোও সার্ভিস লোড করুন' : 'Load More Services'}</span>
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -4367,8 +3925,8 @@ export default function Services({
                             <span className="text-[10px] text-neutral-400 dark:text-slate-400 block uppercase font-bold tracking-wider">
                               {language === 'bn' ? 'শুরু মাত্র' : 'Starting at'}
                             </span>
-                            <span className="text-xs sm:text-sm font-black text-neutral-900 dark:text-white">
-                              {language === 'bn' ? cat.startingPriceBn : cat.startingPrice}
+                            <span className="text-xs sm:text-sm font-black text-neutral-900 dark:text-white tabular-nums">
+                              {formatPrice(cat.startingPriceUsd)}
                             </span>
                           </div>
                           <div className="flex items-center gap-1.5">
@@ -5908,7 +5466,7 @@ export default function Services({
                               ? `"${fpObj.titleBn}" অর্ডার প্রসেস হচ্ছে... আপনাকে WhatsApp-এ রিডাইরেক্ট করা হচ্ছে।` 
                               : `Processing WhatsApp order for "${fpObj.title}"... Redirecting now.`);
                             setTimeout(() => {
-                              window.open(`https://wa.me/966570511931?text=${encodeURIComponent(`Assalamu Alaikum WebzoneBD, I would like to order the featured package: "${fpObj.title}" (Price: $${fpObj.price}). Please guide me with the details.`)}`, '_blank');
+                              window.open(`https://wa.me/8801864000005?text=${encodeURIComponent(`Assalamu Alaikum WebzoneBD, I would like to order the featured package: "${fpObj.title}" (Price: $${fpObj.price}). Please guide me with the details.`)}`, '_blank');
                             }, 800);
                           }}
                           className="px-4 py-2 bg-gradient-to-r from-emerald-600 to-green-600 text-[10px] font-black rounded-lg hover:opacity-95 active:scale-95 text-white flex items-center gap-1 cursor-pointer"
@@ -6402,7 +5960,7 @@ export default function Services({
                       });
                       triggerToast(language === 'bn' ? `"${selectedService.titleBn || selectedService.title}" অর্ডার প্রসেস হচ্ছে... আপনাকে WhatsApp-এ রিডাইরেক্ট করা হচ্ছে।` : `Processing WhatsApp order for "${selectedService.title}"... Redirecting now.`);
                       setTimeout(() => {
-                        window.open(`https://wa.me/966570511931?text=${encodeURIComponent(`Assalamu Alaikum WebzoneBD, I would like to order the service: "${selectedService.title}" (Price: $${selectedService.startingPrice}). Please help me proceed.`)}`, '_blank');
+                        window.open(`https://wa.me/8801864000005?text=${encodeURIComponent(`Assalamu Alaikum WebzoneBD, I would like to order the service: "${selectedService.title}" (Price: $${selectedService.startingPrice}). Please help me proceed.`)}`, '_blank');
                       }, 800);
                     }}
                     className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black rounded-lg active:scale-95 transition flex items-center gap-1 cursor-pointer"
@@ -6419,7 +5977,7 @@ export default function Services({
                   </button>
 
                   <a 
-                    href="https://wa.me/966570511931" 
+                    href="https://wa.me/8801864000005" 
                     target="_blank" 
                     rel="noreferrer"
                     className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black rounded-lg active:scale-95 transition flex items-center gap-1.5"
@@ -6725,7 +6283,7 @@ export default function Services({
               {/* Call Back Request WhatsApp trigger */}
               <button 
                 onClick={() => {
-                  window.open("https://wa.me/966570511931?text=Salaam%20WebzoneBD,%20I%20would%20like%20to%20request%20a%20technical%20call%20back%20session.", "_blank");
+                  window.open("https://wa.me/8801864000005?text=Salaam%20WebzoneBD,%20I%20would%20like%20to%20request%20a%20technical%20call%20back%20session.", "_blank");
                 }}
                 className="w-full py-3 bg-emerald-55 bg-emerald-600 text-white font-extrabold text-xs rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow hover:opacity-95 text-center transition"
               >
@@ -6738,7 +6296,7 @@ export default function Services({
           {/* 4. MOBILE EXPERIENCE BOTTOM STICKY ACTIONS */}
           <div className="lg:hidden fixed bottom-[68px] md:bottom-0 left-4 right-4 md:left-0 md:right-0 bg-white/95 dark:bg-slate-950/95 border border-slate-200 dark:border-slate-800 md:border-0 md:border-t p-3 rounded-2xl md:rounded-none z-40 flex gap-2 backdrop-blur-md shadow-[0_8px_30px_rgba(0,0,0,0.08)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
             <a 
-              href="https://wa.me/966570511931"
+              href="https://wa.me/8801864000005"
               target="_blank"
               rel="noreferrer"
               className="flex-1 py-3 bg-emerald-65 bg-emerald-600 text-white font-black text-xs rounded-xl flex items-center justify-center gap-1.5"
@@ -6769,7 +6327,7 @@ export default function Services({
                 });
                 triggerToast(language === 'bn' ? `"${selectedService.titleBn || selectedService.title}" অর্ডার প্রসেস হচ্ছে... আপনাকে WhatsApp-এ রিডাইরেক্ট করা হচ্ছে।` : `Processing WhatsApp order for "${selectedService.title}"... Redirecting now.`);
                 setTimeout(() => {
-                  window.open(`https://wa.me/966570511931?text=${encodeURIComponent(`Assalamu Alaikum WebzoneBD, I would like to order the service: "${selectedService.title}" (Mobile Order - Price: $${selectedService.startingPrice}). Please guide me with the details.`)}`, '_blank');
+                  window.open(`https://wa.me/8801864000005?text=${encodeURIComponent(`Assalamu Alaikum WebzoneBD, I would like to order the service: "${selectedService.title}" (Mobile Order - Price: $${selectedService.startingPrice}). Please guide me with the details.`)}`, '_blank');
                 }, 800);
               }}
               className="flex-1 py-3 bg-emerald-650 bg-emerald-600 text-white font-black text-xs rounded-xl shadow flex items-center justify-center gap-1 cursor-pointer"
@@ -8241,7 +7799,7 @@ export default function Services({
               <motion.button
                 type="button"
                 onClick={() => {
-                  window.open(`https://wa.me/966570511931?text=${encodeURIComponent(successWaMessage)}`, '_blank');
+                  window.open(`https://wa.me/8801864000005?text=${encodeURIComponent(successWaMessage)}`, '_blank');
                   setIsSuccessPopupOpen(false);
                 }}
                 className="flex-[2] h-[76px] text-white text-base sm:text-lg font-extrabold rounded-[16px] bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#EC4899] bg-[size:200%_auto] flex items-center justify-center gap-2.5 cursor-pointer shadow-[0_15px_35px_rgba(124,58,237,0.35)]"

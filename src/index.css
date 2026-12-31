@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;950&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;605&display=swap');
 @import "tailwindcss";
 
 html,
@@ -7,6 +6,15 @@ body,
   max-width: 100vw;
   width: 100%;
   overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
@@ -211,14 +219,32 @@ body,
   }
 }
 
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
 .animate-glow-text {
-  background: linear-gradient(90deg, #00E5FF, #3B82F6, #7C3AED, #EC4899, #00E5FF);
+  background-image: linear-gradient(90deg, #0369a1 0%, #1d4ed8 28%, #6d28d9 60%, #be185d 85%, #0369a1 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  animation: text-gradient-flow 4s linear infinite, text-pulse-smooth 4s ease-in-out infinite, text-glow-neon 3s ease-in-out infinite, text-reveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: text-gradient-flow 7s ease-in-out infinite;
+}
+
+.dark .animate-glow-text {
+  background-image: linear-gradient(90deg, #22d3ee 0%, #60a5fa 28%, #a78bfa 60%, #f472b6 85%, #22d3ee 100%);
+}
+
+/* Guarantee gradient-clipped text never clips or disappears under WebKit/Blink */
+.bg-clip-text.text-transparent,
+.animate-glow-text {
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* ==========================================================================
@@ -309,13 +335,11 @@ body,
 .theme-transition-active *,
 .theme-transition-active *::before,
 .theme-transition-active *::after {
-  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-              border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-              color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-              fill 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-              stroke 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-              backdrop-filter 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition: background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              fill 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              stroke 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
 /* Hostinger-grade View Transitions API Circular Expansion Animation */
@@ -401,25 +425,71 @@ body,
   content: "";
   position: absolute;
   top: -50%;
-  left: -60%;
-  width: 30%;
+  left: 0;
+  width: 28%;
   height: 200%;
   background: linear-gradient(
     to right,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.3) 30%,
-    rgba(255, 255, 255, 0.45) 50%,
-    rgba(255, 255, 255, 0.3) 70%,
+    rgba(255, 255, 255, 0.22) 35%,
+    rgba(255, 255, 255, 0.38) 50%,
+    rgba(255, 255, 255, 0.22) 65%,
     rgba(255, 255, 255, 0) 100%
   );
-  transform: rotate(30deg);
-  animation: shine-glide 4.5s infinite ease-in-out;
+  transform: translateX(-180%) rotate(28deg);
+  animation: shine-glide 5.5s infinite cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  will-change: transform;
 }
 
 @keyframes shine-glide {
-  0% { left: -70%; }
-  30% { left: 150%; }
-  100% { left: 150%; }
+  0% { transform: translateX(-180%) rotate(28deg); }
+  36% { transform: translateX(520%) rotate(28deg); }
+  100% { transform: translateX(520%) rotate(28deg); }
+}
+
+@keyframes ambient-orb-drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(20px, -16px, 0) scale(1.06); }
+}
+
+@keyframes ambient-orb-drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-24px, 18px, 0) scale(1.08); }
+}
+
+@keyframes ambient-orb-drift-c {
+  0%, 100% { opacity: 0.45; transform: scale(0.96); }
+  50% { opacity: 0.72; transform: scale(1.06); }
+}
+
+.animate-orb-a {
+  animation: ambient-orb-drift-a 11s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-orb-b {
+  animation: ambient-orb-drift-b 13s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-orb-c {
+  animation: ambient-orb-drift-c 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-a,
+  .animate-orb-b,
+  .animate-orb-c,
+  .animate-glow-text,
+  .shine-overlay::after,
+  .animate-float,
+  .animate-pulse-slow,
+  .animate-hostinger-sun,
+  .animate-hostinger-moon {
+    animation: none !important;
+  }
 }
 
 /* 🖨️ Beautiful print styles for Order Invoice Memos */
@@ -592,3 +662,39 @@ body,
   animation: heart-ring 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
   will-change: transform, opacity;
 }
+
+/* ==========================================================================
+   TABLET & DESKTOP SAAS TYPOGRAPHY & SURFACE POLISH (MOBILE UNCHANGED)
+   ========================================================================== */
+@media (min-width: 768px) {
+  h1, h2, h3 {
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Smart, comfortable desktop reading size for cramped body & card paragraphs */
+  main p:is(.text-xs, .text-\[11px\], .text-\[12px\], .text-\[13px\], .text-sm, .md\:text-xs, .md\:text-\[13px\], .md\:text-sm):not(.text-\[9px\]):not(.text-\[10px\]):not(.font-mono):not(.uppercase):not([class*="md:text-base"]):not([class*="md:text-lg"]):not([class*="md:text-xl"]):not([class*="lg:text-base"]):not([class*="lg:text-lg"]):not([class*="lg:text-xl"]):not(button p):not(label p) {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (min-width: 1024px) {
+  main section {
+    scroll-margin-top: 5.5rem;
+  }
+
+  main p:is(.text-xs, .text-\[11px\], .text-\[12px\], .text-\[13px\], .text-sm, .md\:text-xs, .md\:text-\[13px\], .md\:text-sm, .md\:text-\[15px\]):not(.text-\[9px\]):not(.text-\[10px\]):not(.font-mono):not(.uppercase):not([class*="md:text-base"]):not([class*="md:text-lg"]):not([class*="md:text-xl"]):not([class*="lg:text-base"]):not([class*="lg:text-lg"]):not([class*="lg:text-xl"]):not(button p):not(label p) {
+    font-size: 0.9875rem;
+    line-height: 1.7;
+    letter-spacing: -0.005em;
+  }
+}
+

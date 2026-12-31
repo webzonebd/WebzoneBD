@@ -625,7 +625,7 @@ export default function DigitalWebDevelopment({
             </button>
 
             <a 
-              href="https://wa.me/966570511931"
+              href="https://wa.me/8801864000005"
               target="_blank" 
               rel="noreferrer"
               className="px-6 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm rounded-xl shadow-md hover:scale-102 transition flex items-center gap-1.5 cursor-pointer"
@@ -936,7 +936,7 @@ export default function DigitalWebDevelopment({
 
                               {/* Title and Description */}
                               <div className="space-y-1 sm:space-y-1.5">
-                                <h3 className={`text-lg sm:text-xl md:text-2xl font-black text-neutral-900 dark:text-white leading-tight group-hover:bg-gradient-to-r group-hover:${pkg.color} group-hover:bg-clip-text group-hover:text-transparent transition-all duration-300`}>
+                                <h3 className="text-lg sm:text-xl md:text-2xl font-black text-neutral-900 dark:text-white leading-tight group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-colors duration-300">
                                   {pkg.title}
                                 </h3>
                                 <p className="text-xs sm:text-[13px] text-neutral-500 dark:text-slate-400 font-medium leading-relaxed">
@@ -1800,7 +1800,7 @@ export default function DigitalWebDevelopment({
               </a>
 
               <a 
-                href="https://wa.me/966570511931" 
+                href="https://wa.me/8801864000005" 
                 target="_blank" 
                 rel="noreferrer"
                 className="px-8 py-3.5 bg-white text-blue-600 font-extrabold text-xs sm:text-sm rounded-xl hover:scale-103 transition transform cursor-pointer flex items-center gap-1.5"

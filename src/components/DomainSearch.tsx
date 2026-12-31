@@ -16,6 +16,8 @@ interface DomainSearchProps {
   setCurrentPage: (page: string) => void;
   currencySettings?: any;
   showCategories?: boolean;
+  hideSearchOnDesktop?: boolean;
+  embeddedInHero?: boolean;
 }
 
 // Domain prices in USD for cross-multiplication with active currency rates
@@ -37,12 +39,16 @@ const suggestedSuffixes = ['hub', 'cloud', 'labs', 'tech', 'online', 'store', 's
 
 export default function DomainSearch({ 
   language, 
+  theme,
   currency, 
   addToCart, 
   setCurrentPage,
   currencySettings,
-  showCategories = true
+  showCategories = true,
+  hideSearchOnDesktop = false,
+  embeddedInHero = false
 }: DomainSearchProps) {
+  const isLight = theme === 'light';
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedExt, setSelectedExt] = useState('.com');
   const [isSearching, setIsSearching] = useState(false);
@@ -458,49 +464,76 @@ export default function DomainSearch({
 
   return (
     <section 
-      id="homepage-domain-registration" 
-      className="relative w-full overflow-hidden bg-slate-900 border-y border-slate-800 pt-8 pb-5 text-white"
+      id={embeddedInHero ? 'hero-domain-registration' : 'homepage-domain-registration'}
+      className={
+        embeddedInHero
+          ? `relative w-full ${isLight ? 'text-slate-900' : 'text-white'}`
+          : `relative w-full overflow-hidden bg-slate-900 border-y border-slate-800 pt-8 pb-5 md:py-14 ${hideSearchOnDesktop ? (showCategories ? 'lg:py-12' : 'lg:hidden') : 'lg:py-16'} text-white`
+      }
     >
       {/* Absolute Decorative Floating Elements */}
-      <div className="absolute top-10 left-10 pointer-events-none opacity-20 animate-pulse" style={{ animationDuration: '5s' }}>
-        <div className="w-64 h-64 rounded-full bg-blue-500 blur-[80px]"></div>
-      </div>
-      <div className="absolute bottom-10 right-10 pointer-events-none opacity-20">
-        <div className="w-80 h-80 rounded-full bg-cyan-500 blur-[100px]"></div>
-      </div>
+      {!embeddedInHero && (
+        <>
+          <div className="absolute top-10 left-10 pointer-events-none opacity-20 animate-pulse" style={{ animationDuration: '5s' }}>
+            <div className="w-64 h-64 rounded-full bg-blue-500 blur-[80px]"></div>
+          </div>
+          <div className="absolute bottom-10 right-10 pointer-events-none opacity-20">
+            <div className="w-80 h-80 rounded-full bg-cyan-500 blur-[100px]"></div>
+          </div>
+        </>
+      )}
  
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className={embeddedInHero ? 'w-full relative z-10' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10'}>
+        <div className={hideSearchOnDesktop && !embeddedInHero ? 'lg:hidden' : ''}>
         {/* Animated Badge & Intro titles */}
-        <div className="text-center space-y-3 mb-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-500/10 border border-blue-500/20 text-xs text-cyan-400 font-mono tracking-wider uppercase" style={{ animationDuration: '2s' }}>
-            <Globe className="w-3.5 h-3.5 text-blue-400 animate-spin" style={{ animationDuration: '8s' }} />
-            <span>{currentTrans.title}</span>
+        <div className={`text-center ${embeddedInHero ? 'space-y-2 mb-3' : 'space-y-3 md:space-y-4 mb-6 md:mb-10'}`}>
+          <div
+            className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-mono tracking-wider uppercase ${
+              embeddedInHero && isLight
+                ? 'bg-blue-500/10 border-blue-500/25 text-blue-700'
+                : 'bg-blue-500/10 border-blue-500/20 text-cyan-400'
+            }`}
+            style={{ animationDuration: '2s' }}
+          >
+            <Globe
+              className={`w-3.5 h-3.5 animate-spin ${embeddedInHero && isLight ? 'text-blue-600' : 'text-blue-400'}`}
+              style={{ animationDuration: '8s' }}
+            />
+            <span className="font-bold">{currentTrans.title}</span>
           </div>
           
-          <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-white tracking-tight leading-tight max-w-3xl mx-auto">
-            {currentTrans.mainHeading}
-          </h2>
+          {!embeddedInHero ? (
+            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-black font-display text-white tracking-tight leading-tight max-w-3xl mx-auto">
+              {currentTrans.mainHeading}
+            </h2>
+          ) : (
+            <p className={`text-xs sm:text-sm font-semibold max-w-md mx-auto leading-snug ${isLight ? 'text-slate-700' : 'text-slate-200'}`}>
+              {currentTrans.mainHeading}
+            </p>
+          )}
  
-          <div className="flex flex-wrap justify-center gap-2 pt-1">
-            <button 
-              onClick={() => setCurrentPage('domain')}
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl transition-all duration-300 shadow-md shadow-blue-500/20 flex items-center gap-1.5"
-            >
-              <span>{currentTrans.ctaRegister}</span>
-              <ArrowRight className="w-3.5 h-3.5 animate-pulse" />
-            </button>
-            <button 
-              onClick={() => setCurrentPage('hosting')}
-              className="px-4 py-2 bg-slate-800/80 hover:bg-slate-700/80 text-cyan-300 font-bold text-xs rounded-xl border border-slate-700/60 transition-all duration-300"
-            >
-              {currentTrans.ctaHosting}
-            </button>
-          </div>
+          {!embeddedInHero && (
+            <div className="flex flex-wrap justify-center gap-2 md:gap-3 pt-1 md:pt-2">
+              <button 
+                onClick={() => setCurrentPage('domain')}
+                className="px-4 md:px-5 py-2 md:py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs md:text-[13px] rounded-xl transition-all duration-300 shadow-md shadow-blue-500/20 flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>{currentTrans.ctaRegister}</span>
+                <ArrowRight className="w-3.5 h-3.5 animate-pulse" />
+              </button>
+              <button 
+                onClick={() => setCurrentPage('hosting')}
+                className="px-4 md:px-5 py-2 md:py-2.5 bg-slate-800/80 hover:bg-slate-700/80 text-cyan-300 font-bold text-xs md:text-[13px] rounded-xl border border-slate-700/60 transition-all duration-300 cursor-pointer"
+              >
+                {currentTrans.ctaHosting}
+              </button>
+            </div>
+          )}
         </div>
  
         {/* LARGE Glassmorphic Domain Search Box */}
-        <div ref={domainSearchDropdownRef} className="max-w-3xl lg:max-w-4xl mx-auto mb-4 relative">
-          <div className="relative p-1.5 sm:p-2.5 md:p-3 bg-white/95 dark:bg-slate-950/80 backdrop-blur-xl rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800/80 focus-within:border-blue-500 dark:focus-within:border-cyan-500/50 shadow-xl dark:shadow-2xl focus-within:shadow-blue-500/10 transition-all duration-300">
+        <div ref={domainSearchDropdownRef} className={`${embeddedInHero ? 'max-w-xl md:max-w-2xl mb-1' : 'max-w-3xl lg:max-w-4xl mb-4 md:mb-6'} mx-auto relative`}>
+          <div className={`relative ${embeddedInHero ? 'p-1.5 sm:p-2' : 'p-1.5 sm:p-2.5 md:p-3'} bg-white/95 dark:bg-slate-950/80 backdrop-blur-xl rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800/80 focus-within:border-blue-500 dark:focus-within:border-cyan-500/50 shadow-xl dark:shadow-2xl focus-within:shadow-blue-500/10 transition-all duration-300`}>
             <form onSubmit={handleCheckAvailability} className="flex flex-col sm:flex-row items-stretch gap-1.5 md:gap-2">
               
               {/* Domain Input & Extension selector grouped on a single line for mobile & desktop */}
@@ -579,14 +612,14 @@ export default function DomainSearch({
               {/* Header */}
               <div className="px-4 py-2.5 bg-gradient-to-r from-blue-50 via-cyan-50/50 to-indigo-50/50 dark:from-blue-950/50 dark:via-cyan-950/30 dark:to-indigo-950/50 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-                  <span className="text-[11px] font-extrabold uppercase font-mono tracking-wider text-slate-200">
+                  <Sparkles className="w-3.5 h-3.5 text-blue-600 dark:text-cyan-400" />
+                  <span className="text-[11px] font-extrabold uppercase font-mono tracking-wider text-slate-700 dark:text-slate-200">
                     {language === 'bn' 
                       ? `প্রেডিক্টিভ ডোমেন সাজেশন্স (${predictiveDomainSuggestions.length}টি)` 
                       : `Predictive Domain Suggestions (${predictiveDomainSuggestions.length})`}
                   </span>
                 </div>
-                <span className="text-[10px] font-mono text-slate-400 bg-slate-900/90 px-2 py-0.5 rounded border border-slate-800">
+                <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 bg-white/80 dark:bg-slate-900/90 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-800">
                   ESC to close
                 </span>
               </div>
@@ -598,32 +631,32 @@ export default function DomainSearch({
                     <div
                       key={idx}
                       onClick={() => selectPredictiveDomain(item.fullDomain, item.ext)}
-                      className="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-800/70 transition cursor-pointer group"
+                      className="w-full flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70 transition cursor-pointer group"
                     >
                       <div className="flex items-center gap-3 min-w-0 flex-1 pr-3">
-                        <div className="w-8 h-8 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-lg bg-blue-500/10 dark:bg-cyan-500/10 text-blue-600 dark:text-cyan-400 flex items-center justify-center shrink-0">
                           <Globe className="w-4 h-4" />
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-xs sm:text-sm font-black text-white group-hover:text-cyan-400 font-mono transition truncate">
+                            <span className="text-xs sm:text-sm font-black text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-cyan-400 font-mono transition truncate">
                               {item.fullDomain}
                             </span>
-                            <span className="text-[9px] uppercase font-mono font-extrabold px-1.5 py-0.2 rounded bg-cyan-950/80 text-cyan-300 border border-cyan-800/50">
+                            <span className="text-[9px] uppercase font-mono font-extrabold px-1.5 py-0.2 rounded bg-blue-50 dark:bg-cyan-950/80 text-blue-700 dark:text-cyan-300 border border-blue-200 dark:border-cyan-800/50">
                               {item.ext}
                             </span>
                             {item.isHot && (
-                              <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-400 border border-amber-500/25">
+                              <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/25">
                                 HOT 🔥
                               </span>
                             )}
                             {item.badge && !item.isHot && (
-                              <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-slate-800 text-slate-400">
+                              <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
                                 {item.badge}
                               </span>
                             )}
                           </div>
-                          <p className="text-[10px] text-slate-400 truncate mt-0.5">
+                          <p className="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                             {language === 'bn' ? item.tagBn : item.tag}
                           </p>
                         </div>
@@ -631,7 +664,7 @@ export default function DomainSearch({
 
                       {/* Price & Action */}
                       <div className="flex items-center gap-2.5 shrink-0">
-                        <span className="text-xs font-black text-emerald-400 font-mono">
+                        <span className="text-xs font-black text-emerald-600 dark:text-emerald-400 font-mono">
                           {formatValue(item.priceUSD, item.ext)}
                         </span>
                         <button
@@ -650,7 +683,7 @@ export default function DomainSearch({
                   ))}
                 </div>
               ) : (
-                <div className="p-4 text-center text-xs text-slate-400">
+                <div className="p-4 text-center text-xs text-slate-500 dark:text-slate-400">
                   {language === 'bn' ? 'ডোমেন নামটি টাইপ করুন' : 'Type a domain name to see suggestions'}
                 </div>
               )}
@@ -658,7 +691,7 @@ export default function DomainSearch({
           )}
 
           {/* Quick interactive Domain extensions toggle row */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mt-4 overflow-x-auto pb-1.5">
+          <div className={`flex flex-wrap items-center justify-center gap-2 ${embeddedInHero ? 'mt-3' : 'mt-4'} overflow-x-auto pb-1`}>
             {['.com', '.net', '.org', '.com.bd', '.bd', '.ai'].map((ext) => (
               <motion.button
                 key={ext}
@@ -678,8 +711,12 @@ export default function DomainSearch({
                   }
                 }}
                 className={`px-3 py-1 font-bold text-[11px] rounded-lg border transition-all cursor-pointer ${
-                  selectedExt === ext 
-                    ? 'bg-cyan-500/10 border-cyan-400 text-cyan-300 shadow-md shadow-cyan-500/5' 
+                  selectedExt === ext
+                    ? embeddedInHero && isLight
+                      ? 'bg-blue-600/12 border-blue-500 text-blue-700 shadow-xs'
+                      : 'bg-cyan-500/10 border-cyan-400 text-cyan-300 shadow-md shadow-cyan-500/5'
+                    : embeddedInHero && isLight
+                    ? 'bg-white/85 border-slate-300/80 hover:border-blue-400 text-slate-700 hover:text-blue-700 shadow-2xs'
                     : 'bg-slate-950/35 border-slate-800/70 hover:border-slate-700 text-slate-400 hover:text-white'
                 }`}
               >
@@ -782,7 +819,7 @@ export default function DomainSearch({
                         </button>
                       ) : (
                         <a
-                          href="https://wa.me/966570511931"
+                          href="https://wa.me/8801864000005"
                           target="_blank"
                           rel="noreferrer"
                           className="px-4 py-2 bg-slate-900 border border-slate-800 text-slate-300 hover:text-white font-bold text-xs rounded-xl transition"
@@ -820,7 +857,7 @@ export default function DomainSearch({
                             show: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 260, damping: 20 } }
                           }}
                           key={rec.domain}
-                          className="p-3 bg-slate-950 border border-slate-905 rounded-xl flex items-center justify-between gap-2 hover:border-slate-800 transition"
+                          className="p-3 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-between gap-2 hover:border-slate-700 transition"
                         >
                           <div>
                             <span className="text-xs sm:text-sm font-semibold text-slate-200 font-mono">{rec.domain}</span>
@@ -859,6 +896,7 @@ export default function DomainSearch({
             </div>
           </motion.div>
         )}
+        </div>
 
         {/* ================================= AUTOMATED SLIDING HOSTING CATEGORIES ================================= */}
         {showCategories && (() => {
@@ -983,9 +1021,9 @@ export default function DomainSearch({
           ];
 
           return (
-            <div className="mt-14 pt-10 border-t border-slate-800/60 relative">
+            <div className={`mt-14 pt-10 md:mt-16 md:pt-12 border-t border-slate-800/60 relative ${hideSearchOnDesktop ? 'lg:mt-0 lg:pt-0 lg:border-t-0' : ''}`}>
               {/* Top Section Header */}
-              <div className="text-center max-w-3xl mx-auto mb-8 space-y-2.5 px-4">
+              <div className="text-center max-w-3xl mx-auto mb-8 md:mb-10 space-y-2.5 md:space-y-3 px-4">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-[11px] font-mono font-bold text-cyan-400 uppercase tracking-widest">
                   <Sparkles className="w-3.5 h-3.5 text-cyan-400 animate-spin" style={{ animationDuration: '6s' }} />
                   <span>{language === 'bn' ? 'নেক্সট-জেন সার্ভার আর্কিটেকচার' : language === 'ar' ? 'بنية خوادم الجيل القادم' : 'Next-Gen Server Architecture'}</span>
@@ -1076,38 +1114,36 @@ export default function DomainSearch({
                       <div
                         key={`${card.id}-${idx}`}
                         onClick={() => handleHostingCategorySelect(card.id)}
-                        className={`w-[320px] sm:w-[350px] p-6 sm:p-7 rounded-[28px] bg-gradient-to-b from-slate-950/95 via-slate-900/90 to-slate-950/95 border border-slate-800/80 ${card.borderGlow} shadow-[0_16px_40px_-15px_rgba(0,0,0,0.7)] hover:shadow-2xl transition-all duration-300 cursor-pointer group shrink-0 relative overflow-hidden flex flex-col justify-between backdrop-blur-xl hover:-translate-y-1`}
+                        className={`w-[320px] sm:w-[350px] p-6 pt-9 sm:p-7 sm:pt-9 rounded-[28px] bg-gradient-to-b from-slate-950/95 via-slate-900/90 to-slate-950/95 border border-slate-800/80 ${card.borderGlow} shadow-[0_16px_40px_-15px_rgba(0,0,0,0.7)] hover:shadow-2xl transition-all duration-300 cursor-pointer group shrink-0 relative overflow-hidden flex flex-col justify-between backdrop-blur-xl hover:-translate-y-1`}
                       >
                         {/* Top specular accent bar */}
                         <div className={`absolute top-0 inset-x-0 h-[2.5px] bg-gradient-to-r ${card.color} opacity-70 group-hover:opacity-100 group-hover:h-[3px] transition-all duration-300`} />
 
                         {/* Ambient radial color bloom */}
-                        <div className={`absolute -top-12 -right-12 w-36 h-36 rounded-full bg-gradient-to-br ${card.color} opacity-10 blur-2xl group-hover:opacity-30 group-hover:scale-125 transition-all duration-500 pointer-events-none`} />
+                        <div className={`absolute -top-12 -end-12 w-36 h-36 rounded-full bg-gradient-to-br ${card.color} opacity-10 blur-2xl group-hover:opacity-30 group-hover:scale-125 transition-all duration-500 pointer-events-none`} />
+
+                        {/* Corner Spec Badge pinned flush to top-end corner */}
+                        <span className={`absolute top-[2.5px] end-0 z-20 inline-flex items-center text-[9.5px] font-mono font-bold tracking-wider uppercase px-3 py-1 rounded-es-xl border border-t-0 border-e-0 shadow-sm ${card.badgeColor}`}>
+                          {card.badgeText}
+                        </span>
 
                         <div>
-                          {/* Top row: Icon + Spec Badge */}
-                          <div className="flex items-start justify-between gap-3 mb-4">
-                            <div className="flex items-center gap-3">
-                              <div className={`p-3 rounded-2xl bg-gradient-to-tr ${card.color} text-white flex items-center justify-center w-12 h-12 shadow-lg shadow-black/40 shrink-0 group-hover:scale-105 group-hover:rotate-1 transition-all duration-300`}>
-                                <IconComponent className="w-6 h-6 stroke-[2.2]" />
-                              </div>
-                              <div>
-                                <h4 className="text-sm sm:text-base font-black text-white group-hover:text-cyan-300 transition-colors leading-tight">
-                                  {card.title}
-                                </h4>
-                                <div className="flex items-center gap-1.5 mt-1">
-                                  <span className="inline-flex items-center gap-1 text-[9px] font-mono uppercase bg-white/5 text-slate-300 border border-white/10 px-2 py-0.5 rounded-md font-bold">
-                                    <Activity className="w-2.5 h-2.5 text-cyan-400" />
-                                    {card.tagline}
-                                  </span>
-                                </div>
+                          {/* Top row: Icon + Title side-by-side */}
+                          <div className="flex items-center gap-3 mb-4 text-start">
+                            <div className={`p-3 rounded-2xl bg-gradient-to-tr ${card.color} text-white flex items-center justify-center w-12 h-12 shadow-lg shadow-black/40 shrink-0 group-hover:scale-105 group-hover:rotate-1 transition-all duration-300`}>
+                              <IconComponent className="w-6 h-6 stroke-[2.2]" />
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <h4 className="text-sm sm:text-base font-black text-white group-hover:text-cyan-300 transition-colors leading-tight">
+                                {card.title}
+                              </h4>
+                              <div className="flex items-center gap-1.5 mt-1">
+                                <span className="inline-flex items-center gap-1 text-[9px] font-mono uppercase bg-white/5 text-slate-300 border border-white/10 px-2 py-0.5 rounded-md font-bold">
+                                  <Activity className="w-2.5 h-2.5 text-cyan-400" />
+                                  {card.tagline}
+                                </span>
                               </div>
                             </div>
-
-                            {/* Floating Top-Right Spec Badge */}
-                            <span className={`shrink-0 inline-flex items-center text-[9.5px] font-mono font-bold tracking-wider uppercase px-2.5 py-1 rounded-full border shadow-sm ${card.badgeColor}`}>
-                              {card.badgeText}
-                            </span>
                           </div>
 
                           {/* Description */}

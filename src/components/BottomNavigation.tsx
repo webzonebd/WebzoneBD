@@ -53,7 +53,7 @@ interface BottomNavigationProps {
 
 const translations = {
   en: {
-    home: "Apps",
+    home: "Home",
     hosting: "Hosting",
     services: "Services",
     store: "Store",
@@ -80,7 +80,7 @@ const translations = {
     requestQuote: "Request Project Quote",
     requestQuoteDesc: "Submit custom requirements for 24h budget estimate",
     faq: "Knowledge Base & FAQ",
-    faqDesc: "Instant answers for setup, billing & licenses",
+    faqDesc: "Instant answers for setup, billing & orders",
     exclusivePrograms: "Exclusive Programs",
     affiliateProgram: "Affiliate Partnership",
     affiliateDesc: "Earn high recurring commission on referrals",
@@ -93,7 +93,7 @@ const translations = {
     lightMode: "Light Mode",
     language: "Language",
     signInTitle: "Sign in to WebzoneBD",
-    signInDesc: "Manage cloud servers, downloads, invoices & licenses",
+    signInDesc: "Manage cloud servers, downloads, invoices & orders",
     signInBtn: "Sign In / Register",
     dashboardBtn: "Manage Account",
     signOut: "Sign Out",
@@ -141,7 +141,7 @@ const translations = {
     requestQuote: "কাস্টম প্রজেক্ট কোটেশন",
     requestQuoteDesc: "প্রয়োজনীয়তা জানিয়ে ২৪ ঘণ্টার মধ্যে বাজেট জানুন",
     faq: "সাধারণ প্রশ্নাবলী (FAQ)",
-    faqDesc: "পেমেন্ট, সেটআপ ও লাইসেন্সের দ্রুত সমাধান",
+    faqDesc: "পেমেন্ট, সেটআপ ও ডাউনলোডের দ্রুত সমাধান",
     exclusivePrograms: "বিশেষ প্রোগ্রাম ও মিডিয়া",
     affiliateProgram: "অ্যাফিলিয়েট পার্টনারশিপ",
     affiliateDesc: "রেফার করে আকর্ষণীয় কমিশন উপার্জন করুন",
@@ -154,7 +154,7 @@ const translations = {
     lightMode: "লাইট মোড",
     language: "ভাষা",
     signInTitle: "ওয়েবজোনবিডিতে লগইন করুন",
-    signInDesc: "আপনার সার্ভিস, লাইসেন্স ও অর্ডার দেখতে লগইন করুন",
+    signInDesc: "আপনার সার্ভিস, ডাউনলোড ও অর্ডার দেখতে লগইন করুন",
     signInBtn: "লগইন / রেজিস্টার",
     dashboardBtn: "অ্যাকাউন্ট ড্যাশবোর্ড",
     signOut: "সাইন আউট",
@@ -202,7 +202,7 @@ const translations = {
     requestQuote: "طلب عرض سعر مخصص",
     requestQuoteDesc: "أرسل متطلبات مشروعك للحصول على تسعيرة خلال 24 ساعة",
     faq: "الأسئلة الشائعة والمساعدة",
-    faqDesc: "إجابات فورية عن الفواتير والاشتراكات والترخيص",
+    faqDesc: "إجابات فورية عن الفواتير والاشتراكات والتنزيلات",
     exclusivePrograms: "البرامج الحصرية",
     affiliateProgram: "برنامج الشركاء والعمولة",
     affiliateDesc: "اربح عمولات دورية مجزية من الإحالات",
@@ -337,34 +337,31 @@ export default function BottomNavigation({
 
   const handleWhatsAppAction = () => {
     setIsSheetOpen(false);
-    window.open('https://wa.me/966570511931?text=Hello%20WebzoneBD%20Support%2C%20I%20need%20assistance.', '_blank');
+    window.open('https://wa.me/8801864000005?text=Hello%20WebzoneBD%20Support%2C%20I%20need%20assistance.', '_blank');
   };
 
   return (
     <>
       {/* ========================================================================= */}
-      {/* 1. SAMSUNG GALAXY STORE ONE UI DOCKED BOTTOM NAVIGATION BAR (Compact -35%) */}
+      {/* 1. MOBILE BOTTOM NAVIGATION BAR — CLEAR PILL HIGHLIGHT & FRIENDLY UX      */}
       {/* ========================================================================= */}
-      <nav 
+      <nav
         aria-label="Mobile Navigation"
+        dir={isRtl ? 'rtl' : 'ltr'}
         className="fixed bottom-0 left-0 right-0 z-40 md:hidden select-none"
         id="galaxy-store-bottom-bar"
       >
-        {/* Ambient Glassmorphism Glow Underlay */}
-        <div className="absolute -top-4 inset-x-8 h-6 bg-gradient-to-r from-blue-500/15 via-indigo-500/20 to-cyan-400/15 dark:from-blue-600/20 dark:via-indigo-500/25 dark:to-cyan-400/20 blur-xl pointer-events-none rounded-full" />
-
-        {/* Galaxy Store One UI Docked Container: Precision Profile (-6% height) with Ultra Glassmorphism */}
-        <div 
-          className="relative w-full bg-white/75 dark:bg-[#070e1e]/75 backdrop-blur-2xl border-t border-white/80 dark:border-white/10 shadow-[0_-4px_24px_rgba(0,0,0,0.06),inset_0_1px_1px_rgba(255,255,255,0.6)] dark:shadow-[0_-6px_32px_rgba(0,0,0,0.6),inset_0_1px_1px_rgba(255,255,255,0.08)] transition-colors duration-300"
+        <div
+          className="relative w-full bg-gradient-to-r from-sky-50/95 via-white/95 to-indigo-50/95 dark:from-[#0a1832]/95 dark:via-[#0d1529]/95 dark:to-[#141634]/95 backdrop-blur-2xl border-t border-blue-200/70 dark:border-cyan-500/20 shadow-[0_-8px_28px_-8px_rgba(37,99,235,0.12)] dark:shadow-[0_-10px_32px_-8px_rgba(0,0,0,0.72)] transition-colors duration-300"
           style={{
             paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 2px)'
           }}
         >
-          {/* Top Glass Specular Highlight Beam */}
-          <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-blue-400/50 dark:via-cyan-300/40 to-transparent pointer-events-none" />
+          {/* Subtle top specular accent line */}
+          <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-blue-500/40 dark:via-cyan-400/35 to-transparent pointer-events-none" />
 
-          {/* 6 Equal Tab Grid with balanced spacing (-6% compact height) */}
-          <div className="grid grid-cols-6 items-center px-1.5 pt-0.5 pb-0.5 max-w-md mx-auto relative">
+          {/* 6 Equal Tabs — Compact Friendly Pill Bar */}
+          <div className="grid grid-cols-6 gap-1 items-center px-2 pt-0.5 max-w-lg mx-auto relative">
             {galaxyNavTabs.map((tab) => {
               const IconComponent = tab.icon;
 
@@ -387,130 +384,74 @@ export default function BottomNavigation({
               return (
                 <button
                   key={tab.id}
+                  type="button"
                   id={tab.id === 'cart' ? 'nav-item-cart' : `galaxy-nav-tab-${tab.id}`}
+                  aria-current={!tab.isMenuTrigger && isActive ? 'page' : undefined}
+                  aria-expanded={tab.isMenuTrigger ? isSheetOpen : undefined}
                   onClick={() => handleTabClick(tab)}
-                  className="relative flex flex-col items-center justify-center py-0 px-0.5 group cursor-pointer focus:outline-none w-full"
-                  style={{ minHeight: '35.7px' }}
+                  className="relative flex flex-col items-center justify-center min-h-[36px] px-0.5 py-0.5 rounded-xl cursor-pointer focus:outline-none active:scale-95 transition-transform duration-150 w-full"
                 >
                   {/* Cart compatibility alias id */}
                   {tab.id === 'cart' && (
                     <span id="mobile-bottom-cart-btn" className="hidden pointer-events-none" aria-hidden="true" />
                   )}
 
-                  {/* Top active specular line tracking the selected tab (Clean solid blue, no gradient) */}
+                  {/* Clear, High-Contrast Solid Pill Highlight gliding smoothly across tabs */}
                   {isActive && (
                     <motion.div
-                      layoutId="galaxyStoreActiveTopGlow"
-                      initial={{ opacity: 0, scaleX: 0.3 }}
-                      animate={{ opacity: 1, scaleX: 1 }}
-                      exit={{ opacity: 0, scaleX: 0.3 }}
-                      className="absolute -top-[3px] w-5 h-[2px] rounded-full bg-blue-600 dark:bg-blue-400 shadow-[0_0_8px_rgba(37,99,235,0.7)]"
+                      layoutId="galaxyStoreActiveGlassPill"
+                      initial={false}
                       transition={{
                         type: 'spring',
-                        stiffness: 480,
-                        damping: 34,
-                        mass: 0.65
+                        stiffness: 460,
+                        damping: 32,
+                        mass: 0.7
                       }}
+                      className="absolute inset-0 rounded-xl bg-gradient-to-br from-blue-600 via-blue-600 to-cyan-500 shadow-[0_4px_12px_-3px_rgba(37,99,235,0.52)] dark:shadow-[0_4px_14px_-3px_rgba(14,165,233,0.42)] pointer-events-none"
                     />
                   )}
 
-                  {/* Animated Selection Container with Full-Capsule Active Bubble enclosing Icon + Text */}
-                  <motion.div
-                    animate={
-                      isActive 
-                        ? { y: -2, scale: 1.02 } 
-                        : { y: 0, scale: 1 }
-                    }
-                    transition={{
-                      type: 'spring',
-                      stiffness: 460,
-                      damping: 28,
-                      mass: 0.65
-                    }}
-                    className="relative flex flex-col items-center justify-center w-full px-1 py-0.5 rounded-xl"
+                  {/* Crisp Icon Container */}
+                  <div
+                    className={`relative z-10 flex items-center justify-center transition-colors duration-200 ${
+                      isActive
+                        ? 'text-white'
+                        : 'text-slate-600 dark:text-slate-300'
+                    }`}
                   >
-                    {/* Samsung Galaxy Store Glassmorphic Active Pill with premium scale-up and fade transition */}
-                    {isActive && (
-                      <motion.div
-                        layoutId="galaxyStoreActiveGlassPill"
-                        initial={{ opacity: 0, scale: 0.84 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.84 }}
-                        className="absolute inset-0 rounded-xl bg-blue-600/15 dark:bg-blue-500/25 backdrop-blur-md border border-blue-500/35 dark:border-blue-400/40 shadow-[0_2px_10px_rgba(37,99,235,0.2),inset_0_1px_2px_rgba(255,255,255,0.6)] dark:shadow-[0_2px_14px_rgba(59,130,246,0.3),inset_0_1px_2px_rgba(255,255,255,0.18)] -z-10 pointer-events-none"
-                        transition={{
-                          type: 'spring',
-                          stiffness: 420,
-                          damping: 28,
-                          mass: 0.58
-                        }}
-                      />
+                    <IconComponent
+                      className={`w-[16px] h-[16px] transition-transform duration-200 ${
+                        isActive ? 'stroke-[2.4] scale-105' : 'stroke-[1.9]'
+                      }`}
+                    />
+
+                    {/* Cart Count Badge */}
+                    {tab.badgeCount !== undefined && tab.badgeCount > 0 && (
+                      <motion.span
+                        initial={{ scale: 0 }}
+                        animate={{ scale: 1 }}
+                        className="absolute -top-1 -end-2 min-w-[14px] h-[14px] px-0.5 bg-rose-600 text-white font-mono text-[7.5px] font-black rounded-full flex items-center justify-center shadow-sm border-[1.5px] border-white dark:border-[#0a1222]"
+                      >
+                        {tab.badgeCount > 99 ? '99+' : tab.badgeCount}
+                      </motion.span>
                     )}
 
-                    {/* Icon container with modern kinetic physics */}
-                    <motion.div
-                      animate={
-                        isActive 
-                          ? { scale: 1.12, y: -0.5, opacity: 1 } 
-                          : { scale: 1, y: 0, opacity: 0.78 }
-                      }
-                      whileTap={{ scale: 0.82 }}
-                      transition={{
-                        type: 'spring',
-                        stiffness: 480,
-                        damping: 25
-                      }}
-                      className={`relative flex items-center justify-center transition-colors duration-200 ${
-                        isActive 
-                          ? 'text-blue-600 dark:text-blue-400' 
-                          : 'text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200'
-                      }`}
-                    >
-                      <IconComponent 
-                        className={`w-[16px] h-[16px] transition-transform duration-200 ${
-                          isActive ? 'stroke-[2.3]' : 'stroke-[1.7]'
-                        }`}
-                      />
+                    {/* Menu Open Dot Indicator */}
+                    {tab.isMenuTrigger && isSheetOpen && (
+                      <span className="absolute -top-0.5 -end-1 w-1.5 h-1.5 rounded-full bg-amber-300 ring-1 ring-blue-600" />
+                    )}
+                  </div>
 
-                      {/* Galaxy Store Notification Badge for Cart */}
-                      {tab.badgeCount !== undefined && tab.badgeCount > 0 && (
-                        <motion.span
-                          initial={{ scale: 0 }}
-                          animate={{ scale: 1 }}
-                          className="absolute -top-1 -right-2 min-w-[13px] h-[13px] px-0.5 bg-red-600 text-white font-mono text-[7.5px] font-black rounded-full flex items-center justify-center shadow-xs border-[1.5px] border-white dark:border-[#0B1020]"
-                        >
-                          {tab.badgeCount > 99 ? '99+' : tab.badgeCount}
-                        </motion.span>
-                      )}
-
-                      {/* Menu active dot indicator */}
-                      {tab.isMenuTrigger && isSheetOpen && (
-                        <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-blue-500 ring-1 ring-white dark:ring-[#0B1020]" />
-                      )}
-                    </motion.div>
-
-                    {/* One UI Label with premium scale-up & fade transition - INSIDE the active bubble */}
-                    <motion.span 
-                      initial={false}
-                      animate={
-                        isActive 
-                          ? { scale: 1.06, opacity: 1, y: 0 } 
-                          : { scale: 0.92, opacity: 0.72, y: 0 }
-                      }
-                      transition={{ 
-                        type: 'spring', 
-                        stiffness: 440, 
-                        damping: 25, 
-                        mass: 0.5 
-                      }}
-                      className={`text-[9px] sm:text-[9.5px] tracking-tight mt-0.5 transition-colors duration-200 truncate max-w-[54px] text-center leading-tight ${
-                        isActive 
-                          ? 'text-blue-600 dark:text-blue-400 font-extrabold' 
-                          : 'text-slate-500 dark:text-slate-400 font-medium'
-                      }`}
-                    >
-                      {tab.label}
-                    </motion.span>
-                  </motion.div>
+                  {/* Clear, Readable Label */}
+                  <span
+                    className={`relative z-10 text-[9.5px] tracking-tight mt-0.5 leading-none truncate max-w-full px-0.5 text-center transition-colors duration-200 ${
+                      isActive
+                        ? 'text-white font-extrabold'
+                        : 'text-slate-600 dark:text-slate-300 font-semibold'
+                    }`}
+                  >
+                    {tab.label}
+                  </span>
                 </button>
               );
             })}

@@ -162,7 +162,7 @@ export default function OffersPage({
       `🌐 Client Location: ${currency === 'SAR' ? 'Saudi Arabia' : currency === 'USD' ? 'Global' : 'Bangladesh'}\n\n` +
       `Please register my campaign offer and consult me shortly.`
     );
-    window.open(`https://wa.me/966570511931?text=${message}`, '_blank');
+    window.open(`https://wa.me/8801864000005?text=${message}`, '_blank');
     triggerToast(language === 'bn' ? 'আপনাকে হোয়াটসঅ্যাপে রিডাইরেক্ট করা হচ্ছে...' : 'Redirecting you to WhatsApp Support...');
   };
 
@@ -213,7 +213,7 @@ export default function OffersPage({
         `📝 Notes: ${orderNotes || 'None'}\n\n` +
         `Please confirm my booking slots.`
       );
-      window.open(`https://wa.me/966570511931?text=${message}`, '_blank');
+      window.open(`https://wa.me/8801864000005?text=${message}`, '_blank');
       
       // Reset form & modal
       setClientName('');

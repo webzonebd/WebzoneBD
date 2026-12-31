@@ -844,7 +844,7 @@ export default function GuestOrderTracking({
                                               setDeleteConfirm({
                                                 isOpen: true,
                                                 orderId: order.id,
-                                                itemTitle: order.itemTitle || 'Digital Product License'
+                                                itemTitle: order.itemTitle || 'Digital Product Package'
                                               });
                                               setActiveRowMenuId(null);
                                             }}
@@ -1076,7 +1076,7 @@ export default function GuestOrderTracking({
                           className="w-full inline-flex items-center justify-center gap-2 h-[46px] rounded-xl text-xs font-bold text-white bg-gradient-to-r from-emerald-500 to-teal-500 hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-emerald-500/10 cursor-pointer"
                         >
                           <Download className="w-3.5 h-3.5" />
-                          <span>Download License Package</span>
+                          <span>Download Package Files</span>
                         </a>
                       </div>
                     )}

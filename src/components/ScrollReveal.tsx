@@ -11,13 +11,24 @@ export default function ScrollReveal({ children, className = '', delay = 0 }: Sc
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      setIsRevealed(true);
+      return;
+    }
+
+    let timeoutId: ReturnType<typeof setTimeout> | null = null;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           if (delay) {
-            setTimeout(() => {
+            timeoutId = setTimeout(() => {
               setIsRevealed(true);
-            }, delay);
+            }, Math.min(delay, 250));
           } else {
             setIsRevealed(true);
           }
@@ -27,8 +38,8 @@ export default function ScrollReveal({ children, className = '', delay = 0 }: Sc
         }
       },
       {
-        threshold: 0.05, // Lower threshold so it starts animating sooner as user scrolls
-        rootMargin: '0px 0px -40px 0px', // Offset from viewport bottom for natural reveal
+        threshold: 0.02,
+        rootMargin: '0px 0px 40px 0px',
       }
     );
 
@@ -38,19 +49,21 @@ export default function ScrollReveal({ children, className = '', delay = 0 }: Sc
     }
 
     return () => {
+      if (timeoutId) clearTimeout(timeoutId);
       if (currentRef) {
         observer.unobserve(currentRef);
       }
+      observer.disconnect();
     };
   }, [delay]);
 
   return (
     <div
       ref={ref}
-      className={`transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] transform ${
-        isRevealed 
-          ? 'opacity-100 translate-y-0 scale-100' 
-          : 'opacity-0 translate-y-8 scale-[0.99] pointer-events-none'
+      className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+        isRevealed
+          ? 'opacity-100 translate-y-0 scale-100'
+          : 'opacity-0 translate-y-4 scale-[0.99]'
       } ${className}`}
     >
       {children}

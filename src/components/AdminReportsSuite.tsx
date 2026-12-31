@@ -276,7 +276,7 @@ export const AdminReportsSuite: React.FC<AdminReportsSuiteProps> = ({
     'rep-services', 'rep-financial', 'rep-marketing', 'rep-device', 'rep-browser',
     'rep-realtime', 'rep-export'
   ];
-  const currentReportTab = validTabs.includes(activeSubMenu) ? activeSubMenu : 'rep-overview';
+  const currentReportTab = validTabs.includes(activeSubMenu) ? activeSubMenu : 'rep-analytics';
 
   // 6. EXPORT FORMAT HANDLERS
   const generateCSV = (tabId: string) => {

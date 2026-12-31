@@ -1032,7 +1032,7 @@ export default function Dashboard({
       doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
       doc.text('Dhaka Office: House 4, Block F, Banani Road, Dhaka 1213', 15, 63);
       doc.text('Saudi Arabia Online Node Support Hub', 15, 67);
-      doc.text('Contact WhatsApp: +966-570511931', 15, 71);
+      doc.text('Contact WhatsApp: +8801864000005', 15, 71);
       doc.text('Email: support@webzonebd.com', 15, 75);
 
       // Right Column: Client / Customer billing details
@@ -1078,7 +1078,7 @@ export default function Dashboard({
       doc.setFont('Helvetica', 'bold');
       doc.setFontSize(9);
       doc.setTextColor(darkColor[0], darkColor[1], darkColor[2]);
-      doc.text('Product Description / License Item', 18, 102);
+      doc.text('Product Description / Package Item', 18, 102);
       doc.text('Qty', 130, 102, { align: 'center' });
       doc.text('Unit Rate', 155, 102, { align: 'right' });
       doc.text('Total', 192, 102, { align: 'right' });
@@ -1184,7 +1184,7 @@ export default function Dashboard({
       doc.setFont('Helvetica', 'normal');
       doc.setFontSize(7.5);
       doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
-      doc.text('1. This is a system-generated electronic invoice securing full digital licenses under GPL regulations.', 15, footerY + 4);
+      doc.text('1. This is a system-generated electronic invoice confirming your digital product package delivery.', 15, footerY + 4);
       doc.text('2. Downloaded software/scripts are instantly registered on our node database for support ticket authentication.', 15, footerY + 8);
       doc.text('3. Cloud hosting purchases operate with dedicated automatic cPanel allocation setups.', 15, footerY + 12);
       doc.text('Contact Hotline: +966-570511931 | Website: https://webzonebd.com | support@webzonebd.com', 15, footerY + 16);
@@ -1715,9 +1715,9 @@ ALL PHP DEPENDENCIES ARE CONFIGURED FOR SERVERS UPWARD OF VERSION 8.1.
                               <li className="flex items-start gap-2.5">
                                 <span className="p-0.5 bg-emerald-500 text-slate-950 rounded-full text-[9px] font-black w-4.5 h-4.5 flex items-center justify-center shrink-0">৩</span>
                                 <span>
-                                  {language === 'bn' 
-                                    ? 'অর্ডার শেষ হওয়ার ৫-১০ মিনিটের মধ্যেই আপনার ডাউনলোড সেন্টার ও লাইসেন্স কি ড্যাশবোর্ডে সচল হয়ে যাবে।' 
-                                    : 'Upon verification, your script archives, updates access, and dynamic licensing tools boot up automatically.'}
+                                  {language === 'bn'
+                                    ? 'অর্ডার শেষ হওয়ার ৫-১০ মিনিটের মধ্যেই আপনার ডাউনলোড সেন্টারে ফাইলগুলো ড্যাশবোর্ডে সচল হয়ে যাবে।'
+                                    : 'Upon verification, your script archives and downloads become available automatically.'}
                                 </span>
                               </li>
                               <li className="flex items-start gap-2.5">
@@ -1827,7 +1827,7 @@ ALL PHP DEPENDENCIES ARE CONFIGURED FOR SERVERS UPWARD OF VERSION 8.1.
                       <p className="text-xs text-neutral-400 dark:text-slate-400 leading-normal max-w-2xl">
                         {language === 'bn'
                           ? 'আপনার ক্রয়কৃত পিএইচপি স্ক্রিপ্ট, থিম এবং কাস্টম ডাটাবেস অটোমেশনের চলমান অবস্থা এবং প্রসেসিং টাইমলাইন দেখুন।'
-                          : 'Monitor real-time server compilation, license keys activation, and source code handover timelines.'}
+                          : 'Monitor real-time package compilation, download readiness, and source code handover timelines.'}
                       </p>
                     </div>
                     <span className="inline-flex self-start md:self-center items-center gap-1.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-[9px] font-black px-2.5 py-1 rounded-full border border-emerald-500/20 shrink-0 uppercase tracking-wide">
@@ -1883,21 +1883,21 @@ ALL PHP DEPENDENCIES ARE CONFIGURED FOR SERVERS UPWARD OF VERSION 8.1.
                       },
                       {
                         titleEn: "Software Compilation",
-                        titleBn: "ফাইল ও লাইসেন্স প্রস্তুতকরণ",
-                        descEn: "Decrypting software packages, importing core schemas, registering API shields.",
-                        descBn: "প্রিমিয়াম ফাইলসমূহ রিডিউল করে আপনার ইউনিক অ্যাকাউন্ট লাইসেন্স কি ডিক্রিপ্ট করা হচ্ছে।"
+                        titleBn: "ফাইল ও প্যাকেজ প্রস্তুতকরণ",
+                        descEn: "Preparing software packages, importing core schemas, and packaging source files.",
+                        descBn: "প্রিমিয়াম ফাইলসমূহ প্রস্তুত করে আপনার ডাউনলোড প্যাকেজ তৈরি করা হচ্ছে।"
                       },
                       {
                         titleEn: "Dispatched to Portal",
                         titleBn: "ফাইল ডাউনলোড সেন্টারে প্রেরণ",
-                        descEn: "Secure archive compiled, files and cryptographic key updated in customer center.",
+                        descEn: "Secure archive compiled, files and documentation updated in customer center.",
                         descBn: "সিস্টেম জিপ প্যাকেজ এবং সোর্স কোড কাস্টমারের ব্যক্তিগত ডাউনলোড প্যানেলে পাঠানো হয়েছে।"
                       },
                       {
                         titleEn: "Active & Secure",
                         titleBn: "সম্পূর্ণ সচল ও নিরাপদ",
-                        descEn: "Automation engine running. License signed as active, live checks fully online.",
-                        descBn: "অটোমেশন লাইসেন্স ভেরিফাইড। গ্রাহক ফাইল নামিয়ে ডেপ্লয়মেন্ট করতে সম্পূর্ণ প্রস্তুত।"
+                        descEn: "Package verified and ready. Customers can download and deploy immediately.",
+                        descBn: "প্যাকেজ ভেরিফাইড। গ্রাহক ফাইল নামিয়ে ডেপ্লয়মেন্ট করতে সম্পূর্ণ প্রস্তুত।"
                       }
                     ];
 
@@ -2562,7 +2562,7 @@ ALL PHP DEPENDENCIES ARE CONFIGURED FOR SERVERS UPWARD OF VERSION 8.1.
                                 <div className="space-y-1.5">
                                   <div className="flex items-center justify-between">
                                     <span className="p-1 px-2 border border-emerald-500/20 bg-emerald-500/10 text-emerald-600 dark:text-emerald-405 rounded text-[9px] font-mono uppercase font-bold">
-                                      🛍️ Digital Store Licensed script
+                                      🛍️ Digital Store Script Package
                                     </span>
                                     <span className="font-mono text-[10px] text-slate-400 font-bold">{getOrderSerial(ord.id)}</span>
                                   </div>
@@ -2576,7 +2576,7 @@ ALL PHP DEPENDENCIES ARE CONFIGURED FOR SERVERS UPWARD OF VERSION 8.1.
 
                                 <div className="pt-2 border-t border-slate-150 dark:border-[#10B981]/15 flex items-center justify-between gap-2">
                                   <div className="inline-flex items-center gap-1 text-[9px] text-[#10B981] font-black uppercase">
-                                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" /> Active License Security Sync
+                                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" /> Verified Source Package
                                   </div>
                                   <button 
                                     onClick={() => {
@@ -3419,7 +3419,7 @@ ALL PHP DEPENDENCIES ARE CONFIGURED FOR SERVERS UPWARD OF VERSION 8.1.
                                                   </h5>
                                                   <p className="text-[10px] text-slate-400 dark:text-slate-500 font-semibold max-w-[160px] sm:mx-auto">
                                                     {isDone
-                                                      ? (language === 'bn' ? 'কোড ফাইল এবং লাইসেন্স প্রস্তুত' : 'Zip archive & products unleashed')
+                                                      ? (language === 'bn' ? 'কোড ফাইল ও প্যাকেজ প্রস্তুত' : 'Zip archive & files ready')
                                                       : isFail
                                                                                                                  ? (language === 'bn' ? 'পেমেন্ট ব্যর্থ হওয়ায় লকড' : 'Locked due to transaction decline')
                                                          : (language === 'bn' ? 'পেমেন্ট ক্লিয়ার হলেই চালু হবে' : 'Will populate upon payment verification')}
@@ -3901,7 +3901,7 @@ ALL PHP DEPENDENCIES ARE CONFIGURED FOR SERVERS UPWARD OF VERSION 8.1.
                         </h4>
                         <p className="text-xs text-neutral-400 max-w-md mx-auto leading-relaxed">
                           {language === 'bn'
-                            ? 'বর্তমানে আপনার একাউন্টের আন্ডারে কোনো চলমান সফটওয়্যার ডেভেলপমেন্ট বা কাস্টম প্রজেক্ট সচল নেই। একটি নতুন লাইসেন্স চালু করতে "Suggest Services" ট্যাবটি চেক করুন।'
+                            ? 'বর্তমানে আপনার একাউন্টের আন্ডারে কোনো চলমান সফটওয়্যার ডেভেলপমেন্ট বা কাস্টম প্রজেক্ট সচল নেই। একটি নতুন সার্ভিস চালু করতে "Suggest Services" ট্যাবটি চেক করুন।'
                             : 'Currently no custom contracts have been launched. Select from our list of Suggested Services to instantly pre-fund and configure a system.'}
                         </p>
                       </div>
@@ -5079,7 +5079,7 @@ ALL PHP DEPENDENCIES ARE CONFIGURED FOR SERVERS UPWARD OF VERSION 8.1.
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-neutral-150 dark:border-slate-800">
                       <div>
                         <h3 className="text-base font-extrabold text-purple-600 dark:text-purple-400">🤝 এফিলিয়েট প্রোগ্রাম (Growth Partner Commission Platform)</h3>
-                        <p className="text-xs text-neutral-500">Promote licensed tools with unique referral parameters and earn high yields.</p>
+                        <p className="text-xs text-neutral-500">Promote digital tools and packages with unique referral parameters and earn high yields.</p>
                       </div>
                       <div className="flex items-center gap-2">
                         <span className="p-1 px-2.5 bg-emerald-500/10 text-emerald-500 font-mono text-[10px] font-black uppercase rounded">
@@ -5901,7 +5901,7 @@ ALL PHP DEPENDENCIES ARE CONFIGURED FOR SERVERS UPWARD OF VERSION 8.1.
                         <div className="p-3.5 bg-indigo-500/5 dark:bg-indigo-500/10 border border-indigo-500/20 rounded-xl flex items-start gap-2.5 mt-2">
                           <ShieldCheck className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
                           <p className="text-[10px] text-slate-500 dark:text-slate-405 font-medium leading-relaxed">
-                            B2B credentials will show up directly inside legal PDF invoices for server hostings & licensed transactions custom records.
+                            B2B credentials will show up directly inside legal PDF invoices for server hostings & digital product order records.
                           </p>
                         </div>
                       </div>
@@ -6606,7 +6606,7 @@ ALL PHP DEPENDENCIES ARE CONFIGURED FOR SERVERS UPWARD OF VERSION 8.1.
                     {language === 'bn' ? 'পেমেন্ট মেথড:' : 'Payment Method:'} <span className="text-blue-600 dark:text-cyan-405 font-black uppercase font-mono">{selectedInvoice.paymentMethod}</span>
                   </p>
                   <p className="text-neutral-700 dark:text-neutral-300 mt-1 text-[11px]">
-                    GPL Legal License: <span className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase">Authorized GPL Sandbox</span>
+                    Package Type: <span className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase">Full Source Package</span>
                   </p>
                 </div>
               </div>
@@ -6622,7 +6622,7 @@ ALL PHP DEPENDENCIES ARE CONFIGURED FOR SERVERS UPWARD OF VERSION 8.1.
                       <span>{language === 'bn' ? 'অনুমোদিত জিপ কোড ফাইল ডাউনলোড' : 'Authorized ZIP Source Code'}</span>
                     </h4>
                     <p className="text-[10px] text-slate-400 dark:text-slate-500 font-medium">
-                      {language === 'bn' ? 'লাইসেন্স কি এবং কমপ্লিট সোর্স কোড ইনক্লুডেড।' : 'Full package, GPL keys, and configuration deployment scripts.'}
+                      {language === 'bn' ? 'কমপ্লিট সোর্স কোড ও ডকুমেন্টেশন ইনক্লুডেড।' : 'Full package, source code files, and deployment documentation.'}
                     </p>
                   </div>
                   <button
@@ -6644,7 +6644,7 @@ ALL PHP DEPENDENCIES ARE CONFIGURED FOR SERVERS UPWARD OF VERSION 8.1.
                   <thead>
                     <tr className="border-b border-neutral-200 dark:border-slate-800 text-neutral-400 font-mono text-[9px] uppercase tracking-wider">
                       <th className="py-2.5">{language === 'bn' ? 'প্রোডাক্ট / স্ক্রিপ্ট নাম' : 'Software Solution / Script Asset'}</th>
-                      <th className="py-2.5 text-right font-mono">{language === 'bn' ? 'মূল্য' : 'Licensed Rate'}</th>
+                      <th className="py-2.5 text-right font-mono">{language === 'bn' ? 'মূল্য' : 'Package Rate'}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-neutral-100 dark:divide-slate-800 font-medium text-slate-800 dark:text-slate-200">

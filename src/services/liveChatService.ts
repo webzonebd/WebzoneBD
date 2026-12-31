@@ -247,10 +247,10 @@ export const CANNED_QUICK_REPLIES: CannedQuickReply[] = [
   {
     id: 'canned_mkt_01',
     category: 'marketplace',
-    title: 'Instant Script Download & Commercial License',
-    shortLabel: '📦 Instant Download & License',
-    text: 'As soon as your checkout is completed, your complete digital script package (ZIP) and unique lifetime commercial license key are instantly available in your dashboard under "My Downloads".',
-    tags: ['marketplace', 'scripts', 'download', 'license']
+    title: 'Instant Script Download & Full Source Code',
+    shortLabel: '📦 Instant Script Download',
+    text: 'As soon as your checkout is completed, your complete digital script package (ZIP) and setup documentation are instantly available in your dashboard under "My Downloads".',
+    tags: ['marketplace', 'scripts', 'download', 'source']
   },
   {
     id: 'canned_mkt_02',

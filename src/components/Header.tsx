@@ -17,6 +17,8 @@ import { catalogServicesData, fixedPackagesData } from './ServicesData';
 import { initialLocalBlogs } from './BlogData';
 import { sendOrderToWhatsApp, constructWhatsAppOrderSummaryMessage } from '../utils/whatsapp';
 import { MegaMenuDesktop } from './MegaMenuDesktop';
+import webzoneLogo from '../../logo.png';
+import DesktopGalaxyHubDrawer from './DesktopGalaxyHubDrawer';
 
 interface HeaderProps {
   language: Language;
@@ -735,7 +737,7 @@ export default function Header({
   const handleLiveSupportClick = () => {
     triggerToast(language === 'bn' ? 'আমাদের ২৪/৭ হোয়াটসঅ্যাপ প্রতিনিধির সাথে যোগাযোগ করা হচ্ছে...' : 'Initiating secure stream with our 24/7 WhatsApp support...');
     setTimeout(() => {
-      window.open('https://wa.me/966570511931', '_blank');
+      window.open('https://wa.me/8801864000005', '_blank');
     }, 800);
   };
   
@@ -897,7 +899,7 @@ export default function Header({
     }
   }, [user]);
 
-  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [desktopGalaxyMenuOpen, setDesktopGalaxyMenuOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const [profileDropdownOpenMobile, setProfileDropdownOpenMobile] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
@@ -945,13 +947,57 @@ export default function Header({
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        desktopSearchInputRef.current?.focus();
         setDesktopSearchOpen(true);
+      } else if (e.key === 'Escape') {
+        setDesktopSearchOpen(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
+
+  useEffect(() => {
+    if (desktopSearchOpen) {
+      const id = window.setTimeout(() => {
+        desktopSearchInputRef.current?.focus();
+      }, 40);
+      return () => window.clearTimeout(id);
+    }
+  }, [desktopSearchOpen]);
+
+  const desktopSearchResults = useMemo(() => {
+    const q = desktopSearchQuery.trim().toLowerCase();
+    if (!q) {
+      return { products: [] as Product[], services: [] as typeof catalogServicesData, blogs: [] as typeof initialLocalBlogs };
+    }
+    const products = sampleProducts
+      .filter((p) =>
+        p.name.toLowerCase().includes(q) ||
+        p.nameBn.toLowerCase().includes(q) ||
+        p.nameAr.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        p.tags.some((t) => t.toLowerCase().includes(q))
+      )
+      .slice(0, 3);
+    const services = catalogServicesData
+      .filter((s) =>
+        s.title.toLowerCase().includes(q) ||
+        s.titleBn.toLowerCase().includes(q) ||
+        s.titleAr.toLowerCase().includes(q) ||
+        s.category.toLowerCase().includes(q)
+      )
+      .slice(0, 3);
+    const blogs = initialLocalBlogs
+      .filter((b) =>
+        !b.isDraft &&
+        (b.title.toLowerCase().includes(q) ||
+          b.titleBn.toLowerCase().includes(q) ||
+          b.titleAr.toLowerCase().includes(q) ||
+          b.category.toLowerCase().includes(q))
+      )
+      .slice(0, 2);
+    return { products, services, blogs };
+  }, [desktopSearchQuery]);
 
   const [desktopLanguageOpen, setDesktopLanguageOpen] = useState(false);
   const [desktopCurrencyOpen, setDesktopCurrencyOpen] = useState(false);
@@ -1217,7 +1263,7 @@ ${orderItemsText}
 Please verify this payment and process the order. Thank you!`;
 
     const encodedMsg = encodeURIComponent(whatsappText);
-    const whatsappUrl = `https://api.whatsapp.com/send?phone=966570511931&text=${encodedMsg}`;
+    const whatsappUrl = `https://api.whatsapp.com/send?phone=8801864000005&text=${encodedMsg}`;
 
     setTimeout(() => {
       // Create guest order
@@ -1542,13 +1588,13 @@ Please verify this payment and process the order. Thank you!`;
               <span className="hidden sm:inline">info@webzonebd.com</span>
             </a>
             <a 
-              href="https://wa.me/966570511931" 
+              href="https://wa.me/8801864000005" 
               target="_blank" 
               rel="noopener noreferrer" 
               className="flex items-center gap-1.5 hover:text-emerald-500 transition-colors duration-150"
             >
               <Smartphone className="w-3.5 h-3.5 text-emerald-500" />
-              <span className="hidden sm:inline">WhatsApp: +966 570511931</span>
+              <span className="hidden sm:inline">WhatsApp: +8801864000005</span>
             </a>
             <div className="hidden xl:flex items-center gap-1.5 text-emerald-400 text-[11px] font-mono font-medium">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -1719,36 +1765,31 @@ Please verify this payment and process the order. Thank you!`;
         </div>
       </div>
 
-      {/* Main Header - Sticky Navigation (Height: 64px) */}
+      {/* Main Header - Sticky Navigation */}
       <header className={`sticky top-0 z-40 w-full transition-all duration-300 ${
         isScrolled 
-          ? 'backdrop-blur-md bg-white/90 dark:bg-neutral-950/90 shadow-lg border-b border-neutral-200/80 dark:border-neutral-850/80' 
+          ? 'backdrop-blur-md bg-white/90 dark:bg-neutral-950/90 shadow-lg border-b border-neutral-200/80 dark:border-neutral-800/80' 
           : 'bg-white dark:bg-neutral-950 border-b border-neutral-100 dark:border-neutral-900/60'
       }`}>
         <div className="max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-14 md:h-18 lg:h-19 gap-2 md:gap-3 lg:gap-4">
+          <div className="flex items-center justify-between h-14 md:h-[52px] lg:h-[59px] gap-2 md:gap-2 lg:gap-4">
             
             {/* LEFT: Logo area */}
             <div 
-              className="flex items-center space-x-1.5 md:space-x-2.5 cursor-pointer select-none shrink-0"
+              className="flex items-center space-x-1.5 md:space-x-0 cursor-pointer select-none shrink-0"
               onClick={() => setCurrentPage('home')}
               id="header-nav-logo"
             >
-              <div className="p-1.5 md:p-2.5 bg-gradient-to-tr from-blue-600 to-cyan-500 rounded-xl md:rounded-2xl text-white shadow-lg shadow-blue-500/20 hover:scale-[1.03] transition duration-200">
-                <Globe className="h-4 w-4 md:h-5 md:w-5 stroke-[2.5]" />
-              </div>
-              <div className="flex flex-col text-left font-sans">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-sm md:text-[17px] font-black tracking-tight bg-gradient-to-r from-blue-600 via-blue-500 to-cyan-500 bg-clip-text text-transparent dark:from-blue-400 dark:to-cyan-400">
-                    WebzoneBD
-                  </span>
-                  <span className="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded text-[8px] font-black uppercase font-mono bg-blue-500/10 text-blue-600 dark:text-cyan-400 border border-blue-500/20">
-                    IT Agency
-                  </span>
+              {/* Official WebzoneBD Logo with Brand Gradient Border (Mobile, Tablet & Desktop) */}
+              <div className="flex items-center p-[1.5px] rounded-xl md:rounded-2xl bg-gradient-to-r from-[#2563EB] via-[#4F46E5] to-[#06B6D4] shadow-md shadow-blue-500/20 hover:shadow-lg hover:shadow-cyan-500/25 hover:scale-[1.02] transition-all duration-200">
+                <div className="flex items-center px-2 py-0.5 lg:px-2.5 lg:py-1 rounded-[10.5px] md:rounded-[14.5px] bg-white dark:bg-white/95">
+                  <img
+                    src={webzoneLogo}
+                    alt="WebzoneBD IT Solution"
+                    className="h-5 sm:h-[22px] md:h-5 lg:h-[23px] xl:h-[26px] w-auto max-w-[120px] sm:max-w-[140px] lg:max-w-[165px] xl:max-w-[185px] object-contain block select-none"
+                    draggable={false}
+                  />
                 </div>
-                <span className="text-[7.5px] md:text-[8.5px] uppercase tracking-widest font-mono text-neutral-500 dark:text-neutral-450 font-black">
-                  IT Solution
-                </span>
               </div>
             </div>
 
@@ -1762,138 +1803,324 @@ Please verify this payment and process the order. Thank you!`;
               triggerToast={triggerToast}
             />
 
-            {/* DESKTOP SEARCH BAR ("fild") */}
-            <div className="hidden lg:flex items-center relative w-44 xl:w-60 2xl:w-72" ref={desktopSearchContainerRef}>
-              <div className="relative w-full">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-slate-500 pointer-events-none" />
-                <input
-                  ref={desktopSearchInputRef}
-                  type="text"
-                  value={desktopSearchQuery}
-                  onChange={(e) => {
-                    setDesktopSearchQuery(e.target.value);
-                    if (setSearchTerm) setSearchTerm(e.target.value);
-                  }}
-                  onFocus={() => setDesktopSearchOpen(true)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && desktopSearchQuery.trim()) {
-                      if (setSearchTerm) setSearchTerm(desktopSearchQuery.trim());
-                      setCurrentPage('marketplace');
-                      setDesktopSearchOpen(false);
-                    } else if (e.key === 'Escape') {
-                      setDesktopSearchOpen(false);
-                    }
-                  }}
-                  placeholder={
-                    language === 'bn' 
-                      ? 'সার্ভিস, ডোমেন বা স্ক্রিপ্ট...' 
-                      : language === 'ar' 
-                      ? 'ابحث عن الخدمات والاسكربتات...' 
-                      : 'Search services, scripts...'
-                  }
-                  className="w-full pl-9 pr-8 py-2 text-xs font-medium rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/90 dark:bg-slate-900/90 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500/25 focus:border-blue-500 transition-all shadow-2xs"
-                />
-                {desktopSearchQuery ? (
-                  <button 
-                    type="button"
-                    onClick={() => {
-                      setDesktopSearchQuery('');
-                      if (setSearchTerm) setSearchTerm('');
-                    }}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                ) : (
-                  <span className="hidden xl:inline-flex items-center absolute right-2.5 top-1/2 -translate-y-1/2 text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-500 dark:text-slate-400 select-none">
-                    ⌘K
-                  </span>
-                )}
-              </div>
+            {/* RIGHT: Search Icon Dropdown, Theme Toggle, Wishlist, Notifications, Cart, Login/Account */}
+            <div className="flex items-center gap-2 md:gap-1.5 lg:gap-2.5 shrink-0">
 
-              {/* Instant Search Suggestions Dropdown */}
-              <AnimatePresence>
-                {desktopSearchOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8, scale: 0.98 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                    transition={{ duration: 0.15 }}
-                    className="absolute left-0 right-0 top-full mt-2 w-72 sm:w-80 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-2xl z-50 p-3 text-left font-sans"
-                  >
-                    {desktopSearchQuery.trim() ? (
-                      <div className="space-y-1.5">
-                        <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500 px-1 font-bold">
-                          {language === 'bn' ? 'তাৎক্ষণিক সার্চ' : 'Instant Search'}
-                        </div>
-                        <button
-                          onClick={() => {
-                            if (setSearchTerm) setSearchTerm(desktopSearchQuery.trim());
-                            setCurrentPage('marketplace');
-                            setDesktopSearchOpen(false);
-                          }}
-                          className="w-full flex items-center justify-between p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:text-blue-600 dark:hover:text-cyan-400 transition"
-                        >
-                          <div className="flex items-center gap-2 truncate">
-                            <Search className="w-3.5 h-3.5 text-blue-500" />
-                            <span className="truncate">"{desktopSearchQuery}" {language === 'bn' ? 'স্টোরে খুঁজুন' : 'in Store'}</span>
-                          </div>
-                          <ArrowRight className="w-3.5 h-3.5 opacity-60" />
-                        </button>
-                        <button
-                          onClick={() => {
-                            setCurrentPage('domain');
-                            setDesktopSearchOpen(false);
-                          }}
-                          className="w-full flex items-center justify-between p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:text-blue-600 dark:hover:text-cyan-400 transition"
-                        >
-                          <div className="flex items-center gap-2 truncate">
-                            <Globe className="w-3.5 h-3.5 text-emerald-500" />
-                            <span className="truncate">{desktopSearchQuery}.com {language === 'bn' ? 'ডোমেন চেক করুন' : 'Check Domain'}</span>
-                          </div>
-                          <ArrowRight className="w-3.5 h-3.5 opacity-60" />
-                        </button>
-                      </div>
+              {/* Desktop & Tablet Search Icon Trigger + Dropdown Search & Find */}
+              <div className="hidden md:block relative" ref={desktopSearchContainerRef}>
+                <button
+                  type="button"
+                  id="desktop-header-search-btn"
+                  onClick={() => setDesktopSearchOpen((prev) => !prev)}
+                  aria-label={language === 'bn' ? 'সার্চ ও খুঁজুন' : language === 'ar' ? 'بحث واكتشاف' : 'Search & Find'}
+                  aria-expanded={desktopSearchOpen}
+                  aria-haspopup="dialog"
+                  title={language === 'bn' ? 'সার্চ করুন (⌘K)' : language === 'ar' ? 'بحث (⌘K)' : 'Search & Find (⌘K)'}
+                  className={`group relative md:p-1 lg:p-1 rounded-full border transition-all duration-200 cursor-pointer focus:outline-none ${
+                    desktopSearchOpen
+                      ? 'border-blue-500/70 bg-blue-500/10 text-blue-600 dark:text-cyan-400 shadow-sm shadow-blue-500/15'
+                      : 'border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 text-slate-700 dark:text-slate-200 hover:border-blue-400/70 hover:text-blue-600 dark:hover:text-cyan-400 hover:shadow-sm'
+                  }`}
+                >
+                  <span className={`relative flex items-center justify-center md:w-[26px] md:h-[26px] lg:w-7 lg:h-7 rounded-full transition-all duration-200 ${
+                    desktopSearchOpen
+                      ? 'bg-gradient-to-tr from-[#2563EB] via-[#4F46E5] to-[#06B6D4] text-white shadow-sm shadow-blue-500/30'
+                      : 'bg-gradient-to-tr from-[#2563EB]/20 via-[#4F46E5]/15 to-[#06B6D4]/25 dark:from-[#2563EB]/35 dark:via-[#4F46E5]/30 dark:to-[#06B6D4]/35 ring-1 ring-blue-500/20 dark:ring-cyan-400/25 text-[#2563EB] dark:text-cyan-300 group-hover:from-[#2563EB] group-hover:via-[#4F46E5] group-hover:to-[#06B6D4] group-hover:text-white group-hover:ring-transparent group-hover:shadow-sm group-hover:shadow-blue-500/30'
+                  }`}>
+                    {desktopSearchOpen ? (
+                      <X className="w-4 h-4 stroke-[2.2]" />
                     ) : (
-                      <div className="space-y-2">
-                        <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500 px-1 font-bold">
-                          {language === 'bn' ? 'জনপ্রিয় সার্চসমূহ' : 'Popular Searches'}
-                        </div>
-                        <div className="flex flex-wrap gap-1.5">
-                          {[
-                            { label: '🌐 Domain Check', page: 'domain', term: '' },
-                            { label: '⚡ Cloud VPS', page: 'hosting', term: 'vps' },
-                            { label: '🛒 eCommerce', page: 'marketplace', term: 'ecommerce' },
-                            { label: '📰 News Portal', page: 'marketplace', term: 'news' },
-                            { label: '🚀 BDIX Hosting', page: 'hosting', term: 'bdix' }
-                          ].map((item, idx) => (
+                      <Search className="w-4 h-4 stroke-[2.2]" />
+                    )}
+                  </span>
+                </button>
+
+                <AnimatePresence>
+                  {desktopSearchOpen && (
+                    <motion.div
+                      id="desktop-header-search-dropdown"
+                      role="dialog"
+                      aria-label={language === 'bn' ? 'সার্চ ও ফাইন্ড প্যানেল' : language === 'ar' ? 'لوحة البحث' : 'Search and Find Panel'}
+                      initial={{ opacity: 0, y: 10, scale: 0.97 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                      className={`absolute ${language === 'ar' ? 'left-0' : 'right-0'} top-full mt-3 w-[360px] lg:w-[440px] bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-xl border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.18)] z-50 overflow-hidden text-left font-sans`}
+                    >
+                      {/* Search & Find Input Row */}
+                      <form
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          const trimmed = desktopSearchQuery.trim();
+                          if (setSearchTerm) setSearchTerm(trimmed);
+                          setCurrentPage('marketplace');
+                          setDesktopSearchOpen(false);
+                        }}
+                        className="p-3 border-b border-slate-100 dark:border-slate-800/80"
+                      >
+                        <div className="flex items-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-50/90 dark:bg-slate-900/90 px-2.5 py-1.5 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20 transition-all">
+                          <Search className="w-4 h-4 text-[#2563EB] dark:text-cyan-400 shrink-0" />
+                          <input
+                            ref={desktopSearchInputRef}
+                            type="text"
+                            value={desktopSearchQuery}
+                            onChange={(e) => {
+                              setDesktopSearchQuery(e.target.value);
+                              if (setSearchTerm) setSearchTerm(e.target.value);
+                            }}
+                            placeholder={
+                              language === 'bn'
+                                ? 'প্রোডাক্ট, সার্ভিস, ব্লগ বা ডোমেন খুঁজুন...'
+                                : language === 'ar'
+                                ? 'ابحث عن المنتجات أو الخدمات أو النطاقات...'
+                                : 'Search products, services, blogs, domains...'
+                            }
+                            className="flex-1 min-w-0 bg-transparent border-0 outline-none text-sm font-medium text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 py-1"
+                          />
+                          {desktopSearchQuery && (
                             <button
-                              key={idx}
+                              type="button"
                               onClick={() => {
-                                if (item.term && setSearchTerm) setSearchTerm(item.term);
-                                setCurrentPage(item.page);
-                                setDesktopSearchOpen(false);
+                                setDesktopSearchQuery('');
+                                if (setSearchTerm) setSearchTerm('');
+                                desktopSearchInputRef.current?.focus();
                               }}
-                              className="px-2.5 py-1 text-[11px] font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-600 dark:hover:text-cyan-400 transition cursor-pointer"
+                              aria-label="Clear search"
+                              className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-md hover:bg-slate-200/60 dark:hover:bg-slate-800 transition cursor-pointer"
                             >
-                              {item.label}
+                              <X className="w-3.5 h-3.5" />
                             </button>
-                          ))}
+                          )}
+                          <button
+                            type="submit"
+                            className="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-gradient-to-r from-[#2563EB] via-[#4F46E5] to-[#06B6D4] hover:opacity-95 active:scale-95 transition cursor-pointer shrink-0 shadow-sm shadow-blue-500/20"
+                          >
+                            {language === 'bn' ? 'খুঁজুন' : language === 'ar' ? 'بحث' : 'Find'}
+                          </button>
+                        </div>
+                      </form>
+
+                      {/* Results & Quick Suggestions Body */}
+                      <div className="p-3 max-h-[380px] overflow-y-auto space-y-3">
+                        {desktopSearchQuery.trim() ? (
+                          <>
+                            {/* Matching Products */}
+                            {desktopSearchResults.products.length > 0 && (
+                              <div className="space-y-1.5">
+                                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500 px-1 font-bold">
+                                  {language === 'bn' ? 'ডিজিটাল প্রোডাক্ট' : language === 'ar' ? 'المنتجات الرقمية' : 'Digital Products'}
+                                </div>
+                                {desktopSearchResults.products.map((prod) => (
+                                  <button
+                                    key={prod.id}
+                                    type="button"
+                                    onClick={() => {
+                                      if (setSearchTerm) setSearchTerm(prod.name);
+                                      setCurrentPage('marketplace');
+                                      setDesktopSearchOpen(false);
+                                    }}
+                                    className="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-blue-50/80 dark:hover:bg-blue-950/40 transition text-left cursor-pointer group"
+                                  >
+                                    <img
+                                      src={prod.image}
+                                      alt={prod.name}
+                                      className="w-10 h-10 rounded-lg object-cover shrink-0 border border-slate-200/70 dark:border-slate-700/70"
+                                    />
+                                    <div className="min-w-0 flex-1">
+                                      <p className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate group-hover:text-blue-600 dark:group-hover:text-cyan-400">
+                                        {language === 'bn' ? prod.nameBn : language === 'ar' ? prod.nameAr : prod.name}
+                                      </p>
+                                      <p className="text-[11px] text-slate-500 dark:text-slate-400 capitalize">
+                                        {prod.category}
+                                      </p>
+                                    </div>
+                                    <span className="text-xs font-extrabold font-mono text-[#2563EB] dark:text-cyan-400 shrink-0">
+                                      ${prod.discountPrice ?? prod.price}
+                                    </span>
+                                  </button>
+                                ))}
+                              </div>
+                            )}
+
+                            {/* Matching Services */}
+                            {desktopSearchResults.services.length > 0 && (
+                              <div className="space-y-1.5">
+                                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500 px-1 font-bold">
+                                  {language === 'bn' ? 'আইটি সার্ভিস' : language === 'ar' ? 'الخدمات' : 'IT Services'}
+                                </div>
+                                {desktopSearchResults.services.map((srv) => (
+                                  <button
+                                    key={srv.id}
+                                    type="button"
+                                    onClick={() => {
+                                      setCurrentPage('services');
+                                      setDesktopSearchOpen(false);
+                                    }}
+                                    className="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-blue-50/80 dark:hover:bg-blue-950/40 transition text-left cursor-pointer group"
+                                  >
+                                    <div className="w-9 h-9 rounded-lg bg-gradient-to-tr from-[#2563EB]/15 to-[#06B6D4]/20 text-[#2563EB] dark:text-cyan-300 flex items-center justify-center shrink-0">
+                                      <Sparkles className="w-4 h-4" />
+                                    </div>
+                                    <div className="min-w-0 flex-1">
+                                      <p className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate group-hover:text-blue-600 dark:group-hover:text-cyan-400">
+                                        {language === 'bn' ? srv.titleBn : language === 'ar' ? srv.titleAr : srv.title}
+                                      </p>
+                                      <p className="text-[11px] text-slate-500 dark:text-slate-400 capitalize">
+                                        {language === 'bn' ? srv.categoryBn : language === 'ar' ? srv.categoryAr : srv.category}
+                                      </p>
+                                    </div>
+                                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-500 group-hover:translate-x-0.5 transition shrink-0" />
+                                  </button>
+                                ))}
+                              </div>
+                            )}
+
+                            {/* Matching Blog Posts */}
+                            {desktopSearchResults.blogs.length > 0 && (
+                              <div className="space-y-1.5">
+                                <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500 px-1 font-bold">
+                                  {language === 'bn' ? 'ব্লগ ও গাইড' : language === 'ar' ? 'المقالات' : 'Blog & Guides'}
+                                </div>
+                                {desktopSearchResults.blogs.map((post) => (
+                                  <button
+                                    key={post.id}
+                                    type="button"
+                                    onClick={() => {
+                                      setCurrentPage('blog');
+                                      setDesktopSearchOpen(false);
+                                    }}
+                                    className="w-full flex items-center gap-3 p-2 rounded-xl hover:bg-blue-50/80 dark:hover:bg-blue-950/40 transition text-left cursor-pointer group"
+                                  >
+                                    <div className="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0">
+                                      <BookOpen className="w-4 h-4" />
+                                    </div>
+                                    <p className="text-xs font-semibold text-slate-800 dark:text-slate-100 truncate flex-1 group-hover:text-blue-600 dark:group-hover:text-cyan-400">
+                                      {language === 'bn' ? post.titleBn : language === 'ar' ? post.titleAr : post.title}
+                                    </p>
+                                    <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-500 transition shrink-0" />
+                                  </button>
+                                ))}
+                              </div>
+                            )}
+
+                            {/* Direct Action Shortcuts */}
+                            <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 space-y-1">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  if (setSearchTerm) setSearchTerm(desktopSearchQuery.trim());
+                                  setCurrentPage('marketplace');
+                                  setDesktopSearchOpen(false);
+                                }}
+                                className="w-full flex items-center justify-between p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:text-blue-600 dark:hover:text-cyan-400 transition cursor-pointer"
+                              >
+                                <div className="flex items-center gap-2 truncate">
+                                  <Search className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+                                  <span className="truncate">
+                                    "{desktopSearchQuery.trim()}" {language === 'bn' ? 'ডিজিটাল স্টোরে খুঁজুন' : language === 'ar' ? 'في المتجر الرقمي' : 'in Digital Store'}
+                                  </span>
+                                </div>
+                                <ArrowRight className="w-3.5 h-3.5 opacity-60 shrink-0" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setCurrentPage('domain');
+                                  setDesktopSearchOpen(false);
+                                }}
+                                className="w-full flex items-center justify-between p-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:text-blue-600 dark:hover:text-cyan-400 transition cursor-pointer"
+                              >
+                                <div className="flex items-center gap-2 truncate">
+                                  <Globe className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                                  <span className="truncate">
+                                    {desktopSearchQuery.trim().replace(/\s+/g, '').toLowerCase()}.com {language === 'bn' ? 'ডোমেন চেক করুন' : language === 'ar' ? 'فحص النطاق' : 'Check Domain'}
+                                  </span>
+                                </div>
+                                <ArrowRight className="w-3.5 h-3.5 opacity-60 shrink-0" />
+                              </button>
+                            </div>
+                          </>
+                        ) : (
+                          <>
+                            <div className="space-y-2">
+                              <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500 px-1 font-bold">
+                                {language === 'bn' ? 'জনপ্রিয় সার্চসমূহ' : language === 'ar' ? 'عمليات البحث الشائعة' : 'Popular Searches'}
+                              </div>
+                              <div className="flex flex-wrap gap-1.5">
+                                {[
+                                  { label: language === 'bn' ? 'ডোমেন চেক' : language === 'ar' ? 'فحص النطاق' : 'Domain Check', page: 'domain', term: '' },
+                                  { label: language === 'bn' ? 'ক্লাউড ভিপিএস' : language === 'ar' ? 'خادم سحابي' : 'Cloud VPS', page: 'hosting', term: 'vps' },
+                                  { label: language === 'bn' ? 'ই-কমার্স স্ক্রিপ্ট' : language === 'ar' ? 'متجر إلكتروني' : 'eCommerce', page: 'marketplace', term: 'ecommerce' },
+                                  { label: language === 'bn' ? 'নিউজ পোর্টাল' : language === 'ar' ? 'بوابة أخبار' : 'News Portal', page: 'marketplace', term: 'news' },
+                                  { label: language === 'bn' ? 'বিডিআইএক্স হোস্টিং' : language === 'ar' ? 'استضافة BDIX' : 'BDIX Hosting', page: 'hosting', term: 'bdix' },
+                                  { label: language === 'bn' ? 'এসইও সার্ভিস' : language === 'ar' ? 'خدمة SEO' : 'SEO Service', page: 'services', term: 'seo' }
+                                ].map((item, idx) => (
+                                  <button
+                                    key={idx}
+                                    type="button"
+                                    onClick={() => {
+                                      if (item.term && setSearchTerm) setSearchTerm(item.term);
+                                      setCurrentPage(item.page);
+                                      setDesktopSearchOpen(false);
+                                    }}
+                                    className="px-3 py-1.5 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 hover:bg-blue-50 dark:hover:bg-blue-950/60 hover:text-blue-600 dark:hover:text-cyan-400 transition cursor-pointer"
+                                  >
+                                    {item.label}
+                                  </button>
+                                ))}
+                              </div>
+                            </div>
+
+                            <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                              <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 dark:text-slate-500 px-1 font-bold">
+                                {language === 'bn' ? 'দ্রুত ব্রাউজ করুন' : language === 'ar' ? 'تصفح سريع' : 'Quick Browse'}
+                              </div>
+                              <div className="grid grid-cols-2 gap-1.5">
+                                {[
+                                  { label: language === 'bn' ? 'ডিজিটাল স্টোর' : language === 'ar' ? 'المتجر الرقمي' : 'Digital Store', page: 'marketplace', icon: Store },
+                                  { label: language === 'bn' ? 'আইটি সার্ভিস' : language === 'ar' ? 'الخدمات' : 'IT Services', page: 'services', icon: Code },
+                                  { label: language === 'bn' ? 'ওয়েব হোস্টিং' : language === 'ar' ? 'الاستضافة' : 'Web Hosting', page: 'hosting', icon: Server },
+                                  { label: language === 'bn' ? 'ডোমেন সার্চ' : language === 'ar' ? 'النطاقات' : 'Domain Search', page: 'domain', icon: Globe }
+                                ].map((cat) => {
+                                  const Icon = cat.icon;
+                                  return (
+                                    <button
+                                      key={cat.page}
+                                      type="button"
+                                      onClick={() => {
+                                        setCurrentPage(cat.page);
+                                        setDesktopSearchOpen(false);
+                                      }}
+                                      className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 hover:bg-blue-50 dark:hover:bg-blue-950/40 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-cyan-400 transition cursor-pointer"
+                                    >
+                                      <Icon className="w-3.5 h-3.5 text-[#2563EB] dark:text-cyan-400 shrink-0" />
+                                      <span className="truncate">{cat.label}</span>
+                                    </button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          </>
+                        )}
+                      </div>
+
+                      {/* Subtle Keyboard Hint Footer */}
+                      <div className="px-3.5 py-2 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/50 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                        <span>{language === 'bn' ? 'খুঁজতে Enter চাপুন' : language === 'ar' ? 'اضغط Enter للبحث' : 'Press Enter to find'}</span>
+                        <div className="flex items-center gap-2 font-mono text-[10px]">
+                          <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">⌘K</kbd>
+                          <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">ESC</kbd>
                         </div>
                       </div>
-                    )}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* RIGHT: Theme Toggle, Wishlist, Notifications, Cart, Login, Register, User Account */}
-            <div className="flex items-center gap-2 lg:gap-3 shrink-0">
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
               
-              {/* Hostinger-Style Animated Theme Selector Toggle */}
+              {/* Hostinger-Style Animated Theme Selector Toggle (Mobile only; Desktop uses Galaxy Hub Menu drawer) */}
               <button 
                 onClick={(e) => setTheme(theme === 'light' ? 'dark' : 'light', e)}
-                className={`relative p-2 rounded-xl border transition-all duration-300 cursor-pointer shadow-xs hover:shadow-md hover:scale-105 active:scale-95 group overflow-hidden ${
+                className={`relative md:hidden p-2 rounded-xl border transition-all duration-200 cursor-pointer shadow-xs hover:shadow-md hover:scale-105 active:scale-95 group overflow-hidden ${
                   theme === 'light'
                     ? 'border-slate-300 bg-slate-100/90 hover:bg-slate-200/90 text-indigo-700'
                     : 'border-slate-700 bg-slate-900/90 hover:bg-slate-800 text-amber-400'
@@ -1901,21 +2128,25 @@ Please verify this payment and process the order. Thank you!`;
                 aria-label="Toggle Theme"
                 title={theme === 'light' ? 'Switch to Dark Mode (Hostinger Theme Engine)' : 'Switch to Light Mode (Hostinger Theme Engine)'}
               >
-                <div className="relative z-10 flex items-center justify-center">
+                <div className="relative z-10 flex items-center justify-center md:w-7 md:h-7 lg:w-8 lg:h-8 md:rounded-full md:bg-gradient-to-tr md:from-[#2563EB]/20 md:via-[#4F46E5]/15 md:to-[#06B6D4]/25 dark:md:from-[#2563EB]/35 dark:md:via-[#4F46E5]/30 dark:md:to-[#06B6D4]/35 md:ring-1 md:ring-blue-500/20 dark:md:ring-cyan-400/25 md:text-[#2563EB] dark:md:text-cyan-300 md:group-hover:from-[#2563EB] md:group-hover:via-[#4F46E5] md:group-hover:to-[#06B6D4] md:group-hover:text-white md:group-hover:ring-transparent md:group-hover:shadow-sm md:group-hover:shadow-blue-500/30 transition-all duration-200">
                   {theme === 'light' ? (
-                    <Moon className="h-4.5 w-4.5 text-indigo-600 group-hover:rotate-12 transition-transform duration-300 animate-hostinger-moon" />
+                    <Moon className="h-4.5 w-4.5 md:w-4 md:h-4 md:stroke-[2.2] text-indigo-600 md:text-current group-hover:rotate-12 transition-transform duration-300 animate-hostinger-moon" />
                   ) : (
-                    <Sun className="h-4.5 w-4.5 text-amber-400 group-hover:rotate-45 transition-transform duration-300 animate-hostinger-sun" />
+                    <Sun className="h-4.5 w-4.5 md:w-4 md:h-4 md:stroke-[2.2] text-amber-400 md:text-current group-hover:rotate-45 transition-transform duration-300 animate-hostinger-sun" />
                   )}
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-r from-violet-500/10 via-purple-500/10 to-pink-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl" />
+                <div className="absolute inset-0 bg-gradient-to-r from-violet-500/10 via-purple-500/10 to-pink-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-xl md:hidden" />
               </button>
 
               {/* Wishlist Heart Icon & premium dropdown */}
               <div className="relative" ref={wishlistDropdownRef} id="wishlist-dropdown-wrapper">
                 <button 
                   onClick={() => setWishlistOpen(!wishlistOpen)}
-                  className="relative p-2 rounded-xl border border-neutral-200 dark:border-slate-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-slate-900 transition-all duration-150 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/40"
+                  className={`group relative p-2 md:p-1 lg:p-1 rounded-xl md:rounded-full border transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/40 md:focus:ring-0 ${
+                    wishlistOpen
+                      ? 'border-neutral-200 dark:border-slate-800 md:border-blue-500/70 md:bg-blue-500/10 md:shadow-sm md:shadow-blue-500/15'
+                      : 'border-neutral-200 dark:border-slate-800 text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-slate-900 md:border-slate-200/90 dark:md:border-slate-800 md:bg-white/95 dark:md:bg-slate-900/95 md:hover:bg-white dark:md:hover:bg-slate-900 md:hover:border-blue-400/70 md:hover:shadow-sm'
+                  }`}
                   title={`${wishlist.length} item(s) in your Wishlist`}
                   aria-label="Wishlist"
                 >
@@ -1923,21 +2154,27 @@ Please verify this payment and process the order. Thank you!`;
                   {wishlistPulsing && (
                     <span 
                       aria-hidden="true" 
-                      className="absolute inset-0 rounded-xl bg-rose-500/30 animate-heart-ring pointer-events-none" 
+                      className="absolute inset-0 rounded-xl md:rounded-full bg-rose-500/30 animate-heart-ring pointer-events-none" 
                     />
                   )}
-                  <Heart 
-                    className={`h-4.5 w-4.5 transition-colors duration-200 ${
-                      wishlistPulsing 
-                        ? 'text-rose-500 fill-rose-500 animate-heart-pulse drop-shadow-[0_0_8px_rgba(244,63,94,0.65)]' 
-                        : wishlist.length > 0 
-                          ? 'text-rose-500 fill-rose-500' 
-                          : 'text-neutral-500 hover:text-[#7C3AED] dark:hover:text-[#A855F7]'
-                    }`} 
-                  />
+                  <span className={`relative flex items-center justify-center md:w-[26px] md:h-[26px] lg:w-7 lg:h-7 md:rounded-full transition-all duration-200 ${
+                    wishlistOpen
+                      ? 'md:bg-gradient-to-tr md:from-[#2563EB] md:via-[#4F46E5] md:to-[#06B6D4] md:text-white md:shadow-sm md:shadow-blue-500/30'
+                      : 'md:bg-gradient-to-tr md:from-[#2563EB]/20 md:via-[#4F46E5]/15 md:to-[#06B6D4]/25 dark:md:from-[#2563EB]/35 dark:md:via-[#4F46E5]/30 dark:md:to-[#06B6D4]/35 md:ring-1 md:ring-blue-500/20 dark:md:ring-cyan-400/25 md:text-[#2563EB] dark:md:text-cyan-300 md:group-hover:from-[#2563EB] md:group-hover:via-[#4F46E5] md:group-hover:to-[#06B6D4] md:group-hover:text-white md:group-hover:ring-transparent md:group-hover:shadow-sm md:group-hover:shadow-blue-500/30'
+                  }`}>
+                    <Heart 
+                      className={`h-4.5 w-4.5 md:w-4 md:h-4 md:stroke-[2.2] transition-colors duration-200 ${
+                        wishlistPulsing 
+                          ? 'text-rose-500 fill-rose-500 animate-heart-pulse drop-shadow-[0_0_8px_rgba(244,63,94,0.65)]' 
+                          : wishlist.length > 0 
+                            ? 'text-rose-500 fill-rose-500 md:group-hover:text-white md:group-hover:fill-white' 
+                            : 'text-neutral-500 hover:text-[#7C3AED] dark:hover:text-[#A855F7] md:text-current'
+                      }`} 
+                    />
+                  </span>
                   {wishlist.length > 0 && (
                     <span 
-                      className={`absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-[16px] h-4 px-1 text-[8px] font-black leading-none text-white bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#EC4899] rounded-full shadow-lg transition-transform duration-200 ${
+                      className={`absolute -top-1.5 -right-1.5 md:-top-1 md:-right-1 inline-flex items-center justify-center min-w-[16px] h-4 px-1 text-[8px] font-black leading-none text-white bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#EC4899] rounded-full shadow-lg transition-transform duration-200 ${
                         wishlistPulsing ? 'scale-125' : 'scale-100'
                       }`}
                     >
@@ -1963,7 +2200,7 @@ Please verify this payment and process the order. Thank you!`;
                       <div className="flex items-center justify-between pb-4 border-b border-neutral-100 dark:border-white/8 mb-4">
                         <h2 className="text-sm font-extrabold text-[#0F172A] dark:text-white flex items-center gap-2">
                           <Heart className="w-4.5 h-4.5 text-rose-500 fill-rose-500 shrink-0" />
-                          <span className="tracking-tight bg-gradient-to-r from-neutral-900 via-neutral-800 to-neutral-700 dark:from-white dark:to-neutral-300 bg-clip-text text-transparent">
+                          <span className="tracking-tight bg-gradient-to-r from-neutral-900 via-blue-900 to-indigo-800 dark:from-white dark:via-slate-200 dark:to-cyan-200 bg-clip-text text-transparent">
                             {language === 'bn' ? 'আমার উইশলিস্ট' : language === 'ar' ? 'مفضلتي' : 'My Wishlist'}
                           </span>
                           <span className="ml-1 px-2.5 py-0.5 text-[10px] font-black rounded-full bg-gradient-to-r from-[#7C3AED] via-[#A855F7] to-[#EC4899] text-white shadow-sm shadow-[#A855F7]/25 animate-pulse">
@@ -2182,68 +2419,29 @@ Please verify this payment and process the order. Thank you!`;
                 </AnimatePresence>
               </div>
 
-              {/* Notifications bell icon & static alert panel */}
-              <div className="relative hidden md:block">
-                <button
-                  onClick={() => setNotificationsOpen(!notificationsOpen)}
-                  className={`relative p-2 rounded-xl border transition cursor-pointer ${
-                    notificationsOpen 
-                      ? 'border-emerald-500 bg-emerald-500/10 text-emerald-500' 
-                      : 'border-neutral-200 dark:border-neutral-800 text-slate-500 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800'
-                  }`}
-                  title="3 system notifications"
-                >
-                  <Bell className="h-4.5 w-4.5" />
-                  <span className="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center w-4 h-4 text-[8px] font-black leading-none text-white bg-blue-600 rounded-full">
-                    3
-                  </span>
-                </button>
-                
-                {/* Notifications Panel Box */}
-                <AnimatePresence>
-                  {notificationsOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                      className="absolute right-0 top-full mt-2 w-80 p-4 rounded-xl bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 shadow-2xl z-50 text-left space-y-3 font-sans text-xs"
-                    >
-                      <div className="flex justify-between items-center pb-2 border-b border-neutral-100 dark:border-neutral-800">
-                        <span className="text-xs font-black text-neutral-800 dark:text-white uppercase tracking-wider">System Alerts</span>
-                        <span className="text-[9px] bg-blue-105 text-blue-600 dark:text-cyan-455 font-bold px-1.5 py-0.5 rounded-lg font-mono">Realtime</span>
-                      </div>
-                      <div className="space-y-2.5 max-h-60 overflow-y-auto w-full">
-                        <div className="p-2 bg-neutral-50 dark:bg-neutral-900 rounded-lg leading-relaxed">
-                          <span className="font-extrabold text-[#06B6D4] block mb-0.5 font-mono">🔥 Hot VPS Promotion</span>
-                          Dallas virtual servers currently with 50% discount. Migrate today!
-                        </div>
-                        <div className="p-2 bg-neutral-50 dark:bg-neutral-900 rounded-lg leading-relaxed">
-                          <span className="font-extrabold text-[#0284C7] block mb-0.5 font-mono">🛠️ Webzone Suite 12.5 Core</span>
-                          Enterprise code modules optimized for peak database synchronization performance.
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-
-
               {/* Cart Button */}
               <button 
                 id="global-header-cart-btn"
                 onClick={() => setCartOpen(!cartOpen)}
-                className="relative flex items-center gap-1.5 sm:gap-2 p-2 sm:px-3 sm:py-2 rounded-xl border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-neutral-100 dark:hover:bg-neutral-850 hover:border-blue-400/60 dark:hover:border-blue-500/40 transition cursor-pointer select-none"
+                className={`group relative flex items-center gap-1.5 sm:gap-2 p-2 sm:px-3 sm:py-2 md:p-1 lg:p-1 ${cart.length > 0 ? 'xl:pr-3' : ''} rounded-xl md:rounded-full border transition-all duration-200 cursor-pointer select-none focus:outline-none ${
+                  cartOpen
+                    ? 'border-neutral-200 dark:border-slate-800 md:border-blue-500/70 md:bg-blue-500/10 md:text-blue-600 dark:md:text-cyan-400 md:shadow-sm md:shadow-blue-500/15'
+                    : 'border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300 hover:text-blue-600 dark:hover:text-cyan-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:border-blue-400/60 dark:hover:border-blue-500/40 md:border-slate-200/90 dark:md:border-slate-800 md:bg-white/95 dark:md:bg-slate-900/95 md:hover:bg-white dark:md:hover:bg-slate-900 md:hover:border-blue-400/70 md:hover:shadow-sm'
+                }`}
                 aria-label="View Cart"
               >
-                <div className="relative flex items-center justify-center">
-                  <ShoppingBag className="h-4.5 w-4.5 text-blue-500" />
-                  {cart.length > 0 && (
-                    <span className="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-[16px] h-4 px-1 text-[9px] font-black leading-none text-slate-950 bg-cyan-400 rounded-full animate-pulse shadow-xs">
-                      {cart.length}
-                    </span>
-                  )}
+                <div className={`relative flex items-center justify-center md:w-[26px] md:h-[26px] lg:w-7 lg:h-7 md:rounded-full transition-all duration-200 ${
+                  cartOpen
+                    ? 'md:bg-gradient-to-tr md:from-[#2563EB] md:via-[#4F46E5] md:to-[#06B6D4] md:text-white md:shadow-sm md:shadow-blue-500/30'
+                    : 'md:bg-gradient-to-tr md:from-[#2563EB]/20 md:via-[#4F46E5]/15 md:to-[#06B6D4]/25 dark:md:from-[#2563EB]/35 dark:md:via-[#4F46E5]/30 dark:md:to-[#06B6D4]/35 md:ring-1 md:ring-blue-500/20 dark:md:ring-cyan-400/25 md:text-[#2563EB] dark:md:text-cyan-300 md:group-hover:from-[#2563EB] md:group-hover:via-[#4F46E5] md:group-hover:to-[#06B6D4] md:group-hover:text-white md:group-hover:ring-transparent md:group-hover:shadow-sm md:group-hover:shadow-blue-500/30'
+                }`}>
+                  <ShoppingBag className="h-4.5 w-4.5 md:w-4 md:h-4 md:stroke-[2.2] text-blue-500 md:text-current" />
                 </div>
+                {cart.length > 0 && (
+                  <span className="absolute -top-1.5 -right-1.5 md:-top-1 md:-right-1 inline-flex items-center justify-center min-w-[16px] h-4 px-1 text-[9px] font-black leading-none text-slate-950 bg-cyan-400 rounded-full animate-pulse shadow-xs">
+                    {cart.length}
+                  </span>
+                )}
                 {cart.length > 0 && (
                   <span className="hidden xl:inline text-xs font-bold text-slate-800 dark:text-slate-200 font-mono">
                     {currency === 'BDT' ? `৳${total.toLocaleString()}` : currency === 'SAR' ? `﷼${total.toLocaleString()}` : `$${total.toFixed(2)}`}
@@ -2467,119 +2665,176 @@ Please verify this payment and process the order. Thank you!`;
                   </AnimatePresence>
                 </div>
               ) : (
-                <div className="hidden md:flex items-center gap-2 font-sans relative" ref={guestDropdownRefDesktop}>
-                  {/* Direct Desktop Login Button */}
+                <div className="relative hidden md:block pl-2 border-l border-neutral-200 dark:border-neutral-800 font-sans" ref={guestDropdownRefDesktop}>
+                  {/* Desktop Man / User Icon Trigger */}
                   <button
-                    onClick={() => onLoginClick('login')}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 text-slate-800 dark:text-slate-100 hover:text-blue-600 dark:hover:text-cyan-400 hover:border-blue-400/80 hover:bg-slate-50 dark:hover:bg-slate-800/80 text-xs font-black shadow-2xs transition-all duration-200 cursor-pointer active:scale-95"
-                    title={language === 'bn' ? 'কাস্টমার লগইন' : 'Customer Login'}
+                    type="button"
+                    id="desktop-header-user-menu-btn"
+                    onClick={() => setGuestDropdownOpenDesktop((prev) => !prev)}
+                    aria-label={language === 'bn' ? 'লগইন এবং নিবন্ধন মেনু' : language === 'ar' ? 'قائمة تسجيل الدخول والتسجيل' : 'Login and Register Menu'}
+                    aria-expanded={guestDropdownOpenDesktop}
+                    aria-haspopup="menu"
+                    title={language === 'bn' ? 'অ্যাকাউন্ট / লগইন ও নিবন্ধন' : language === 'ar' ? 'الحساب / دخول وتسجيل' : 'Account / Login & Register'}
+                    className={`group relative flex items-center gap-1 lg:gap-1.5 md:p-1 lg:px-1.5 lg:py-1 rounded-full border transition-all duration-200 cursor-pointer focus:outline-none ${
+                      guestDropdownOpenDesktop
+                        ? 'border-blue-500/70 bg-blue-500/10 text-blue-600 dark:text-cyan-400 shadow-sm shadow-blue-500/15'
+                        : 'border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 text-slate-700 dark:text-slate-200 hover:border-blue-400/70 hover:text-blue-600 dark:hover:text-cyan-400 hover:shadow-sm'
+                    }`}
                   >
-                    <LogIn className="w-3.5 h-3.5 text-blue-600 dark:text-cyan-400" />
-                    <span>{language === 'bn' ? 'লগইন' : 'Login'}</span>
+                    <span className={`relative flex items-center justify-center md:w-[26px] md:h-[26px] lg:w-7 lg:h-7 rounded-full transition-all duration-200 ${
+                      guestDropdownOpenDesktop
+                        ? 'bg-gradient-to-tr from-[#2563EB] via-[#4F46E5] to-[#06B6D4] text-white shadow-sm shadow-blue-500/30'
+                        : 'bg-gradient-to-tr from-[#2563EB]/20 via-[#4F46E5]/15 to-[#06B6D4]/25 dark:from-[#2563EB]/35 dark:via-[#4F46E5]/30 dark:to-[#06B6D4]/35 ring-1 ring-blue-500/20 dark:ring-cyan-400/25 text-[#2563EB] dark:text-cyan-300 group-hover:from-[#2563EB] group-hover:via-[#4F46E5] group-hover:to-[#06B6D4] group-hover:text-white group-hover:ring-transparent group-hover:shadow-sm group-hover:shadow-blue-500/30'
+                    }`}>
+                      <User className="w-4 h-4 stroke-[2.2]" />
+                    </span>
+                    <ChevronDown className={`w-3.5 h-3.5 text-slate-400 dark:text-slate-500 group-hover:text-blue-600 dark:group-hover:text-cyan-400 transition-transform duration-200 pr-0.5 ${
+                      guestDropdownOpenDesktop ? 'rotate-180 text-blue-600 dark:text-cyan-400' : ''
+                    }`} />
                   </button>
 
-                  {/* Direct Desktop Register Button */}
-                  <button
-                    onClick={() => onLoginClick('register')}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white text-xs font-black shadow-sm transition-all duration-200 cursor-pointer active:scale-95"
-                    title={language === 'bn' ? 'নতুন অ্যাকাউন্ট তৈরি করুন' : 'Register Free Account'}
-                  >
-                    <UserPlus className="w-3.5 h-3.5" />
-                    <span>{language === 'bn' ? 'নিবন্ধন' : 'Register'}</span>
-                  </button>
-
-                  {/* Desktop Guest Avatar Dropdown */}
-                  <div className="relative">
-                    <button
-                      onClick={() => setGuestDropdownOpenDesktop(!guestDropdownOpenDesktop)}
-                      className="relative h-8.5 w-8.5 rounded-full bg-gradient-to-tr from-[#4F46E5]/10 to-[#06B6D4]/10 border border-[#4F46E5]/25 text-[#4F46E5] dark:text-[#06B6D4] hover:bg-gradient-to-tr hover:from-[#4F46E5] hover:to-[#06B6D4] hover:text-white transition-all duration-300 cursor-pointer flex items-center justify-center pointer-events-auto shadow-sm hover:shadow-[0_4px_12px_rgba(79,70,229,0.25)] hover:scale-105"
-                      aria-label="Quick Portal Gate"
-                      title="Client Area"
-                    >
-                      <User className="h-4 w-4" />
-                      {/* Status Indicator Dot */}
-                      <span className="absolute top-0 right-0 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-white dark:border-neutral-950 animate-pulse" />
-                    </button>
-
-                    <AnimatePresence>
-                      {guestDropdownOpenDesktop && (
-                        <motion.div
-                          initial={{ opacity: 0, y: 12, scale: 0.95 }}
-                          animate={{ opacity: 1, y: 0, scale: 1 }}
-                          exit={{ opacity: 0, y: 12, scale: 0.95 }}
-                          transition={{ duration: 0.22, ease: "easeOut" }}
-                          className="absolute right-0 top-full mt-3 w-72 bg-white/80 dark:bg-[#0F172A]/80 backdrop-blur-xl border border-neutral-200/50 dark:border-white/[0.08] rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.18)] z-50 overflow-hidden text-left font-sans transition-all duration-300"
-                        >
-                          {/* Short/Compact Header matching modern Sidebar layout */}
-                          <div className="p-3.5 bg-gradient-to-r from-[#4F46E5] to-[#06B6D4] text-white relative overflow-hidden border-b border-white/[0.08] text-left">
-                            {/* Ambient Background decoration */}
-                            <div className="absolute -top-10 -right-10 w-20 h-20 bg-white/10 rounded-full blur-xl pointer-events-none animate-pulse-slow" />
-                            <div className="absolute -bottom-8 -left-8 w-16 h-16 bg-cyan-400/20 rounded-full blur-md pointer-events-none" />
-
-                            <div className="relative z-10 flex items-center gap-3">
-                              {/* Guest Icon */}
-                              <div className="relative shrink-0">
-                                <div className="p-[2px] rounded-full bg-white/20 animate-pulse">
-                                  <div className="w-8 h-8 rounded-full bg-slate-900/40 backdrop-blur-md text-white flex items-center justify-center font-bold border border-white/10">
-                                    <User className="w-3.5 h-3.5 text-white" />
-                                  </div>
-                                </div>
-                              </div>
-
-                              <div className="min-w-0 flex-1">
-                                <h4 className="text-xs font-black text-white truncate tracking-tight">
-                                  {language === 'bn' ? 'স্বাগতম ভিজিটর' : 'Welcome, Guest'}
-                                </h4>
-                                <p className="text-[9.5px] text-cyan-100/90 font-mono truncate mt-0.5">
-                                  {language === 'bn' ? 'অ্যাক্সেস করতে লগইন করুন' : 'Login to view account'}
-                                </p>
-                                <div className="inline-flex items-center gap-1 text-[8px] font-black uppercase font-mono text-cyan-200 mt-1 bg-white/10 px-1.5 py-0.5 rounded border border-white/10 animate-pulse">
-                                  ✨ PORTAL ACTIVE
-                                </div>
-                              </div>
+                  {/* Dropdown underneath Man Icon: Login & Register System */}
+                  <AnimatePresence>
+                    {guestDropdownOpenDesktop && (
+                      <motion.div
+                        id="desktop-header-auth-dropdown"
+                        role="menu"
+                        initial={{ opacity: 0, y: 10, scale: 0.96 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: 10, scale: 0.96 }}
+                        transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                        className={`absolute ${language === 'ar' ? 'left-0' : 'right-0'} top-full mt-3 w-72 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-xl border border-slate-200/80 dark:border-white/[0.1] rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.18)] z-50 overflow-hidden text-left font-sans`}
+                      >
+                        {/* Header Card */}
+                        <div className="p-4 bg-gradient-to-r from-[#2563EB] via-[#4F46E5] to-[#06B6D4] text-white relative overflow-hidden">
+                          <div className="absolute -top-8 -right-8 w-20 h-20 bg-white/15 rounded-full blur-xl pointer-events-none" />
+                          <div className="relative z-10 flex items-center gap-3">
+                            <div className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm border border-white/25 flex items-center justify-center shrink-0">
+                              <User className="w-5 h-5 text-white" />
+                            </div>
+                            <div className="min-w-0 flex-1">
+                              <h4 className="text-sm font-extrabold text-white truncate tracking-tight">
+                                {language === 'bn' ? 'স্বাগতম ভিজিটর' : language === 'ar' ? 'مرحباً بك' : 'Welcome, Guest'}
+                              </h4>
+                              <p className="text-[11px] text-cyan-50/90 truncate mt-0.5">
+                                {language === 'bn' ? 'লগইন করুন অথবা নতুন অ্যাকাউন্ট খুলুন' : language === 'ar' ? 'سجّل الدخول أو أنشئ حساباً جديداً' : 'Sign in or create your account'}
+                              </p>
                             </div>
                           </div>
+                        </div>
 
-                          {/* Dropdown Options List */}
-                          <div className="p-2.5 py-2 space-y-1.5 bg-transparent">
-                            {/* Option 1: Login */}
-                            <button
-                              onClick={() => {
-                                onLoginClick('login');
-                                setGuestDropdownOpenDesktop(false);
-                              }}
-                              style={{ minHeight: '44px' }}
-                              className="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold text-[#0F172A] dark:text-slate-200 hover:text-white hover:bg-gradient-to-r hover:from-[#4F46E5] hover:to-[#06B6D4] hover:shadow-[0_8px_20px_rgba(79,70,229,0.25)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer flex items-center justify-between group active:scale-95"
-                            >
-                              <div className="flex items-center gap-2">
-                                <span className="transition-transform group-hover:scale-115">🔐</span>
-                                <span>{language === 'bn' ? 'লগইন করুন' : 'Login'}</span>
+                        {/* Login & Register Actions */}
+                        <div className="p-3 space-y-2">
+                          <button
+                            type="button"
+                            role="menuitem"
+                            onClick={() => {
+                              onLoginClick('login');
+                              setGuestDropdownOpenDesktop(false);
+                            }}
+                            className="w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/60 hover:border-blue-500/60 hover:bg-blue-50/70 dark:hover:bg-blue-950/40 transition-all duration-200 cursor-pointer group active:scale-[0.98]"
+                          >
+                            <div className="flex items-center gap-3 min-w-0">
+                              <span className="w-8 h-8 rounded-lg bg-blue-600/10 dark:bg-cyan-500/15 text-blue-600 dark:text-cyan-400 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                                <LogIn className="w-4 h-4" />
+                              </span>
+                              <div className="text-left min-w-0">
+                                <span className="block text-xs font-extrabold text-slate-900 dark:text-white leading-tight">
+                                  {language === 'bn' ? 'লগইন করুন' : language === 'ar' ? 'تسجيل الدخول' : 'Login'}
+                                </span>
+                                <span className="block text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                                  {language === 'bn' ? 'আপনার অ্যাকাউন্টে প্রবেশ করুন' : language === 'ar' ? 'الدخول إلى حسابك' : 'Access your client portal'}
+                                </span>
                               </div>
-                              <ChevronRight className="w-3.5 h-3.5 text-neutral-450 opacity-60 group-hover:text-white transition-all duration-300 group-hover:translate-x-0.5" />
-                            </button>
+                            </div>
+                            <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-cyan-400 group-hover:translate-x-0.5 transition-all shrink-0" />
+                          </button>
 
-                            {/* Option 2: Register */}
-                            <button
-                              onClick={() => {
-                                onLoginClick('register');
-                                setGuestDropdownOpenDesktop(false);
-                              }}
-                              style={{ minHeight: '44px' }}
-                              className="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-bold text-[#0F172A] dark:text-slate-200 hover:text-white hover:bg-gradient-to-r hover:from-[#4F46E5] hover:to-[#06B6D4] hover:shadow-[0_8px_20px_rgba(79,70,229,0.25)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer flex items-center justify-between group active:scale-95"
-                            >
-                              <div className="flex items-center gap-2">
-                                <span className="transition-transform group-hover:scale-115">📝</span>
-                                <span>{language === 'bn' ? 'নিবন্ধন করুন' : 'Register'}</span>
+                          <button
+                            type="button"
+                            role="menuitem"
+                            onClick={() => {
+                              onLoginClick('register');
+                              setGuestDropdownOpenDesktop(false);
+                            }}
+                            className="w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-xl bg-gradient-to-r from-[#2563EB] via-[#4F46E5] to-[#06B6D4] hover:from-[#1D4ED8] hover:to-[#0891B2] text-white shadow-md shadow-blue-500/20 hover:shadow-lg hover:shadow-blue-500/30 transition-all duration-200 cursor-pointer group active:scale-[0.98]"
+                          >
+                            <div className="flex items-center gap-3 min-w-0">
+                              <span className="w-8 h-8 rounded-lg bg-white/20 text-white flex items-center justify-center shrink-0">
+                                <UserPlus className="w-4 h-4" />
+                              </span>
+                              <div className="text-left min-w-0">
+                                <span className="block text-xs font-extrabold text-white leading-tight">
+                                  {language === 'bn' ? 'নিবন্ধন করুন' : language === 'ar' ? 'إنشاء حساب' : 'Register'}
+                                </span>
+                                <span className="block text-[10px] text-cyan-50/90 truncate mt-0.5">
+                                  {language === 'bn' ? 'নতুন ফ্রি অ্যাকাউন্ট তৈরি করুন' : language === 'ar' ? 'أنشئ حساباً مجانياً جديداً' : 'Create a new free account'}
+                                </span>
                               </div>
-                              <ChevronRight className="w-3.5 h-3.5 text-neutral-450 opacity-60 group-hover:text-white transition-all duration-300 group-hover:translate-x-0.5" />
-                            </button>
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
+                            </div>
+                            <ChevronRight className="w-4 h-4 text-white/80 group-hover:translate-x-0.5 transition-transform shrink-0" />
+                          </button>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               )}
+
+              {/* Desktop & Tablet Galaxy Hub Menu Button (matching mobile bottom nav Menu button) */}
+              <button
+                type="button"
+                id="desktop-header-galaxy-menu-btn"
+                onClick={() => setDesktopGalaxyMenuOpen((prev) => !prev)}
+                aria-label={language === 'bn' ? 'ওয়েবজোনবিডি গ্যালাক্সি হাব মেনু' : language === 'ar' ? 'قائمة مركز ويب زون بي دي' : 'WebzoneBD Galaxy Hub Menu'}
+                aria-expanded={desktopGalaxyMenuOpen}
+                aria-haspopup="dialog"
+                title={language === 'bn' ? 'মেনু • ওয়েবজোনবিডি গ্যালাক্সি হাব' : language === 'ar' ? 'القائمة • مركز ويب زون بي دي' : 'Menu • WebzoneBD Galaxy Hub'}
+                className={`hidden md:flex items-center gap-1.5 md:p-1 lg:pl-1 lg:pr-2.5 lg:py-1 rounded-full border transition-all duration-200 cursor-pointer focus:outline-none group relative ${
+                  desktopGalaxyMenuOpen
+                    ? 'border-blue-500/70 bg-blue-600/15 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 shadow-[0_2px_12px_rgba(37,99,235,0.22)]'
+                    : 'border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 text-slate-700 dark:text-slate-200 hover:border-blue-400/70 hover:text-blue-600 dark:hover:text-cyan-400 hover:shadow-sm'
+                }`}
+              >
+                <span className={`relative flex items-center justify-center md:w-[26px] md:h-[26px] lg:w-7 lg:h-7 rounded-full transition-all duration-200 ${
+                  desktopGalaxyMenuOpen
+                    ? 'bg-gradient-to-tr from-[#2563EB] via-[#4F46E5] to-[#06B6D4] text-white shadow-sm shadow-blue-500/30'
+                    : 'bg-gradient-to-tr from-[#2563EB]/20 via-[#4F46E5]/15 to-[#06B6D4]/25 dark:from-[#2563EB]/35 dark:via-[#4F46E5]/30 dark:to-[#06B6D4]/35 ring-1 ring-blue-500/20 dark:ring-cyan-400/25 text-[#2563EB] dark:text-cyan-300 group-hover:from-[#2563EB] group-hover:via-[#4F46E5] group-hover:to-[#06B6D4] group-hover:text-white group-hover:ring-transparent group-hover:shadow-sm group-hover:shadow-blue-500/30'
+                }`}>
+                  {desktopGalaxyMenuOpen ? (
+                    <X className="w-4 h-4 stroke-[2.2]" />
+                  ) : (
+                    <Menu className="w-4 h-4 stroke-[2.2]" />
+                  )}
+                  {desktopGalaxyMenuOpen && (
+                    <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-blue-500 ring-2 ring-white dark:ring-[#0B1020]" />
+                  )}
+                </span>
+                <span className={`hidden lg:inline text-xs tracking-tight transition-colors ${
+                  desktopGalaxyMenuOpen
+                    ? 'font-extrabold text-blue-600 dark:text-blue-400'
+                    : 'font-bold text-slate-700 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-cyan-400'
+                }`}>
+                  {language === 'bn' ? 'মেনু' : language === 'ar' ? 'القائمة' : 'Menu'}
+                </span>
+              </button>
+
+              {/* Desktop Right-Side WebzoneBD Galaxy Hub Drawer */}
+              <DesktopGalaxyHubDrawer
+                isOpen={desktopGalaxyMenuOpen}
+                onClose={() => setDesktopGalaxyMenuOpen(false)}
+                language={language}
+                theme={theme}
+                user={user}
+                cartCount={cart.length}
+                onNavigate={(page) => setCurrentPage(page)}
+                onOpenCart={() => setCartOpen(true)}
+                onLoginClick={(view) => onLoginClick(view)}
+                onLogout={onLogout}
+                onToggleTheme={(newTheme, e) => setTheme(newTheme, e)}
+                onChangeLanguage={setLanguage}
+                triggerToast={triggerToast}
+              />
 
               {/* Mobile Header Quick Actions Layout (Like Techbari.com) */}
               <div className="md:hidden flex items-center gap-1.5">
@@ -2861,7 +3116,7 @@ Please verify this payment and process the order. Thank you!`;
                 {/* Mobile hamburger menu toggle */}
                 <button
                   onClick={() => setMobileMenuOpen(true)}
-                  className="p-2 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-indigo-650 dark:text-cyan-400 rounded-xl border border-indigo-100/30 dark:border-indigo-900/15 focus:outline-none transition-all duration-300 active:scale-95 cursor-pointer flex items-center justify-center group"
+                  className="p-2 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-indigo-600 dark:text-cyan-400 rounded-xl border border-indigo-100/30 dark:border-indigo-900/15 focus:outline-none transition-all duration-300 active:scale-95 cursor-pointer flex items-center justify-center group"
                   aria-label="Open Mobile Menu"
                 >
                   {/* Premium Asymmetrical Interactive Mini Hamburger Indicator */}
@@ -3540,7 +3795,7 @@ Please verify this payment and process the order. Thank you!`;
 
                     {/* Top Area: Circular Profile Photo, Name, Email, & Verification Badge */}
                     <div className="relative rounded-2xl overflow-hidden p-5 text-center border border-neutral-200 dark:border-slate-800 bg-neutral-50 dark:bg-neutral-900/60 shadow-md">
-                      <div className="absolute top-0 inset-x-0 h-14 bg-gradient-to-r from-blue-600 to-purple-650 opacity-[0.14] z-0" />
+                      <div className="absolute top-0 inset-x-0 h-14 bg-gradient-to-r from-blue-600 to-purple-600 opacity-[0.14] z-0" />
                       
                       <div className="relative z-10 space-y-2">
                         {/* Avatar */}
@@ -4758,7 +5013,7 @@ Please verify this payment and process the order. Thank you!`;
                                             {item.appliedCoupon.code} (-{item.appliedCoupon.discountPercent}%)
                                           </span>
                                         ) : (
-                                          <span className="text-[10px] text-neutral-400 dark:text-neutral-500 font-medium">Standard License</span>
+                                          <span className="text-[10px] text-neutral-400 dark:text-neutral-500 font-medium">Standard Package</span>
                                         )}
                                       </div>
 
@@ -4971,8 +5226,8 @@ Please verify this payment and process the order. Thank you!`;
                                               <Download className="w-3 h-3" />
                                             </div>
                                             <div>
-                                              <strong className="text-white font-bold block">{language === 'bn' ? 'সংরক্ষিত অর্ডার ও লাইসেন্স হিস্টোরি' : 'Saved Order History & License Keys'}</strong>
-                                              <span className="text-slate-300 text-[9.5px]">{language === 'bn' ? 'সকল কেনা ডিজিটাল স্ক্রিপ্ট, থিম, লাইসেন্স কী ও ইনভয়েস আজীবন ড্যাশবোর্ডে থাকবে।' : 'Permanent lifetime access to purchased files, source code zips, license keys, and receipts.'}</span>
+                                              <strong className="text-white font-bold block">{language === 'bn' ? 'সংরক্ষিত অর্ডার ও ডাউনলোড হিস্টোরি' : 'Saved Order History & Downloads'}</strong>
+                                              <span className="text-slate-300 text-[9.5px]">{language === 'bn' ? 'সকল কেনা ডিজিটাল স্ক্রিপ্ট, থিম ও ইনভয়েস ড্যাশবোর্ডে সংরক্ষিত থাকবে।' : 'Direct access to purchased files, source code zips, and receipts in your dashboard.'}</span>
                                             </div>
                                           </div>
 
@@ -5084,7 +5339,7 @@ Please verify this payment and process the order. Thank you!`;
                             {checkoutMode === 'login' ? (
                               <div className="w-full text-center py-2 space-y-4">
                                 <p className="text-xs leading-relaxed text-neutral-500 dark:text-[#CBD5E1]">
-                                  🔒 Securely access your customer account or register as an affiliate partner to purchase scripts, licenses & hosting packages.
+                                  🔒 Securely access your customer account or register as an affiliate partner to purchase scripts, templates & hosting packages.
                                 </p>
                                 <button
                                   type="button"
@@ -7034,7 +7289,7 @@ Please verify this payment and process the order. Thank you!`;
                                       onClick={() => handleSimulatePayment('Alraji Bank Transfer')}
                                       className={`w-full py-3 px-4 font-bold rounded-xl text-white text-xs uppercase tracking-wide bg-gradient-to-r transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer select-none ${
                                         isPaymentConfirmed 
-                                          ? 'from-blue-600 to-indigo-650 hover:from-blue-700 hover:to-indigo-750 hover:scale-[1.02] hover:shadow-[0_12px_30px_rgba(37,99,235,0.35)] active:scale-[0.98]' 
+                                          ? 'from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 hover:scale-[1.02] hover:shadow-[0_12px_30px_rgba(37,99,235,0.35)] active:scale-[0.98]' 
                                           : 'from-neutral-400 to-neutral-500 opacity-80 cursor-not-allowed'
                                       }`}
                                     >

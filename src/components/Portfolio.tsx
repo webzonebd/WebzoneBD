@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { PortfolioItem, Language, Theme } from '../types';
+import TechnologiesWeLeverage from './TechnologiesWeLeverage';
 import { samplePortfolio } from '../data';
 import { db } from '../firebase';
 import { doc, onSnapshot } from 'firebase/firestore';
@@ -113,21 +114,7 @@ export default function Portfolio({ language, theme }: PortfolioProps) {
     { id: 'solutions', en: "ERP & POS Systems", bn: "সফটওয়্যার ও পস সিস্টেম", ar: "حلول البرمجيات وأنظمة الحسابات", icon: "📊" }
   ];
 
-  // Detailed Static Tech List for Visual representation
-  const techStackIcons = [
-    { name: "Laravel", icon: "⚙️", bg: "bg-red-50 dark:bg-red-950/20", border: "border-red-200 dark:border-red-900/30", text: "text-red-600 dark:text-red-400" },
-    { name: "PHP", icon: "🐘", bg: "bg-blue-50 dark:bg-blue-950/20", border: "border-blue-200 dark:border-blue-900/30", text: "text-blue-600 dark:text-blue-400" },
-    { name: "HTML & CSS", icon: "🎨", bg: "bg-amber-50 dark:bg-amber-950/20", border: "border-amber-200 dark:border-amber-900/30", text: "text-amber-600 dark:text-amber-400" },
-    { name: "WordPress", icon: "📝", bg: "bg-cyan-50 dark:bg-cyan-950/20", border: "border-cyan-200 dark:border-cyan-900/30", text: "text-cyan-600 dark:text-cyan-400" },
-    { name: "WooCommerce", icon: "🛍️", bg: "bg-purple-50 dark:bg-purple-950/20", border: "border-purple-200 dark:border-purple-900/30", text: "text-purple-600 dark:text-purple-400" },
-    { name: "React", icon: "⚛️", bg: "bg-sky-50 dark:bg-sky-950/20", border: "border-sky-200 dark:border-sky-900/30", text: "text-sky-600 dark:text-sky-400" },
-    { name: "Next.js", icon: "▲", bg: "bg-neutral-50 dark:bg-neutral-900/30", border: "border-neutral-200 dark:border-neutral-800", text: "text-black dark:text-white" },
-    { name: "MySQL", icon: "🛢️", bg: "bg-orange-50 dark:bg-orange-950/20", border: "border-orange-200 dark:border-orange-900/30", text: "text-orange-600 dark:text-orange-400" },
-    { name: "Cloud Hosting", icon: "☁️", bg: "bg-indigo-50 dark:bg-indigo-950/20", border: "border-indigo-200 dark:border-indigo-900/30", text: "text-indigo-600 dark:text-indigo-400" },
-    { name: "Google Ads", icon: "📈", bg: "bg-yellow-50 dark:bg-yellow-950/20", border: "border-yellow-200 dark:border-yellow-900/30", text: "text-yellow-600 dark:text-yellow-400" },
-    { name: "Meta Ads", icon: "🎯", bg: "bg-blue-50 dark:bg-blue-950/20", border: "border-blue-200 dark:border-blue-900/30", text: "text-blue-700 dark:text-blue-400" },
-    { name: "SEO Optimization", icon: "🔍", bg: "bg-emerald-50 dark:bg-emerald-950/20", border: "border-emerald-200 dark:border-emerald-900/30", text: "text-emerald-600 dark:text-emerald-400" }
-  ];
+  // Tech stack badges are shared via TechnologiesWeLeverage component
 
   // Specific Project-Based localized testimonials
   const localizedTestimonials = {
@@ -348,27 +335,27 @@ export default function Portfolio({ language, theme }: PortfolioProps) {
 
   const handleConsultText = () => {
     const defaultText = `Assalamu Alaikum WebzoneBD! I am visiting your dynamic showcase page and would like to schedule a free technology consultation checklist regarding starting a new custom ${filter !== 'all' ? filter : 'IT'} project.`;
-    window.open(`https://wa.me/966570511931?text=${encodeURIComponent(defaultText)}`, '_blank');
+    window.open(`https://wa.me/8801864000005?text=${encodeURIComponent(defaultText)}`, '_blank');
   };
 
   return (
     <div className="bg-[#F8FAFC] dark:bg-[#020617] text-[#0F172A] dark:text-[#F8FAFC] min-h-screen transition-colors duration-200">
       
       {/* ================= HERO SECTION ================= */}
-      <section className="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 border-b border-neutral-200/50 dark:border-neutral-900 bg-linear-to-b from-blue-50/20 via-transparent to-transparent dark:from-sky-950/10">
+      <section className="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 lg:pt-24 lg:pb-28 border-b border-neutral-200/50 dark:border-neutral-900 bg-linear-to-b from-blue-50/20 via-transparent to-transparent dark:from-sky-950/10">
         
         {/* Floating gradient circles mimicking luxury high-tech elements */}
         <div className="absolute top-10 right-10 w-72 h-72 bg-gradient-to-tr from-blue-400/20 to-cyan-400/15 rounded-full filter blur-[100px] pointer-events-none opacity-80" />
         <div className="absolute -bottom-10 left-10 w-96 h-96 bg-gradient-to-tr from-violet-400/15 to-pink-400/10 rounded-full filter blur-[120px] pointer-events-none opacity-60" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6 md:space-y-7">
           
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-cyan-400 border border-blue-200/40 dark:border-blue-900/40 text-xs font-black uppercase tracking-wider animate-pulse mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Success Stories Live Portfolio</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-neutral-950 dark:text-white leading-tight max-w-4xl mx-auto">
+          <h1 className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-black tracking-tight text-neutral-950 dark:text-white leading-[1.12] max-w-4xl mx-auto font-display">
             {t.heroTitle}
           </h1>
 
@@ -409,7 +396,7 @@ export default function Portfolio({ language, theme }: PortfolioProps) {
 
       {/* ================= PORTFOLIO STATISTICS ================= */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 -mt-8 relative z-20">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4" id="stats-dashboard-counters">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5 lg:gap-6" id="stats-dashboard-counters">
           
           {[
             { metric: "100+", title: t.statsCompleted, color: "text-blue-500 dark:text-cyan-400", sub: "Web, POS & Apps" },
@@ -419,7 +406,7 @@ export default function Portfolio({ language, theme }: PortfolioProps) {
           ].map((stat, idx) => (
             <div 
               key={idx}
-              className="p-5 sm:p-6 bg-white dark:bg-[#0F172A] border border-neutral-200/70 dark:border-neutral-850 rounded-2xl shadow-xs hover:shadow-md hover:translate-y-[-2px] transition-all duration-150 text-center space-y-1.5"
+              className="p-5 sm:p-6 bg-white dark:bg-[#0F172A] border border-neutral-200/70 dark:border-neutral-800 rounded-2xl shadow-xs hover:shadow-md hover:translate-y-[-2px] transition-all duration-150 text-center space-y-1.5"
             >
               <div className={`text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight ${stat.color} font-mono`}>
                 {stat.metric}
@@ -455,7 +442,7 @@ export default function Portfolio({ language, theme }: PortfolioProps) {
                 </span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-black text-neutral-950 dark:text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-black text-neutral-950 dark:text-white tracking-tight font-display">
                 {t.gridTitle}
               </h2>
               <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 font-medium">
@@ -547,7 +534,7 @@ export default function Portfolio({ language, theme }: PortfolioProps) {
         ) : (
           <motion.div 
             layout
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6.5" 
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7" 
             id="interactive-grid-portfolio-posts"
           >
             <AnimatePresence mode="popLayout">
@@ -568,7 +555,7 @@ export default function Portfolio({ language, theme }: PortfolioProps) {
                     <div 
                       title={language === 'bn' ? 'বিস্তারিত দেখতে এখানে ক্লিক করুন' : language === 'ar' ? 'اضغط لعرض التفاصيل الكاملة' : 'Click to view complete case details'}
                       onClick={() => setSelectedProject(item)}
-                      className="group/img relative h-48 sm:h-52 w-full overflow-hidden bg-neutral-150 dark:bg-neutral-900 border-b border-neutral-100 dark:border-neutral-850 cursor-pointer"
+                      className="group/img relative h-48 sm:h-52 w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900 border-b border-neutral-100 dark:border-neutral-800 cursor-pointer"
                     >
                       <img
                         src={item.image}
@@ -1019,12 +1006,12 @@ export default function Portfolio({ language, theme }: PortfolioProps) {
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="hidden md:inline-block text-[9px] font-mono bg-neutral-900 border border-neutral-805 text-neutral-500 rounded px-2 py-1 leading-none uppercase">
+                  <span className="hidden md:inline-block text-[9px] font-mono bg-neutral-900 border border-neutral-800 text-neutral-500 rounded px-2 py-1 leading-none uppercase">
                     ← / → navigate · esc close
                   </span>
                   <button
                     onClick={() => setLightboxIndex(null)}
-                    className="p-2 sm:p-2.5 rounded-full bg-neutral-900 hover:bg-neutral-805 text-neutral-400 hover:text-white transition-all cursor-pointer border border-neutral-800 flex items-center justify-center active:scale-90"
+                    className="p-2 sm:p-2.5 rounded-full bg-neutral-900 hover:bg-neutral-800 text-neutral-400 hover:text-white transition-all cursor-pointer border border-neutral-800 flex items-center justify-center active:scale-90"
                     title={language === 'bn' ? 'বন্ধ করুন (Esc)' : language === 'ar' ? 'إغلاق (Esc)' : 'Close Spotlight (Esc)'}
                   >
                     <X className="w-5 h-5" />
@@ -1039,7 +1026,7 @@ export default function Portfolio({ language, theme }: PortfolioProps) {
                 {hasPrev && (
                   <button
                     onClick={handlePrev}
-                    className="absolute left-0 sm:left-4 z-20 p-3 rounded-full bg-neutral-900/65 sm:bg-neutral-900/50 hover:bg-neutral-800 text-white hover:text-cyan-450 border border-neutral-850 backdrop-blur-xs transition-all active:scale-95 flex items-center justify-center cursor-pointer"
+                    className="absolute left-0 sm:left-4 z-20 p-3 rounded-full bg-neutral-900/65 sm:bg-neutral-900/50 hover:bg-neutral-800 text-white hover:text-cyan-400 border border-neutral-800 backdrop-blur-xs transition-all active:scale-95 flex items-center justify-center cursor-pointer"
                     title={language === 'bn' ? 'পূর্ববর্তী' : language === 'ar' ? 'السابق' : 'Previous'}
                   >
                     <ChevronLeft className="w-6 h-6 sm:w-8 sm:h-8" />
@@ -1069,7 +1056,7 @@ export default function Portfolio({ language, theme }: PortfolioProps) {
                 {hasNext && (
                   <button
                     onClick={handleNext}
-                    className="absolute right-0 sm:right-4 z-20 p-3 rounded-full bg-neutral-900/65 sm:bg-neutral-900/50 hover:bg-neutral-800 text-white hover:text-cyan-455 border border-neutral-850 backdrop-blur-xs transition-all active:scale-95 flex items-center justify-center cursor-pointer"
+                    className="absolute right-0 sm:right-4 z-20 p-3 rounded-full bg-neutral-900/65 sm:bg-neutral-900/50 hover:bg-neutral-800 text-white hover:text-cyan-400 border border-neutral-800 backdrop-blur-xs transition-all active:scale-95 flex items-center justify-center cursor-pointer"
                     title={language === 'bn' ? 'পরবর্তী' : language === 'ar' ? 'التالي' : 'Next'}
                   >
                     <ChevronRight className="w-6 h-6 sm:w-8 sm:h-8" />
@@ -1080,7 +1067,7 @@ export default function Portfolio({ language, theme }: PortfolioProps) {
 
               {/* Bottom Information and Actions Panel */}
               <div 
-                className="w-full max-w-4xl bg-neutral-900/80 backdrop-blur-md border border-neutral-850 p-4 sm:p-5 rounded-2xl sm:rounded-3xl z-10 flex flex-col md:flex-row items-center md:items-center justify-between gap-4 text-center md:text-left mt-2 mb-4"
+                className="w-full max-w-4xl bg-neutral-900/80 backdrop-blur-md border border-neutral-800 p-4 sm:p-5 rounded-2xl sm:rounded-3xl z-10 flex flex-col md:flex-row items-center md:items-center justify-between gap-4 text-center md:text-left mt-2 mb-4"
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="space-y-1 flex-1">
@@ -1134,23 +1121,23 @@ export default function Portfolio({ language, theme }: PortfolioProps) {
       </section>
 
       {/* ================= CLIENT TESTIMONIALS ================= */}
-      <section className="bg-white dark:bg-[#0F172A] border-t border-b border-neutral-200/50 dark:border-neutral-900 py-16">
+      <section className="bg-white dark:bg-[#0F172A] border-t border-b border-neutral-200/50 dark:border-neutral-900 py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           
           <div className="text-center space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-950 dark:text-white">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-neutral-950 dark:text-white font-display">
               {t.successStoriesHeader}
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 max-w-2xl mx-auto font-medium">
+            <p className="text-xs sm:text-sm md:text-base text-neutral-500 dark:text-neutral-400 max-w-2xl mx-auto font-medium">
               {t.successStoriesSub}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
             {localizedTestimonials.map((test, tIndex) => (
               <div 
                 key={tIndex}
-                className="p-6 rounded-2xl bg-[#F8FAFC] dark:bg-[#020617] border border-neutral-200/60 dark:border-neutral-850/50 hover:border-blue-500 dark:hover:border-blue-500 transition-colors flex flex-col justify-between text-left space-y-4"
+                className="p-6 md:p-7 rounded-2xl bg-[#F8FAFC] dark:bg-[#020617] border border-neutral-200/60 dark:border-neutral-800 hover:border-blue-500 dark:hover:border-blue-500 transition-colors flex flex-col justify-between text-left space-y-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center gap-0.5" title="5 Star Rated Service">
@@ -1181,33 +1168,15 @@ export default function Portfolio({ language, theme }: PortfolioProps) {
       </section>
 
       {/* ================= KEY TECHNOLOGIES VISUAL SECTION ================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-8">
-        
-        <div className="text-center space-y-2">
-          <h2 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white">
-            {t.techBannerTitle}
-          </h2>
-          <p className="text-xs text-neutral-500 dark:text-neutral-400 max-w-lg mx-auto">
-            We employ modern, highly efficient technology matrices to compile secure, lightweight, and super scalable platforms.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-center gap-3" id="tech-visuals-badges">
-          {techStackIcons.map((tech, tcIdx) => (
-            <div 
-              key={tcIdx}
-              className={`px-4 py-2.5 rounded-2xl border ${tech.bg} ${tech.border} flex items-center gap-2 text-xs font-black ${tech.text} shadow-xs`}
-            >
-              <span className="text-base">{tech.icon}</span>
-              <span>{tech.name}</span>
-            </div>
-          ))}
-        </div>
-
-      </section>
+      <TechnologiesWeLeverage
+        language={language}
+        sectionId="portfolio-technologies-we-leverage"
+        badgesId="tech-visuals-badges"
+        className="py-16"
+      />
 
       {/* ================= CTA SECTION ================= */}
-      <section className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white py-16 px-4 relative overflow-hidden text-center border-t border-blue-500" id="agency-cta-portfolio">
+      <section className="bg-gradient-to-r from-blue-600 to-cyan-600 text-white py-16 md:py-20 px-4 relative overflow-hidden text-center border-t border-blue-500" id="agency-cta-portfolio">
         
         {/* Abstract vector shape decorators */}
         <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 opacity-10 rounded-full filter blur-xl transform translate-x-20 -translate-y-10" />
@@ -1219,7 +1188,7 @@ export default function Portfolio({ language, theme }: PortfolioProps) {
             <span>Guaranteed Production Timelines</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight font-display">
             {t.ctaTitle}
           </h2>
 
@@ -1246,7 +1215,7 @@ export default function Portfolio({ language, theme }: PortfolioProps) {
             </button>
 
             <a
-              href="https://wa.me/966570511931"
+              href="https://wa.me/8801864000005"
               target="_blank"
               rel="noreferrer"
               className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-sm shadow-xs transition-all duration-150 flex items-center justify-center gap-1.5"

@@ -71,7 +71,7 @@ export default function LiveChatWidget({
   const isUserAdmin = Boolean(isAdmin || (user && (user.role === 'admin' || user.role === 'super_admin' || user.role === 'editor')));
 
   const [isOpen, setIsOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<'live' | 'channels'>('live');
+  const [activeTab, setActiveTab] = useState<'live' | 'channels'>('channels');
   const [isAnyPopupActive, setIsAnyPopupActive] = useState(false);
 
   // Settings
@@ -299,7 +299,7 @@ export default function LiveChatWidget({
       placeholder: user ? "Type your customer message to admin..." : "Write a message to support admin...",
       btnSend: "Send",
       btnEnd: "New Inquiry",
-      directPhone: "Direct Line: +966 57 051 1931 / 0186 400 0005",
+      directPhone: "Direct Line: +8801864000005",
       quickSupport: "Riyadh & Dhaka Technical Hubs Active"
     },
     bn: {
@@ -340,7 +340,7 @@ export default function LiveChatWidget({
       placeholder: user ? "এডমিনের জন্য আপনার বার্তাটি লিখুন..." : "আপনার বার্তাটি লিখুন...",
       btnSend: "পাঠান",
       btnEnd: "নতুন চ্যাট",
-      directPhone: "হেল্পলাইন: +966 57 051 1931 / 0186 400 0005",
+      directPhone: "হেল্পলাইন: +8801864000005",
       quickSupport: "রিয়াদ ও ঢাকা টেকনিক্যাল হাব সক্রিয়"
     },
     ar: {
@@ -381,7 +381,7 @@ export default function LiveChatWidget({
       placeholder: "اكتب رسالتك إلى مهندس الدعم...",
       btnSend: "إرسال",
       btnEnd: "محادثة جديدة",
-      directPhone: "الهاتف المباشر: +966 57 051 1931",
+      directPhone: "الهاتف المباشر: +8801864000005",
       quickSupport: "مراكز الدعم بالرياض ودكا جاهزة للخدمة"
     }
   };
@@ -544,7 +544,7 @@ export default function LiveChatWidget({
     const cleanMsg = encodeURIComponent(
       text || initialInquiry || "Assalamu Alaikum WebzoneBD, I would like to inquire about your premium IT solutions and custom system scripts."
     );
-    window.open(`https://wa.me/966570511931?text=${cleanMsg}`, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/8801864000005?text=${cleanMsg}`, '_blank', 'noopener,noreferrer');
   };
 
   return (

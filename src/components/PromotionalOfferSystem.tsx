@@ -262,7 +262,7 @@ export default function PromotionalOfferSystem({
                       {language === 'bn' ? 'গ্যারান্টিড গ্রোথ 🚀' : 'GROWTH GUARANTEED 🚀'}
                     </span>
                   </div>
-                  <h2 className="text-2xl md:text-3.5xl font-black tracking-tight leading-none bg-gradient-to-r from-white via-slate-100 to-cyan-300 bg-clip-text text-transparent">
+                  <h2 className="inline-block text-2xl md:text-3xl font-black tracking-tight leading-tight pb-1 bg-gradient-to-r from-white via-cyan-100 to-cyan-300 bg-clip-text text-transparent">
                     {language === 'bn' ? '🚀 আপনার ব্যবসা দ্রুত বাড়ান' : '🚀 Grow Your Business Faster'}
                   </h2>
                   <p className="text-sm dark:text-slate-350 text-slate-100 font-sans leading-relaxed">

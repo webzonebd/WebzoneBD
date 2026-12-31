@@ -135,7 +135,7 @@ export default function AuthSystem({
             id: 'log-2',
             timestamp: new Date(Date.now() - 7200000).toISOString(),
             type: 'verification',
-            phone: '+966570511931',
+            phone: '+8801864000005',
             email: 'vendor@webzonebd.com',
             ip: '82.165.25.101',
             status: 'verified',
@@ -1091,7 +1091,7 @@ export default function AuthSystem({
                 </div>
                 <div>
                   <h5 className={`font-black uppercase tracking-wide text-[10px] ${theme === 'dark' ? 'text-slate-150' : 'text-slate-800'}`}>Instant Service Tracker</h5>
-                  <p className={`text-[10px] ${textSubColor} mt-0.5`}>Access your active licenses, custom software products, and domains from a unified dashboard.</p>
+                  <p className={`text-[10px] ${textSubColor} mt-0.5`}>Access your orders, custom software products, and domains from a unified dashboard.</p>
                 </div>
               </div>
 

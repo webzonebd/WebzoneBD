@@ -223,7 +223,7 @@ export default function Footer({
       quickTitle: "روابط التنقل السريعة",
       hostingTitle: "الاستضافة والسحاب",
       solutionsTitle: "الحلول الرقمية",
-      legalTitle: "الخصوصية والترخيص",
+      legalTitle: "الخصوصية والسياسات",
       newsTitle: "النشرة البريدية الرقمية",
       newsDesc: "احصل على بوابات الخصم والتحديثات البرمجية الفورية.",
       newsBannerTitle: "ابق في صدارة التكنولوجيا والاستضافة السحابية",
@@ -240,349 +240,343 @@ export default function Footer({
   }[language];
 
   return (
-    <footer className="bg-neutral-900 text-neutral-400 py-6 sm:py-12 lg:py-16 border-t border-neutral-800" id="agency-footer">
+    <footer
+      dir={language === 'ar' ? 'rtl' : 'ltr'}
+      className="relative bg-neutral-900 md:bg-gradient-to-b md:from-[#080f1d] md:to-[#050a14] text-neutral-400 py-6 md:pt-9 md:pb-6 border-t border-neutral-800 md:border-white/10"
+      id="agency-footer"
+    >
+      {/* Subtle top hairline accent sheen on desktop */}
+      <div
+        aria-hidden="true"
+        className="hidden md:block pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-sky-500/40 to-transparent"
+      />
+
       <div className="max-w-7xl 2xl:max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* DESKTOP-ONLY: Premium Pre-Footer Newsletter & Community Banner ("fild") */}
-        <div className="hidden lg:flex items-center justify-between p-6 xl:p-8 mb-12 rounded-3xl bg-gradient-to-r from-neutral-950 via-[#0B1120] to-neutral-950 border border-neutral-800/90 shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-          
-          <div className="relative z-10 max-w-xl text-left space-y-2">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-[10px] font-mono font-bold uppercase tracking-wider">
-              <Sparkles className="w-3 h-3 text-cyan-400 animate-pulse" />
-              <span>{t.newsBannerBadge}</span>
-            </div>
-            <h3 className="text-xl xl:text-2xl font-black text-white tracking-tight">
-              {t.newsBannerTitle}
-            </h3>
-            <p className="text-xs xl:text-sm text-neutral-400 leading-relaxed">
-              {t.newsBannerDesc}
-            </p>
-            <div className="flex items-center gap-3 pt-1 text-[11px] text-neutral-400 font-mono">
-              <span className="flex items-center gap-1 text-emerald-400">
-                <Check className="w-3.5 h-3.5" /> 100% Privacy
-              </span>
-              <span>•</span>
-              <span className="flex items-center gap-1 text-cyan-400">
-                <ShieldCheck className="w-3.5 h-3.5" /> No Spam
-              </span>
-              <span>•</span>
-              <span className="text-neutral-400">
-                Instant Unsubscribe
-              </span>
-            </div>
-          </div>
 
-          {/* Desktop Newsletter Input Field */}
-          <div className="relative z-10 w-full max-w-md xl:max-w-lg">
-            <form onSubmit={handleNewsletterSubmit} className="flex items-center gap-2 p-1.5 rounded-2xl bg-neutral-900/90 border border-neutral-700/80 focus-within:border-blue-500/80 focus-within:ring-2 focus-within:ring-blue-500/20 shadow-xl transition-all">
-              <div className="flex-1 flex items-center pl-3">
-                <Mail className="w-4 h-4 text-neutral-400 shrink-0" />
-                <input
-                  type="email"
-                  required
-                  name="email"
-                  placeholder={t.placeholder}
-                  className="w-full bg-transparent border-0 px-3 py-2.5 text-xs xl:text-sm text-white placeholder-neutral-500 focus:outline-none"
-                />
-              </div>
-              <button
-                type="submit"
-                className="px-5 xl:px-6 py-2.5 xl:py-3 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all duration-200 cursor-pointer shadow-md shadow-blue-500/25 active:scale-95 flex items-center gap-1.5 shrink-0"
+        {/* DESKTOP & TABLET: Sleek Modern Compact Footer Grid */}
+        <div className="hidden md:grid md:grid-cols-12 gap-8 lg:gap-6 xl:gap-8 pb-6 text-start">
+          {/* Brand, Compact Contact, Inline Newsletter & Socials (4 cols) */}
+          <div className="md:col-span-5 lg:col-span-4 space-y-3.5 lg:pe-4">
+            <div className="flex items-center justify-between gap-3">
+              <div
+                className="flex items-center gap-2.5 cursor-pointer select-none group"
+                onClick={() => { setCurrentPage('home'); window.scrollTo(0, 0); }}
               >
-                <span>{t.subscribe}</span>
-                <Send className="w-3.5 h-3.5" />
-              </button>
-            </form>
-          </div>
-        </div>
-
-        {/* DESKTOP-ONLY: Comprehensive 5-Column Enterprise Layout */}
-        <div className="hidden lg:grid grid-cols-5 gap-8 xl:gap-10 pb-10 text-left">
-          {/* Column 1: WebzoneBD IT Agency Brand & Identity */}
-          <div className="space-y-4">
-            <div 
-              className="flex items-center space-x-2.5 cursor-pointer select-none"
-              onClick={() => { setCurrentPage('home'); window.scrollTo(0, 0); }}
-            >
-              <div className="p-2 bg-gradient-to-tr from-blue-600 to-cyan-500 rounded-xl text-white shadow-md shadow-blue-500/20">
-                <Globe className="h-5 w-5 stroke-[2.5]" />
+                <div className="p-1.5 bg-gradient-to-tr from-blue-600 to-cyan-500 rounded-lg text-white shadow-sm shadow-blue-500/20 group-hover:scale-105 transition-transform">
+                  <Globe className="h-4 w-4 stroke-[2.4]" />
+                </div>
+                <span className="text-[17px] font-black font-display tracking-tight text-white">
+                  Webzone<span className="text-sky-400">BD</span>
+                </span>
               </div>
-              <div className="flex flex-col">
-                <span className="text-base font-black tracking-tight bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
-                  WebzoneBD
-                </span>
-                <span className="text-[8px] uppercase tracking-widest font-mono text-neutral-400 font-bold">
-                  IT Agency
-                </span>
+
+              <div className="flex items-center gap-1.5">
+                <a
+                  href="https://facebook.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-1.5 rounded-lg bg-white/[0.05] hover:bg-blue-600 text-slate-400 hover:text-white border border-white/[0.06] transition-colors"
+                  aria-label="Facebook"
+                >
+                  <Facebook className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-1.5 rounded-lg bg-white/[0.05] hover:bg-sky-600 text-slate-400 hover:text-white border border-white/[0.06] transition-colors"
+                  aria-label="LinkedIn"
+                >
+                  <Linkedin className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="https://youtube.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-1.5 rounded-lg bg-white/[0.05] hover:bg-rose-600 text-slate-400 hover:text-white border border-white/[0.06] transition-colors"
+                  aria-label="YouTube"
+                >
+                  <Youtube className="w-3.5 h-3.5" />
+                </a>
               </div>
             </div>
-            <p className="text-xs leading-relaxed text-neutral-400">
+
+            <p className="text-[12px] leading-relaxed text-slate-400 line-clamp-2 max-w-sm">
               {t.aboutDesc}
             </p>
-            
-            {/* Corporate Address & Contact Details */}
-            <div className="space-y-2 pt-2 border-t border-neutral-800 text-xs text-neutral-400">
-              <div className="flex items-start gap-2">
-                <MapPin className="w-3.5 h-3.5 text-blue-400 shrink-0 mt-0.5" />
-                <span>{t.officeDhaka}</span>
+
+            {/* Compact Single-Line Newsletter Input */}
+            <form
+              onSubmit={handleNewsletterSubmit}
+              className="flex items-center gap-1.5 p-1 rounded-xl bg-white/[0.04] border border-white/10 focus-within:border-sky-400/60 focus-within:bg-white/[0.06] transition-colors max-w-sm"
+            >
+              <Mail className="w-3.5 h-3.5 text-slate-500 ms-2 shrink-0" />
+              <input
+                type="email"
+                required
+                name="email"
+                placeholder={t.placeholder}
+                className="flex-1 min-w-0 bg-transparent border-0 px-1.5 py-1.5 text-[12px] text-white placeholder-slate-500 focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-[11px] rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1"
+              >
+                <span>{t.subscribe}</span>
+                <ArrowRight className={`w-3 h-3 ${language === 'ar' ? 'rotate-180' : ''}`} />
+              </button>
+            </form>
+
+            {/* Compact Contact Metadata */}
+            <div className="space-y-1 pt-0.5 text-[11.5px] text-slate-400">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <a
+                  href="https://wa.me/8801864000005"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 hover:text-emerald-400 transition-colors tabular-nums"
+                >
+                  <Smartphone className="w-3.5 h-3.5 text-emerald-400/90 shrink-0" />
+                  <span>+8801864000005</span>
+                </a>
+                <span className="text-slate-600" aria-hidden="true">·</span>
+                <a
+                  href="mailto:info@webzonebd.com"
+                  className="inline-flex items-center gap-1.5 hover:text-sky-400 transition-colors"
+                >
+                  <Mail className="w-3.5 h-3.5 text-sky-400/90 shrink-0" />
+                  <span>info@webzonebd.com</span>
+                </a>
               </div>
-              <div className="flex items-start gap-2">
-                <MapPin className="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5" />
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-slate-500">
+                <MapPin className="w-3 h-3 text-slate-500 shrink-0" />
+                <span>{t.officeDhaka}</span>
+                <span aria-hidden="true">·</span>
                 <span>{t.officeRiyadh}</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Smartphone className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                <a href="https://wa.me/966570511931" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-400 transition font-mono">
-                  +966 570511931 (WhatsApp)
-                </a>
-              </div>
-              <div className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-violet-400 shrink-0" />
-                <a href="mailto:info@webzonebd.com" className="hover:text-cyan-400 transition font-mono">
-                  info@webzonebd.com
-                </a>
-              </div>
-            </div>
-
-            {/* Social Network Buttons */}
-            <div className="flex items-center gap-2 pt-2">
-              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-neutral-800/80 hover:bg-blue-600 text-neutral-400 hover:text-white transition-all shadow-xs" aria-label="Facebook">
-                <Facebook className="w-3.5 h-3.5" />
-              </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-neutral-800/80 hover:bg-blue-500 text-neutral-400 hover:text-white transition-all shadow-xs" aria-label="LinkedIn">
-                <Linkedin className="w-3.5 h-3.5" />
-              </a>
-              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" className="p-2 rounded-lg bg-neutral-800/80 hover:bg-rose-600 text-neutral-400 hover:text-white transition-all shadow-xs" aria-label="YouTube">
-                <Youtube className="w-3.5 h-3.5" />
-              </a>
             </div>
           </div>
 
-          {/* Column 2: Web Hosting & Cloud Servers */}
-          <div className="space-y-4">
-            <h4 className="text-white text-xs font-black uppercase font-mono tracking-wider border-b border-neutral-800 pb-2 flex items-center gap-1.5">
-              <Server className="w-3.5 h-3.5 text-cyan-400" />
-              <span>{t.hostingTitle}</span>
-            </h4>
-            <ul className="space-y-2.5 text-xs font-semibold">
-              {[
-                { label: language === 'bn' ? "BDIX লো-লেটেন্সি হোস্টিং" : "BDIX Turbo Hosting", onClick: () => { setCurrentPage('hosting'); window.scrollTo(0, 0); } },
-                { label: language === 'bn' ? "টার্বো ক্লাউড VPS সার্ভার" : "NVMe Turbo Cloud VPS", onClick: () => { setCurrentPage('hosting'); window.scrollTo(0, 0); } },
-                { label: language === 'bn' ? "ডেডিকেটেড এন্টারপ্রাইজ সার্ভার" : "Dedicated Cloud Servers", onClick: () => { setCurrentPage('hosting'); window.scrollTo(0, 0); } },
-                { label: language === 'bn' ? "রিসেলার cPanel হোস্টিং" : "Reseller WHM Hosting", onClick: () => { setCurrentPage('hosting'); window.scrollTo(0, 0); } },
-                { label: language === 'bn' ? "ওয়ার্ডপ্রেস স্পিড বুস্টার" : "WordPress Optimized Turbo", onClick: () => { setCurrentPage('hosting'); window.scrollTo(0, 0); } },
-                { label: language === 'bn' ? "ফ্রি SSL ও ডেইলি ব্যাকআপ" : "Free SSL & Daily Cloud Backup", onClick: () => { setCurrentPage('hosting'); window.scrollTo(0, 0); } }
-              ].map((item, i) => (
-                <li key={i}>
-                  <button onClick={item.onClick} className="hover:text-cyan-400 transition flex items-center gap-1.5 cursor-pointer text-neutral-300 group">
-                    <ChevronRight className="w-3 h-3 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 text-cyan-400 transition" />
-                    <span>{item.label}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 3: Domains & Software Solutions */}
-          <div className="space-y-4">
-            <h4 className="text-white text-xs font-black uppercase font-mono tracking-wider border-b border-neutral-800 pb-2 flex items-center gap-1.5">
-              <Briefcase className="w-3.5 h-3.5 text-emerald-400" />
-              <span>{t.solutionsTitle}</span>
-            </h4>
-            <ul className="space-y-2.5 text-xs font-semibold">
-              {[
-                { label: language === 'bn' ? "ডোমেন সার্চ ও রেজিস্ট্রেশন" : "Domain Search (.COM / .BD)", onClick: () => { setCurrentPage('domain'); window.scrollTo(0, 0); } },
-                { label: language === 'bn' ? "কাস্টম ওয়েব অ্যাপ্লিকেশন" : "Custom Web Application", onClick: () => { setCurrentPage('services'); window.scrollTo(0, 0); } },
-                { label: language === 'bn' ? "ই-কমার্স অনলাইন স্টোর" : "E-Commerce Multi-Vendor Store", onClick: () => { setCurrentPage('services'); window.scrollTo(0, 0); } },
-                { label: language === 'bn' ? "মোবাইল অ্যাপ ডেভেলপমেন্ট" : "Mobile Apps (Android & iOS)", onClick: () => { setCurrentPage('services'); window.scrollTo(0, 0); } },
-                { label: language === 'bn' ? "নিউজ পোর্টাল CMS স্ক্রিপ্ট" : "Online News Portal CMS", onClick: () => { setCurrentPage('marketplace'); window.scrollTo(0, 0); } },
-                { label: language === 'bn' ? "ক্লাউড POS ও ইনভেন্টরি ERP" : "Cloud POS & Inventory ERP", onClick: () => { setCurrentPage('services'); window.scrollTo(0, 0); } }
-              ].map((item, i) => (
-                <li key={i}>
-                  <button onClick={item.onClick} className="hover:text-emerald-400 transition flex items-center gap-1.5 cursor-pointer text-neutral-300 group">
-                    <ChevronRight className="w-3 h-3 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 text-emerald-400 transition" />
-                    <span>{item.label}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 4: Client Portal & Quick Navigation */}
-          <div className="space-y-4">
-            <h4 className="text-white text-xs font-black uppercase font-mono tracking-wider border-b border-neutral-800 pb-2 flex items-center gap-1.5">
-              <Store className="w-3.5 h-3.5 text-pink-400" />
-              <span>{t.quickTitle}</span>
-            </h4>
-            <ul className="space-y-2.5 text-xs font-semibold">
-              {[
-                { label: language === 'bn' ? "🔥 মেগা কম্বো অফার্স" : "🔥 Combo Offers Festival", icon: <Flame className="w-3.5 h-3.5 text-rose-500 animate-pulse" />, onClick: () => { setCurrentPage('offers'); window.scrollTo(0, 0); } },
-                { label: language === 'bn' ? "ডিজিটাল স্টোর ও স্ক্রিপ্ট" : "Digital Store Scripts", icon: <Store className="w-3.5 h-3.5 text-pink-400" />, onClick: () => { setCurrentPage('marketplace'); window.scrollTo(0, 0); } },
-                { label: language === 'bn' ? "সার্ভিসেস তালিকা" : "All Services Catalog", icon: <Briefcase className="w-3.5 h-3.5 text-emerald-400" />, onClick: () => { setCurrentPage('services'); window.scrollTo(0, 0); } },
-                { label: language === 'bn' ? "ব্লগ ও প্রযুক্তি খবর" : "Tech Blog & Updates", icon: <Newspaper className="w-3.5 h-3.5 text-blue-400" />, onClick: () => { setCurrentPage('blog'); window.scrollTo(0, 0); } },
-                { label: language === 'bn' ? "অ্যাফিলিয়েট প্রোগ্রাম (১৫%)" : "Affiliate Program (15%)", icon: <Users className="w-3.5 h-3.5 text-amber-500" />, onClick: () => { setCurrentPage('affiliate'); window.scrollTo(0, 0); } },
-                { label: language === 'bn' ? "কাস্টমার ড্যাশবোর্ড" : "Client Portal Dashboard", icon: <Users className="w-3.5 h-3.5 text-cyan-400" />, onClick: () => { setCurrentPage('dashboard'); window.scrollTo(0, 0); } }
-              ].map((item, i) => (
-                <li key={i}>
-                  <button onClick={item.onClick} className="hover:text-cyan-400 transition flex items-center gap-2 cursor-pointer text-neutral-300 group">
-                    {item.icon}
-                    <span>{item.label}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 5: Support, Legal & Enterprise Security */}
-          <div className="space-y-4">
-            <h4 className="text-white text-xs font-black uppercase font-mono tracking-wider border-b border-neutral-800 pb-2 flex items-center gap-1.5">
-              <Shield className="w-3.5 h-3.5 text-violet-400" />
-              <span>{t.legalTitle}</span>
-            </h4>
-            <ul className="space-y-2.5 text-xs font-semibold">
-              <li>
-                <button onClick={() => { setCurrentPage('contact'); window.scrollTo(0, 0); }} className="hover:text-cyan-400 transition flex items-center gap-2 cursor-pointer text-neutral-300">
-                  <Mail className="w-3.5 h-3.5 text-violet-400" />
-                  <span>{language === 'bn' ? "২৪/৭ সরাসরি যোগাযোগ" : "24/7 Contact Desk"}</span>
-                </button>
-              </li>
-              <li>
-                <button onClick={() => { setCurrentPage('privacy'); window.scrollTo(0, 0); }} className="hover:text-cyan-400 transition flex items-center gap-2 cursor-pointer text-neutral-300">
-                  <Lock className="w-3.5 h-3.5 text-teal-400" />
-                  <span>{language === 'bn' ? "প্রাইভেসি পলিসি লাইসেন্স" : "Privacy & Data Policy"}</span>
-                </button>
-              </li>
-              <li>
-                <button onClick={() => { setCurrentPage('privacy'); window.scrollTo(0, 0); }} className="hover:text-cyan-400 transition flex items-center gap-2 cursor-pointer text-neutral-300">
-                  <FileText className="w-3.5 h-3.5 text-stone-400" />
-                  <span>{language === 'bn' ? "টার্মস ও কন্ডিশনস" : "Terms & Conditions"}</span>
-                </button>
-              </li>
-              <li>
-                <button onClick={() => { setCurrentPage('refund'); window.scrollTo(0, 0); }} className="hover:text-pink-400 transition flex items-center gap-2 cursor-pointer text-neutral-300">
-                  <RefreshCcw className="w-3.5 h-3.5 text-rose-400" />
-                  <span>{language === 'bn' ? "১০০% রিফান্ড পলিসি" : "Refund & Cancellation"}</span>
-                </button>
-              </li>
-              <li className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => setShowFooterAdminLogin(!showFooterAdminLogin)}
-                  className={`text-[10px] font-mono flex items-center gap-1.5 cursor-pointer transition select-none outline-none text-left p-1.5 rounded-lg border ${
-                    showFooterAdminLogin 
-                      ? "text-cyan-400 font-bold bg-cyan-950/40 border-cyan-500/40 shadow-inner" 
-                      : "text-neutral-400 hover:text-white border-neutral-800 bg-neutral-950/50"
-                  }`}
-                >
-                  <ShieldCheck className={`w-3.5 h-3.5 text-blue-400 shrink-0 ${showFooterAdminLogin ? "animate-pulse" : ""}`} />
-                  <span>{language === 'bn' ? 'ম্যালওয়্যার-স্ক্যানড অ্যাডমিন পোর্টাল' : 'Malware-Scan Verified cPanel'}</span>
-                </button>
-
-                <AnimatePresence>
-                  {showFooterAdminLogin && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      className="overflow-hidden mt-3 p-3.5 bg-neutral-950 rounded-2xl border border-neutral-800 text-left space-y-2.5 font-sans w-full shadow-2xl"
+          {/* 4 Balanced Clean Navigation Columns (8 cols) */}
+          <div className="md:col-span-7 lg:col-span-8 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-5">
+            {/* Hosting & Cloud */}
+            <div className="space-y-2.5">
+              <h4 className="text-white text-[12px] font-bold tracking-tight">
+                {t.hostingTitle}
+              </h4>
+              <ul className="space-y-2 text-[12px] text-slate-400">
+                {[
+                  { label: language === 'bn' ? "BDIX হোস্টিং" : language === 'ar' ? "استضافة BDIX" : "BDIX Hosting", onClick: () => { setCurrentPage('hosting'); window.scrollTo(0, 0); } },
+                  { label: language === 'bn' ? "ক্লাউড VPS সার্ভার" : language === 'ar' ? "خوادم VPS" : "NVMe Cloud VPS", onClick: () => { setCurrentPage('hosting'); window.scrollTo(0, 0); } },
+                  { label: language === 'bn' ? "রিসেলার WHM" : language === 'ar' ? "استضافة موزعين" : "Reseller WHM", onClick: () => { setCurrentPage('hosting'); window.scrollTo(0, 0); } },
+                  { label: language === 'bn' ? "ক্লাউড সার্ভার" : language === 'ar' ? "الاستضافة السحابية" : "Cloud Servers", onClick: () => { setCurrentPage('hosting'); window.scrollTo(0, 0); } },
+                  { label: language === 'bn' ? "ফ্রি SSL ও ব্যাকআপ" : language === 'ar' ? "شهادة SSL مجانية" : "Free SSL & Backup", onClick: () => { setCurrentPage('hosting'); window.scrollTo(0, 0); } }
+                ].map((item, i) => (
+                  <li key={i}>
+                    <button
+                      onClick={item.onClick}
+                      className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer text-start"
                     >
-                      {isAdmin ? (
-                        <div className="space-y-2 text-xs">
-                          <p className="text-[10px] text-emerald-400 font-bold block leading-relaxed">
-                            ✓ Currently authenticated as Super Admin Root session.
-                          </p>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              if (setUser) setUser(null);
-                              if (setIsAdmin) setIsAdmin(false);
-                              triggerToast("Super Admin session closed.");
-                              setShowFooterAdminLogin(false);
-                            }}
-                            className="w-full text-center py-1.5 bg-neutral-850 hover:bg-neutral-800 text-neutral-300 text-[10px] font-bold rounded-lg transition"
-                          >
-                            Close Admin Mode
-                          </button>
-                        </div>
-                      ) : (
-                        <form
-                          onSubmit={(e) => {
-                            e.preventDefault();
-                            if (!footerEmail || !footerPassword) {
-                              triggerToast("All admin login options required.");
-                              return;
-                            }
-                            const formattedEmail = footerEmail.trim().toLowerCase();
-                            if ((formattedEmail === 'admin@webzonebd.com' || formattedEmail === 'webzonebd@yahoo.com') && footerPassword === 'admin123') {
-                              const adminUserSession = {
-                                id: formattedEmail === 'webzonebd@yahoo.com' ? 'usr-webzonebd-admin' : 'usr-admin',
-                                name: formattedEmail === 'webzonebd@yahoo.com' ? 'WebzoneBD Admin Office' : 'Super Admin Manager',
-                                username: formattedEmail === 'webzonebd@yahoo.com' ? 'webzonebd' : 'admin_root',
-                                email: formattedEmail,
-                                phone: formattedEmail === 'webzonebd@yahoo.com' ? '+8801864000123' : '+8801799887766',
-                                role: 'admin',
-                                isVerified: true,
-                                createdAt: '2026-06-10',
-                                status: 'active',
-                                wishlistedProductIds: []
-                              } as any;
-                              if (setUser) setUser(adminUserSession);
-                              if (setIsAdmin) setIsAdmin(true);
-                              triggerToast(language === 'bn' ? "স্বাগতম! আপনি অ্যাডমিন প্যানেলে সফলভাবে প্রবেশ করেছেন।" : "Welcome back, Chief Architect! Authorized WebzoneBD Super Admin session.");
-                              setCurrentPage('dashboard');
-                              setShowFooterAdminLogin(false);
-                            } else {
-                              triggerToast("❌ Handshake failed: Incorrect credentials.");
-                            }
-                          }}
-                          className="space-y-2 text-neutral-300"
-                        >
-                          <span className="text-[9px] uppercase font-mono tracking-widest font-black text-neutral-400 block pb-1 border-b border-neutral-800">WHMCS cPanel Access</span>
-                          
-                          <div className="space-y-1">
-                            <label className="text-[9px] font-bold text-neutral-500 uppercase block">User ID</label>
-                            <input
-                              type="email"
-                              required
-                              value={footerEmail}
-                              onChange={(e) => setFooterEmail(e.target.value)}
-                              placeholder="webzonebd@yahoo.com"
-                              className="w-full bg-neutral-900 border border-neutral-800 px-2.5 py-1 text-[11px] text-white rounded focus:outline-none focus:border-blue-500 font-mono"
-                            />
-                          </div>
-                          
-                          <div className="space-y-1">
-                            <label className="text-[9px] font-bold text-neutral-500 uppercase block">PIN Key</label>
-                            <input
-                              type="password"
-                              required
-                              value={footerPassword}
-                              onChange={(e) => setFooterPassword(e.target.value)}
-                              placeholder="••••••••"
-                              className="w-full bg-neutral-900 border border-neutral-800 px-2.5 py-1 text-[11px] text-white rounded focus:outline-none focus:border-blue-500 font-mono"
-                            />
-                          </div>
+                      {item.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-                          <button
-                            type="submit"
-                            className="w-full py-1.5 bg-gradient-to-r from-blue-600 to-cyan-500 hover:opacity-95 text-white font-black text-[10px] uppercase tracking-wider rounded-lg transition cursor-pointer"
-                          >
-                            Login WHMCS
-                          </button>
-                        </form>
-                      )}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </li>
-            </ul>
+            {/* Digital Solutions */}
+            <div className="space-y-2.5">
+              <h4 className="text-white text-[12px] font-bold tracking-tight">
+                {t.solutionsTitle}
+              </h4>
+              <ul className="space-y-2 text-[12px] text-slate-400">
+                {[
+                  { label: language === 'bn' ? "ডোমেন সার্চ" : language === 'ar' ? "البحث عن نطاق" : "Domain Search", onClick: () => { setCurrentPage('domain'); window.scrollTo(0, 0); } },
+                  { label: language === 'bn' ? "ওয়েব ডেভেলপমেন্ট" : language === 'ar' ? "تطوير المواقع" : "Web Development", onClick: () => { setCurrentPage('services'); window.scrollTo(0, 0); } },
+                  { label: language === 'bn' ? "ই-কমার্স স্টোর" : language === 'ar' ? "المتاجر الإلكترونية" : "E-Commerce Store", onClick: () => { setCurrentPage('services'); window.scrollTo(0, 0); } },
+                  { label: language === 'bn' ? "মোবাইল অ্যাপস" : language === 'ar' ? "تطبيقات الجوال" : "Mobile Apps", onClick: () => { setCurrentPage('services'); window.scrollTo(0, 0); } },
+                  { label: language === 'bn' ? "POS ও স্কুল ERP" : language === 'ar' ? "أنظمة ERP" : "POS & School ERP", onClick: () => { setCurrentPage('services'); window.scrollTo(0, 0); } }
+                ].map((item, i) => (
+                  <li key={i}>
+                    <button
+                      onClick={item.onClick}
+                      className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer text-start"
+                    >
+                      {item.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Quick Links */}
+            <div className="space-y-2.5">
+              <h4 className="text-white text-[12px] font-bold tracking-tight">
+                {t.quickTitle}
+              </h4>
+              <ul className="space-y-2 text-[12px] text-slate-400">
+                {[
+                  { label: language === 'bn' ? "কম্বো অফার্স" : language === 'ar' ? "عروض الكومبو" : "Combo Offers", onClick: () => { setCurrentPage('offers'); window.scrollTo(0, 0); } },
+                  { label: language === 'bn' ? "ডিজিটাল স্টোর" : language === 'ar' ? "المتجر الرقمي" : "Digital Store", onClick: () => { setCurrentPage('marketplace'); window.scrollTo(0, 0); } },
+                  { label: language === 'bn' ? "সার্ভিসেস তালিকা" : language === 'ar' ? "جميع الخدمات" : "All Services", onClick: () => { setCurrentPage('services'); window.scrollTo(0, 0); } },
+                  { label: language === 'bn' ? "ব্লগ ও আপডেট" : language === 'ar' ? "المدونة" : "Blog & Updates", onClick: () => { setCurrentPage('blog'); window.scrollTo(0, 0); } },
+                  { label: language === 'bn' ? "অ্যাফিলিয়েট (১৫%)" : language === 'ar' ? "برنامج الشركاء" : "Affiliate (15%)", onClick: () => { setCurrentPage('affiliate'); window.scrollTo(0, 0); } }
+                ].map((item, i) => (
+                  <li key={i}>
+                    <button
+                      onClick={item.onClick}
+                      className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer text-start"
+                    >
+                      {item.label}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Support & Legal */}
+            <div className="space-y-2.5">
+              <h4 className="text-white text-[12px] font-bold tracking-tight">
+                {t.legalTitle}
+              </h4>
+              <ul className="space-y-2 text-[12px] text-slate-400">
+                <li>
+                  <button
+                    onClick={() => { setCurrentPage('dashboard'); window.scrollTo(0, 0); }}
+                    className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer text-start"
+                  >
+                    {language === 'bn' ? "ক্লায়েন্ট ড্যাশবোর্ড" : language === 'ar' ? "لوحة العميل" : "Client Portal"}
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onClick={() => { setCurrentPage('contact'); window.scrollTo(0, 0); }}
+                    className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer text-start"
+                  >
+                    {language === 'bn' ? "যোগাযোগ করুন" : language === 'ar' ? "اتصل بنا" : "Contact Support"}
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onClick={() => { setCurrentPage('privacy'); window.scrollTo(0, 0); }}
+                    className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer text-start"
+                  >
+                    {language === 'bn' ? "প্রাইভেসি পলিসি" : language === 'ar' ? "سياسة الخصوصية" : "Privacy Policy"}
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onClick={() => { setCurrentPage('privacy'); window.scrollTo(0, 0); }}
+                    className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer text-start"
+                  >
+                    {language === 'bn' ? "টার্মস ও শর্তাবলী" : language === 'ar' ? "الشروط والأحكام" : "Terms of Service"}
+                  </button>
+                </li>
+                <li>
+                  <button
+                    onClick={() => { setCurrentPage('refund'); window.scrollTo(0, 0); }}
+                    className="hover:text-white hover:underline underline-offset-4 transition-colors cursor-pointer text-start"
+                  >
+                    {language === 'bn' ? "রিফান্ড পলিসি" : language === 'ar' ? "سياسة الاسترجاع" : "Refund Policy"}
+                  </button>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        {/* MOBILE-ONLY: Compact Original Layout (Untouched for Mobile Mode) */}
-        <div className="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-8 text-left">
+        {/* Compact Expandable Admin Portal Drawer (Desktop) */}
+        <AnimatePresence>
+          {showFooterAdminLogin && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              className="hidden md:block overflow-hidden mb-4"
+            >
+              <div className="max-w-lg ms-auto p-4 bg-slate-950/90 rounded-2xl border border-white/10 text-start">
+                {isAdmin ? (
+                  <div className="flex items-center justify-between gap-4 text-xs">
+                    <span className="text-emerald-400 font-semibold">
+                      Authenticated as Super Admin Root session.
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (setUser) setUser(null);
+                        if (setIsAdmin) setIsAdmin(false);
+                        triggerToast("Super Admin session closed.");
+                        setShowFooterAdminLogin(false);
+                      }}
+                      className="px-3 py-1.5 bg-white/10 hover:bg-white/15 text-white text-[11px] font-bold rounded-lg transition cursor-pointer whitespace-nowrap"
+                    >
+                      Close Admin Mode
+                    </button>
+                  </div>
+                ) : (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      if (!footerEmail || !footerPassword) {
+                        triggerToast("All admin login options required.");
+                        return;
+                      }
+                      const formattedEmail = footerEmail.trim().toLowerCase();
+                      if ((formattedEmail === 'admin@webzonebd.com' || formattedEmail === 'webzonebd@yahoo.com') && footerPassword === 'admin123') {
+                        const adminUserSession = {
+                          id: formattedEmail === 'webzonebd@yahoo.com' ? 'usr-webzonebd-admin' : 'usr-admin',
+                          name: formattedEmail === 'webzonebd@yahoo.com' ? 'WebzoneBD Admin Office' : 'Super Admin Manager',
+                          username: formattedEmail === 'webzonebd@yahoo.com' ? 'webzonebd' : 'admin_root',
+                          email: formattedEmail,
+                          phone: formattedEmail === 'webzonebd@yahoo.com' ? '+8801864000123' : '+8801799887766',
+                          role: 'admin',
+                          isVerified: true,
+                          createdAt: '2026-06-10',
+                          status: 'active',
+                          wishlistedProductIds: []
+                        } as any;
+                        if (setUser) setUser(adminUserSession);
+                        if (setIsAdmin) setIsAdmin(true);
+                        triggerToast(language === 'bn' ? "স্বাগতম! আপনি অ্যাডমিন প্যানেলে সফলভাবে প্রবেশ করেছেন।" : "Welcome back, Chief Architect! Authorized WebzoneBD Super Admin session.");
+                        setCurrentPage('dashboard');
+                        setShowFooterAdminLogin(false);
+                      } else {
+                        triggerToast("❌ Handshake failed: Incorrect credentials.");
+                      }
+                    }}
+                    className="flex flex-wrap items-center gap-2 text-neutral-300"
+                  >
+                    <input
+                      type="email"
+                      required
+                      value={footerEmail}
+                      onChange={(e) => setFooterEmail(e.target.value)}
+                      placeholder="webzonebd@yahoo.com"
+                      className="flex-1 min-w-[160px] bg-slate-900 border border-white/10 px-2.5 py-1.5 text-[11px] text-white rounded-lg focus:outline-none focus:border-sky-400 font-mono"
+                    />
+                    <input
+                      type="password"
+                      required
+                      value={footerPassword}
+                      onChange={(e) => setFooterPassword(e.target.value)}
+                      placeholder="PIN Key"
+                      className="w-32 bg-slate-900 border border-white/10 px-2.5 py-1.5 text-[11px] text-white rounded-lg focus:outline-none focus:border-sky-400 font-mono"
+                    />
+                    <button
+                      type="submit"
+                      className="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-500 text-white font-bold text-[11px] rounded-lg transition cursor-pointer whitespace-nowrap"
+                    >
+                      Login
+                    </button>
+                  </form>
+                )}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* MOBILE-ONLY: Compact Original Layout (Untouched for Mobile Mode < 768px) */}
+        <div className="md:hidden grid grid-cols-1 gap-4 sm:gap-8 text-left">
           {/* Brand block */}
           <div className="space-y-4">
             <div className="flex items-center space-x-2 text-white">
@@ -679,7 +673,7 @@ export default function Footer({
                   className="group hover:text-cyan-400 transition flex items-center gap-2.5 cursor-pointer text-left text-neutral-300"
                 >
                   <Lock className="w-4 h-4 text-teal-400 shrink-0 group-hover:scale-110 transition duration-300" />
-                  <span>{language === 'bn' ? "প্রাইভেসি পলিসি লাইসেন্স" : language === 'ar' ? "سياسة الخصوصية" : "Privacy Policy"}</span>
+                  <span>{language === 'bn' ? "প্রাইভেসি পলিসি" : language === 'ar' ? "سياسة الخصوصية" : "Privacy Policy"}</span>
                 </button>
               </li>
               <li>
@@ -691,7 +685,7 @@ export default function Footer({
                   className="group hover:text-cyan-400 transition flex items-center gap-2.5 cursor-pointer text-left text-neutral-300"
                 >
                   <FileText className="w-4 h-4 text-stone-400 shrink-0 group-hover:scale-110 transition duration-300" />
-                  <span>{language === 'bn' ? "ডকুমেন্টেশন ও সেবা সুরক্ষাবলয়" : language === 'ar' ? "ترخيص الاستعمال والخدمات" : "Terms & Conditions"}</span>
+                  <span>{language === 'bn' ? "ডকুমেন্টেশন ও সেবা সুরক্ষাবলয়" : language === 'ar' ? "الشروط والأحكام" : "Terms & Conditions"}</span>
                 </button>
               </li>
               <li>
@@ -736,131 +730,89 @@ export default function Footer({
           </div>
         </div>
 
-        {/* Trusted Payment Gateways Marquee Section */}
-        <div className="mt-10 pt-8 border-t border-neutral-800">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-            <div className="space-y-1 text-left">
-              <h4 className="text-sm font-black text-white flex items-center gap-2">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                <span>
-                  {language === 'bn' ? 'বিশ্বস্ত পেমেন্ট গেটওয়ে সমূহ' : language === 'ar' ? 'بوابات دفع موثوقة وآمنة' : 'Trusted Payment Gateways'}
-                </span>
-              </h4>
-              <p className="text-xs text-neutral-500">
-                {language === 'bn' ? 'নিরাপদ ও স্বয়ংক্রিয় ইনস্ট্যান্ট ডেলিভারি সুরক্ষিত চ্যানেল' : language === 'ar' ? 'دفع وتفعيل تلقائي آمن وفوري ومؤمن تماماً' : 'Secure, end-to-end encrypted instant billing network'}
-              </p>
+        {/* Payment Gateways Compact Strip */}
+        <div className="mt-6 md:mt-0 pt-5 md:pt-4 md:pb-4 border-t border-neutral-800 md:border-white/[0.08]">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 min-w-0">
+              <span className="text-[11px] font-semibold text-slate-400 whitespace-nowrap shrink-0">
+                {language === 'bn' ? 'পেমেন্ট মাধ্যম:' : language === 'ar' ? 'بوابات الدفع:' : 'We Accept:'}
+              </span>
+              {(() => {
+                const activeCountry = visitorCountry === 'AUTO' ? detectedCountry : visitorCountry;
+                const filteredGateways = paymentGateways.filter(gateway => {
+                  if (activeCountry === 'SA') {
+                    return ['STC Pay', 'STC Bank', 'Al Rajhi Bank'].includes(gateway.name);
+                  }
+                  return ['bKash', 'Nagad', 'Roket', 'Bangla QR', 'Cellfin', 'IBBL Bank'].includes(gateway.name);
+                });
+
+                return (
+                  <div className="flex items-center gap-2 overflow-x-auto md:overflow-x-visible py-0.5 select-none">
+                    {filteredGateways.map((gateway, idx) => (
+                      <div
+                        key={`${gateway.name}-${idx}`}
+                        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/[0.03] border border-white/[0.08] hover:border-white/20 transition-colors shrink-0"
+                        title={gateway.badge}
+                      >
+                        <div className="whitespace-nowrap">{gateway.logo}</div>
+                      </div>
+                    ))}
+                  </div>
+                );
+              })()}
             </div>
 
-            {/* Location Selector Capsule Pill Switcher (Smart preview & compliance) */}
-            <div className="flex items-center gap-1 bg-neutral-950/65 p-1.5 rounded-xl border border-neutral-800/80 self-start sm:self-center">
-              <span className="text-[9px] uppercase font-mono font-bold tracking-wider text-neutral-500 px-1.5">
-                {language === 'bn' ? 'অবস্থান:' : language === 'ar' ? 'الموقع:' : 'Region:'}
-              </span>
-              <button
-                type="button"
-                onClick={() => setVisitorCountry('AUTO')}
-                className={`px-2 py-1 text-[10px] font-bold rounded-lg cursor-pointer transition-all duration-300 ${
-                  visitorCountry === 'AUTO'
-                    ? 'bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-md'
-                    : 'text-neutral-400 hover:text-white hover:bg-neutral-900'
-                }`}
-              >
-                Auto ({detectedCountry === 'SA' ? '🇸🇦 SA' : '🇧🇩 BD'})
-              </button>
-              <button
-                type="button"
-                onClick={() => setVisitorCountry('BD')}
-                className={`px-2 py-1 text-[10px] font-bold rounded-lg cursor-pointer transition-all duration-300 ${
-                  visitorCountry === 'BD'
-                    ? 'bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-md'
-                    : 'text-neutral-400 hover:text-white hover:bg-neutral-900'
-                }`}
-              >
-                🇧🇩 BD
-              </button>
-              <button
-                type="button"
-                onClick={() => setVisitorCountry('SA')}
-                className={`px-2 py-1 text-[10px] font-bold rounded-lg cursor-pointer transition-all duration-300 ${
-                  visitorCountry === 'SA'
-                    ? 'bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-md'
-                    : 'text-neutral-400 hover:text-white hover:bg-neutral-900'
-                }`}
-              >
-                🇸🇦 SA
-              </button>
+            {/* Slim Region Switcher */}
+            <div className="flex items-center gap-0.5 bg-white/[0.04] p-1 rounded-lg border border-white/[0.08] self-start md:self-center shrink-0">
+              {([
+                { id: 'AUTO', label: `Auto (${detectedCountry === 'SA' ? 'SA' : 'BD'})` },
+                { id: 'BD', label: 'BD' },
+                { id: 'SA', label: 'SA' }
+              ] as const).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setVisitorCountry(opt.id)}
+                  className={`px-2.5 py-1 text-[10.5px] font-bold rounded-md cursor-pointer transition-colors whitespace-nowrap ${
+                    visitorCountry === opt.id
+                      ? 'bg-blue-600 text-white'
+                      : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
             </div>
           </div>
-
-          {/* Marquee Outer Container with horizontal overflow hidden */}
-          {(() => {
-            const activeCountry = visitorCountry === 'AUTO' ? detectedCountry : visitorCountry;
-            const filteredGateways = paymentGateways.filter(gateway => {
-              if (activeCountry === 'SA') {
-                return ['STC Pay', 'STC Bank', 'Al Rajhi Bank'].includes(gateway.name);
-              } else {
-                return ['bKash', 'Nagad', 'Rocket', 'Bangla QR', 'cellfin', 'IBBL'].includes(gateway.name) || ['bKash', 'Nagad', 'Roket', 'Bangla QR', 'Cellfin', 'IBBL Bank'].includes(gateway.name);
-              }
-            });
-
-            return (
-              <div className="relative w-full overflow-hidden py-3 select-none">
-                {/* Smooth Edge Fades */}
-                <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-neutral-900 to-transparent z-10 pointer-events-none" />
-                <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-neutral-900 to-transparent z-10 pointer-events-none" />
-
-                <motion.div 
-                  className="flex gap-4 w-max"
-                  animate={{ x: ['0%', '-50%'] }}
-                  transition={{
-                    ease: "linear",
-                    duration: filteredGateways.length <= 3 ? 12 : 25,
-                    repeat: Infinity,
-                  }}
-                >
-                  {/* Quadruple the list for a perfectly seamless infinite loop */}
-                  {[...filteredGateways, ...filteredGateways, ...filteredGateways, ...filteredGateways].map((gateway, idx) => (
-                    <div 
-                      key={idx}
-                      className="flex items-center gap-3 sm:gap-4 px-3.5 sm:px-5 py-2.5 sm:py-3.5 rounded-xl sm:rounded-2xl bg-neutral-950/45 border border-neutral-800/80 shadow-md backdrop-blur-md min-w-[170px] sm:min-w-[220px] hover:border-neutral-700 transition-colors duration-300 group animate-once"
-                    >
-                      <div className="flex-1 flex items-center justify-start scale-[1.5] origin-left">
-                        {gateway.logo}
-                      </div>
-                      <div className="h-5 sm:h-6 w-px bg-neutral-800" />
-                      <span className="text-[8px] sm:text-[10px] font-mono tracking-wide text-neutral-400 uppercase group-hover:text-white transition-colors duration-300">
-                        {gateway.badge}
-                      </span>
-                    </div>
-                  ))}
-                </motion.div>
-              </div>
-            );
-          })()}
         </div>
 
-        {/* Lower row - 50% smaller padding on mobile */}
-        <div className="mt-6 sm:mt-12 pt-4 sm:pt-6 border-t border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left text-xs text-neutral-500">
+        {/* Bottom Copyright & Legal Bar */}
+        <div className="mt-5 md:mt-0 pt-4 border-t border-neutral-800 md:border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-2.5 text-center sm:text-start text-[11.5px] text-slate-500">
           <p>{t.rights}</p>
-          <div className="flex items-center gap-3 text-[11px] text-neutral-400">
-            <button onClick={() => { setCurrentPage('privacy'); window.scrollTo(0, 0); }} className="hover:text-cyan-400 transition cursor-pointer">
-              {language === 'bn' ? 'প্রাইভেসি পলিসি' : 'Privacy'}
+
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11.5px] text-slate-400">
+            <button onClick={() => { setCurrentPage('privacy'); window.scrollTo(0, 0); }} className="hover:text-white transition-colors cursor-pointer whitespace-nowrap">
+              {language === 'bn' ? 'প্রাইভেসি' : language === 'ar' ? 'الخصوصية' : 'Privacy'}
             </button>
-            <span>•</span>
-            <button onClick={() => { setCurrentPage('privacy'); window.scrollTo(0, 0); }} className="hover:text-cyan-400 transition cursor-pointer">
-              {language === 'bn' ? 'শর্তাবলী' : 'Terms'}
+            <span aria-hidden="true" className="text-slate-700">·</span>
+            <button onClick={() => { setCurrentPage('privacy'); window.scrollTo(0, 0); }} className="hover:text-white transition-colors cursor-pointer whitespace-nowrap">
+              {language === 'bn' ? 'শর্তাবলী' : language === 'ar' ? 'الشروط' : 'Terms'}
             </button>
-            <span>•</span>
-            <button onClick={() => { setCurrentPage('refund'); window.scrollTo(0, 0); }} className="hover:text-cyan-400 transition cursor-pointer">
-              {language === 'bn' ? 'রিফান্ড পলিসি' : 'Refund'}
+            <span aria-hidden="true" className="text-slate-700">·</span>
+            <button onClick={() => { setCurrentPage('refund'); window.scrollTo(0, 0); }} className="hover:text-white transition-colors cursor-pointer whitespace-nowrap">
+              {language === 'bn' ? 'রিফান্ড' : language === 'ar' ? 'الاسترجاع' : 'Refund'}
             </button>
-          </div>
-          <div className="hidden md:flex items-center gap-1.5 text-emerald-400 font-mono text-[11px]">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-            <span>{t.liveStatus}</span>
+            <span aria-hidden="true" className="hidden md:inline text-slate-700">·</span>
+            <button
+              type="button"
+              onClick={() => setShowFooterAdminLogin(!showFooterAdminLogin)}
+              className={`hidden md:inline-flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap ${
+                showFooterAdminLogin ? 'text-sky-400 font-semibold' : 'text-slate-500 hover:text-slate-200'
+              }`}
+            >
+              <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
+              <span>{language === 'bn' ? 'অ্যাডমিন' : language === 'ar' ? 'الإدارة' : 'Admin'}</span>
+            </button>
           </div>
         </div>
       </div>

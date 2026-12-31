@@ -108,7 +108,7 @@ export function formatOrderSummary(order: Order, options: FormatOrderOptions = {
         description: order.serviceId 
           ? 'Professional IT Implementation & Cloud Deployment' 
           : order.productId 
-          ? 'Licensed Source Script & Lifetime Documentation Package' 
+          ? 'Complete Source Script & Documentation Package' 
           : 'Digital Service & Hosting Infrastructure',
         quantity: 1,
         unitPrice: price,

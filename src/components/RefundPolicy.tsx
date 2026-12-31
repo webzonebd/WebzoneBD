@@ -199,7 +199,7 @@ export default function RefundPolicy({ language, theme, setCurrentPage, triggerT
             transition={{ duration: 0.8, delay: 0.1 }}
             className="text-4xl sm:text-6xl font-black tracking-tight"
           >
-            <span className="bg-gradient-to-r from-blue-400 via-[#7C3AED] via-[#EC4899] to-[#06B6D4] bg-clip-text text-transparent bg-[length:200%_auto] animate-[gradientFlow_6s_linear_infinite]">
+            <span className="inline-block pb-1 bg-gradient-to-r from-blue-500 via-violet-500 to-cyan-400 bg-clip-text text-transparent bg-[length:200%_auto] animate-[gradientFlow_6s_linear_infinite]">
               {trans.title}
             </span>
           </motion.h1>
@@ -340,7 +340,7 @@ export default function RefundPolicy({ language, theme, setCurrentPage, triggerT
 
                 {/* WhatsApp Saudi Card */}
                 <div 
-                  onClick={() => handleCopy("+966570511931", trans.whatsapp)}
+                  onClick={() => handleCopy("+8801864000005", trans.whatsapp)}
                   className="group/item flex items-center justify-between p-4 bg-slate-950/40 border border-white/5 rounded-2xl cursor-pointer hover:bg-slate-900 hover:border-emerald-500/30 transition-all duration-300"
                 >
                   <div className="flex items-center gap-3">
@@ -349,7 +349,7 @@ export default function RefundPolicy({ language, theme, setCurrentPage, triggerT
                     </div>
                     <div className="text-left">
                       <p className="text-[10px] font-mono text-slate-500">{trans.whatsapp.toUpperCase()}</p>
-                      <p className="text-xs sm:text-sm font-bold text-white group-hover/item:text-emerald-400 transition-colors">+966 570511931</p>
+                      <p className="text-xs sm:text-sm font-bold text-white group-hover/item:text-emerald-400 transition-colors">+8801864000005</p>
                     </div>
                   </div>
                   <span className="text-[9px] font-bold font-mono text-slate-500 bg-white/5 px-2 py-1 rounded-md group-hover/item:text-white group-hover/item:bg-emerald-600/20 transition-all duration-300">

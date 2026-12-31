@@ -30,7 +30,7 @@ export default function Contact({ language, theme, triggerToast }: ContactProps)
   const [attachedFile, setAttachedFile] = useState<File | null>(null);
   
   // Custom states
-  const [activeOffice, setActiveOffice] = useState<'riyadh' | 'dhaka'>('riyadh');
+  const [activeOffice, setActiveOffice] = useState<'riyadh' | 'dhaka'>('dhaka');
   const [faqOpen, setFaqOpen] = useState<Record<number, boolean>>({ 0: true });
   const [copiedField, setCopiedField] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -275,7 +275,7 @@ export default function Contact({ language, theme, triggerToast }: ContactProps)
       address: language === 'bn' ? "কোনো ভৌত অফিস শাখা নেই (শুধুমাত্র অনলাইন ও হোয়াটসঅ্যাপ সাপোর্ট)" : language === 'ar' ? "لا يوجد فرع فعلي للمكتب - دعم فني وتساب وأونلاين فقط" : "No Physical Office (Online Support & WhatsApp Contact Only)",
       phone: "+966 570511931",
       email: "riyadh@webzonebd.com",
-      mapSearchUrl: "https://wa.me/966570511931"
+      mapSearchUrl: "https://wa.me/8801864000005"
     },
     dhaka: {
       city: language === 'bn' ? "ঢাকা, বাংলাদেশ প্রধান কার্যালয়" : language === 'ar' ? "مقر الإدارة الرئيسي دكا بنغلاديش" : "Dhaka, Bangladesh Main HQ Office",
@@ -358,7 +358,7 @@ Budget Level: ${budget}
 Subject: ${subject || 'General Consultation Consultation'}
 Message Details: ${msg || '[I would like to start a custom IT system project with WebzoneBD]'}`;
     
-    window.open(`https://wa.me/966570511931?text=${encodeURIComponent(formattedUrlMessage)}`, '_blank');
+    window.open(`https://wa.me/8801864000005?text=${encodeURIComponent(formattedUrlMessage)}`, '_blank');
   };
 
   const handleStartFacebookChat = () => {
@@ -408,7 +408,7 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
     },
     {
       q: language === 'bn' ? "হোয়াটসঅ্যাপ হেল্পলাইনে কি সরাসরি আলোচনা সম্ভব?" : language === 'ar' ? "هل يمكنني مناقشة التفاصيل وحجز الخطط هاتفياً عبر واتساب؟" : "Can I communicate directly with senior developers via WhatsApp?",
-      a: language === 'bn' ? "অবশ্যই! আমাদের অফিশিয়াল হোয়াটসঅ্যাপ হেল্পলাইন (+৯৬৬ ৫৭ ০৫১ ১৯৩১) ২৪ ঘণ্টা চ্যাটের জন্য সক্রিয় থাকে। যেকোনো সময় মেসেজ দিলে কাস্টমার এক্সিকিউটিভ সলিড সাপোর্ট দিবে।" : language === 'ar' ? "نعم بالطبع! خط الواتساب الرسمي لدينا يعمل على مدار الساعة لخدمة محادثات الشركاء والاتفاق على معايير الجودة بشكل سريع وآمن." : "Definitely. Our verified WhatsApp support node (+966-570511931) is open for direct communication, allowing you to instantly send requirements, screenshots, or code logs for fast review."
+      a: language === 'bn' ? "অবশ্যই! আমাদের অফিশিয়াল হোয়াটসঅ্যাপ হেল্পলাইন (+৮৮০১৮৬৪০০০০০৫) ২৪ ঘণ্টা চ্যাটের জন্য সক্রিয় থাকে। যেকোনো সময় মেসেজ দিলে কাস্টমার এক্সিকিউটিভ সলিড সাপোর্ট দিবে।" : language === 'ar' ? "نعم بالطبع! خط الواتساب الرسمي لدينا يعمل على مدار الساعة لخدمة محادثات الشركاء والاتفاق على معايير الجودة بشكل سريع وآمن." : "Definitely. Our verified WhatsApp support node (+8801864000005) is open for direct communication, allowing you to instantly send requirements, screenshots, or code logs for fast review."
     },
     {
       q: language === 'bn' ? "প্রজেক্ট শেষ করার পরে আপনারা কি বিক্রয়োত্তর সেবা প্রদান করেন?" : language === 'ar' ? "هل تقدمون خدمات الضمان والدعم الفني بعد تسليم المشروع والموقع للعمل؟" : "Do you offer post-delivery maintenance and bug fix support?",
@@ -420,20 +420,20 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
     <div className="bg-[#F8FAFC] dark:bg-[#020617] text-[#0F172A] dark:text-[#F8FAFC] min-h-screen transition-colors duration-200">
       
       {/* ================= 1. HERO SECTION ================= */}
-      <section className="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 border-b border-neutral-200/50 dark:border-neutral-900 bg-linear-to-b from-blue-50/20 via-transparent to-transparent dark:from-sky-950/10">
+      <section className="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-24 lg:pt-24 lg:pb-28 border-b border-neutral-200/50 dark:border-neutral-900 bg-linear-to-b from-blue-50/20 via-transparent to-transparent dark:from-sky-950/10">
         
         {/* Animated gradients and glassmorphism elements matching SaaS feel */}
         <div className="absolute top-10 right-10 w-80 h-80 bg-gradient-to-tr from-[#2563EB] to-[#06B6D4] rounded-full filter blur-[110px] pointer-events-none opacity-20" />
         <div className="absolute bottom-5 left-10 w-96 h-96 bg-gradient-to-br from-[#8B5CF6] to-[#EC4899] rounded-full filter blur-[120px] pointer-events-none opacity-15" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 space-y-6 md:space-y-7">
           
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-cyan-400 border border-blue-200/40 dark:border-blue-900/40 text-[10px] font-black uppercase tracking-widest animate-pulse">
             <Sparkles className="w-3.5 h-3.5 text-yellow-500" />
             <span>{t.heroTag}</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-neutral-950 dark:text-white leading-tight max-w-4xl mx-auto">
+          <h1 className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-black tracking-tight text-neutral-950 dark:text-white leading-[1.12] max-w-4xl mx-auto font-display">
             {t.heroTitle}
           </h1>
 
@@ -455,7 +455,7 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
 
             <button
               onClick={() => {
-                window.open("https://wa.me/966570511931", "_blank");
+                window.open("https://wa.me/8801864000005", "_blank");
               }}
               className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white dark:bg-neutral-950 text-neutral-800 dark:text-neutral-200 hover:text-white hover:bg-emerald-600 dark:hover:bg-emerald-600 border border-neutral-200 dark:border-neutral-850 hover:border-emerald-600 font-bold text-sm transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer active:scale-95 shadow-xs"
             >
@@ -486,20 +486,20 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
       </section>
 
       {/* ================= 2. CONTACT INFORMATION / OFFICE HUBS ================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16" id="hubs-directories">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-16 lg:py-20" id="hubs-directories">
         
-        <div className="text-center space-y-2 mb-10">
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-950 dark:text-white flex items-center justify-center gap-2">
+        <div className="text-center space-y-2 md:space-y-3 mb-10 md:mb-12">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-neutral-950 dark:text-white flex items-center justify-center gap-2 font-display">
             <Building className="w-6 h-6 text-[#2563EB]" />
             <span>{t.infoTitle}</span>
           </h2>
-          <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 max-w-2xl mx-auto font-medium">
+          <p className="text-xs sm:text-sm md:text-base text-neutral-500 dark:text-neutral-400 max-w-2xl mx-auto font-medium">
             {t.infoSubtitle}
           </p>
         </div>
 
         {/* Riyadh / Dhaka Active Hub Navigation State Toggles */}
-        <div className="flex items-center justify-center gap-3.5 mb-8">
+        <div className="flex items-center justify-center gap-3.5 mb-8 md:mb-10">
           <button
             onClick={() => setActiveOffice('riyadh')}
             className={`px-5 py-2 rounded-xl text-xs font-bold transition-all duration-150 cursor-pointer border ${
@@ -519,15 +519,15 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
                 : 'bg-white dark:bg-neutral-900 text-neutral-600 dark:text-neutral-300 border-neutral-200 dark:border-neutral-800'
             }`}
           >
-            📍 {language === 'bn' ? "ঢাকা প্রধান কার্যালয়" : language === 'ar' ? "المقر الرئيسي في دكا" : "Dhaka Main Headquarters Office"}
+            📍 {language === 'bn' ? "ঢাকা অফিস" : language === 'ar' ? "مكتب دكا" : "Dhaka Office"}
           </button>
         </div>
 
         {/* Active Hub Info Grid Display */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
           
           {/* Card 1: Office Address & City */}
-          <div className="bg-white dark:bg-[#0F172A] border border-neutral-200/60 dark:border-neutral-850 p-6 rounded-2xl shadow-xs hover:shadow-md transition-all flex flex-col justify-between text-left space-y-4">
+          <div className="bg-white dark:bg-[#0F172A] border border-neutral-200/60 dark:border-neutral-800 p-6 md:p-7 rounded-2xl shadow-xs hover:shadow-md transition-all flex flex-col justify-between text-left space-y-4">
             <div className="space-y-2">
               <span className="p-2.5 rounded-xl bg-blue-100 dark:bg-blue-950/40 text-blue-600 dark:text-cyan-400 inline-block">
                 <MapPin className="w-5 h-5" />
@@ -543,7 +543,7 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
               </p>
             </div>
 
-            <div className="pt-4 border-t border-neutral-100 dark:border-neutral-850 flex items-center justify-between">
+            <div className="pt-4 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
               <button
                 onClick={() => handleCopyText(currentOfficeDetails.address, 'address')}
                 className="text-xs font-mono font-bold text-neutral-500 hover:text-neutral-900 dark:hover:text-white flex items-center gap-1 cursor-pointer"
@@ -565,7 +565,7 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
           </div>
 
           {/* Card 2: Phone Hotline Call Routing */}
-          <div className="bg-white dark:bg-[#0F172A] border border-neutral-200/60 dark:border-neutral-850 p-6 rounded-2xl shadow-xs hover:shadow-md transition-all flex flex-col justify-between text-left space-y-4">
+          <div className="bg-white dark:bg-[#0F172A] border border-neutral-200/60 dark:border-neutral-800 p-6 md:p-7 rounded-2xl shadow-xs hover:shadow-md transition-all flex flex-col justify-between text-left space-y-4">
             <div className="space-y-2">
               <span className="p-2.5 rounded-xl bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 inline-block">
                 <Phone className="w-5 h-5" />
@@ -576,12 +576,12 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
               <p className="text-sm font-extrabold text-[#2563EB] dark:text-cyan-400 font-mono">
                 {currentOfficeDetails.phone}
               </p>
-              <p className="text-xs text-neutral-500 dark:text-neutral-450 leading-normal font-semibold">
+              <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-normal font-semibold">
                 Available during standard daytime hours. Dial directly for quick pre-sales queries.
               </p>
             </div>
 
-            <div className="pt-4 border-t border-neutral-100 dark:border-neutral-850 flex items-center gap-3">
+            <div className="pt-4 border-t border-neutral-100 dark:border-neutral-800 flex items-center gap-3">
               <button
                 onClick={() => handleCopyText(currentOfficeDetails.phone, 'phone')}
                 className="text-xs font-mono font-bold text-neutral-500 hover:text-neutral-900 dark:hover:text-white flex items-center gap-1 cursor-pointer"
@@ -600,7 +600,7 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
           </div>
 
           {/* Card 3: Agency Billing & Assistance Information */}
-          <div className="bg-white dark:bg-[#0F172A] border border-neutral-200/60 dark:border-neutral-850 p-6 rounded-2xl shadow-xs hover:shadow-md transition-all flex flex-col justify-between text-left space-y-4">
+          <div className="bg-white dark:bg-[#0F172A] border border-neutral-200/60 dark:border-neutral-800 p-6 md:p-7 rounded-2xl shadow-xs hover:shadow-md transition-all flex flex-col justify-between text-left space-y-4 md:col-span-2 lg:col-span-1">
             <div className="space-y-2">
               <span className="p-2.5 rounded-xl bg-purple-100 dark:bg-purple-950/40 text-purple-600 dark:text-pink-400 inline-block">
                 <Mail className="w-5 h-5" />
@@ -611,13 +611,13 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
               <p className="text-sm font-extrabold text-[#2563EB] dark:text-cyan-400 font-mono">
                 {t.billingEmail}
               </p>
-              <p className="text-xs text-neutral-500 dark:text-neutral-450 font-semibold leading-normal">
+              <p className="text-xs text-neutral-500 dark:text-neutral-400 font-semibold leading-normal">
                 Web Address: www.webzonebd.com<br/>
                 For cPanel setup questions, invoicing, or server outages.
               </p>
             </div>
 
-            <div className="pt-4 border-t border-neutral-100 dark:border-neutral-850 flex items-center justify-between">
+            <div className="pt-4 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
               <button
                 onClick={() => handleCopyText("info@webzonebd.com", 'email')}
                 className="text-xs font-mono font-bold text-neutral-500 hover:text-neutral-900 dark:hover:text-white flex items-center gap-1 cursor-pointer"
@@ -640,8 +640,8 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
       </section>
 
       {/* ================= 3. LEAVE AN OFFLINE MESSAGE FORM ================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10" id="leave-offline-message-form">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 lg:py-16" id="leave-offline-message-form">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-10">
           
           {/* Left instructions block */}
           <div className="lg:col-span-2 text-left space-y-6">
@@ -649,7 +649,7 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
               <span className="px-3 py-1 rounded-full bg-[#8B5CF6]/10 text-[#8B5CF6] border border-[#8B5CF6]/20 text-[10px] uppercase font-mono font-black tracking-wider">
                 📩 Central SMTP Delivery Node
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extra-black text-neutral-950 dark:text-white font-sans">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-neutral-950 dark:text-white font-display tracking-tight">
                 {t.formTitle}
               </h2>
               <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed font-semibold">
@@ -708,7 +708,7 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
           </div>
 
           {/* Right Message Form with Premium Glassmorphic Layout */}
-          <div className="lg:col-span-3 bg-white dark:bg-[#0F172A] border border-neutral-200/60 dark:border-neutral-850 p-6 sm:p-8 rounded-3xl" id="contact-form-block">
+          <div className="lg:col-span-3 bg-white dark:bg-[#0F172A] border border-neutral-200/60 dark:border-neutral-800 p-6 sm:p-8 lg:p-9 rounded-3xl shadow-xs" id="contact-form-block">
             
             <AnimatePresence mode="wait">
               {!isSubmittedSuccessfully ? (
@@ -724,7 +724,7 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
                   {/* Row 1: Name & Company Name */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5 text-left">
-                      <label className="text-neutral-500 dark:text-neutral-450 block font-bold">{t.labelName} *</label>
+                      <label className="text-neutral-500 dark:text-neutral-400 block font-bold">{t.labelName} *</label>
                       <div className="relative">
                         <input
                           id="form-input-name"
@@ -733,19 +733,19 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="e.g. Imran Hasan"
-                          className="w-full rounded-xl border bg-[#F8FAFC] dark:bg-[#020617] border-neutral-250 dark:border-neutral-800 px-4 py-3 text-neutral-950 dark:text-neutral-50 transition focus:outline-none focus:border-blue-500"
+                          className="w-full rounded-xl border bg-[#F8FAFC] dark:bg-[#020617] border-neutral-200 dark:border-neutral-800 px-4 py-3 text-neutral-950 dark:text-neutral-50 transition focus:outline-none focus:border-blue-500"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-1.5 text-left">
-                      <label className="text-neutral-500 dark:text-neutral-450 block font-bold">{t.labelCompany}</label>
+                      <label className="text-neutral-500 dark:text-neutral-400 block font-bold">{t.labelCompany}</label>
                       <input
                         type="text"
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder="e.g. Webzone BD Media Group"
-                        className="w-full rounded-xl border bg-[#F8FAFC] dark:bg-[#020617] border-neutral-250 dark:border-neutral-800 px-4 py-3 text-neutral-950 dark:text-neutral-50 transition focus:outline-none focus:border-blue-500"
+                        className="w-full rounded-xl border bg-[#F8FAFC] dark:bg-[#020617] border-neutral-200 dark:border-neutral-800 px-4 py-3 text-neutral-950 dark:text-neutral-50 transition focus:outline-none focus:border-blue-500"
                       />
                     </div>
                   </div>
@@ -753,26 +753,26 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
                   {/* Row 2: Email & Phone */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5 text-left">
-                      <label className="text-neutral-500 dark:text-neutral-450 block font-mono font-bold">{t.labelEmail} *</label>
+                      <label className="text-neutral-500 dark:text-neutral-400 block font-mono font-bold">{t.labelEmail} *</label>
                       <input
                         type="email"
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="e.g. user@webzonebd.com"
-                        className="w-full rounded-xl border bg-[#F8FAFC] dark:bg-[#020617] border-neutral-250 dark:border-neutral-800 px-4 py-3 text-neutral-950 dark:text-neutral-50 transition focus:outline-none focus:border-blue-500 font-mono"
+                        className="w-full rounded-xl border bg-[#F8FAFC] dark:bg-[#020617] border-neutral-200 dark:border-neutral-800 px-4 py-3 text-neutral-950 dark:text-neutral-50 transition focus:outline-none focus:border-blue-500 font-mono"
                       />
                     </div>
 
                     <div className="space-y-1.5 text-left">
-                      <label className="text-neutral-500 dark:text-neutral-450 block font-bold">{t.labelPhone} *</label>
+                      <label className="text-neutral-500 dark:text-neutral-400 block font-bold">{t.labelPhone} *</label>
                       <input
                         type="tel"
                         required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="e.g. +8801864000005"
-                        className="w-full rounded-xl border bg-[#F8FAFC] dark:bg-[#020617] border-neutral-250 dark:border-neutral-800 px-4 py-3 text-neutral-950 dark:text-neutral-50 transition focus:outline-none focus:border-blue-500 font-mono"
+                        className="w-full rounded-xl border bg-[#F8FAFC] dark:bg-[#020617] border-neutral-200 dark:border-neutral-800 px-4 py-3 text-neutral-950 dark:text-neutral-50 transition focus:outline-none focus:border-blue-500 font-mono"
                       />
                     </div>
                   </div>
@@ -780,11 +780,11 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
                   {/* Row 3: Service Selection & Country Selection */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5 text-left">
-                      <label className="text-neutral-505 dark:text-neutral-450 block font-bold">{t.labelService}</label>
+                      <label className="text-neutral-500 dark:text-neutral-400 block font-bold">{t.labelService}</label>
                       <select
                         value={service}
                         onChange={(e) => setService(e.target.value)}
-                        className="w-full rounded-xl border bg-[#F8FAFC] dark:bg-[#020617] border-neutral-250 dark:border-neutral-800 px-4 py-3 text-neutral-950 dark:text-neutral-50 transition focus:outline-none focus:border-blue-500 cursor-pointer"
+                        className="w-full rounded-xl border bg-[#F8FAFC] dark:bg-[#020617] border-neutral-200 dark:border-neutral-800 px-4 py-3 text-neutral-950 dark:text-neutral-50 transition focus:outline-none focus:border-blue-500 cursor-pointer"
                       >
                         <option value="web">{t.serviceOptionWeb}</option>
                         <option value="ecommerce">{t.serviceOptionEcom}</option>
@@ -796,24 +796,24 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
                     </div>
 
                     <div className="space-y-1.5 text-left">
-                      <label className="text-neutral-500 dark:text-neutral-450 block font-bold">{t.labelCountry}</label>
+                      <label className="text-neutral-500 dark:text-neutral-400 block font-bold">{t.labelCountry}</label>
                       <input
                         type="text"
                         value={country}
                         onChange={(e) => setCountry(e.target.value)}
                         placeholder="e.g. Bangladesh / Saudi Arabia"
-                        className="w-full rounded-xl border bg-[#F8FAFC] dark:bg-[#020617] border-neutral-250 dark:border-neutral-800 px-4 py-3 text-neutral-950 dark:text-neutral-50 transition focus:outline-none focus:border-blue-500"
+                        className="w-full rounded-xl border bg-[#F8FAFC] dark:bg-[#020617] border-neutral-200 dark:border-neutral-800 px-4 py-3 text-neutral-950 dark:text-neutral-50 transition focus:outline-none focus:border-blue-500"
                       />
                     </div>
                   </div>
 
                   {/* Row 4: Budget range select */}
                   <div className="space-y-1.5 text-left">
-                    <label className="text-neutral-500 dark:text-neutral-450 block font-bold">{t.labelBudget}</label>
+                    <label className="text-neutral-500 dark:text-neutral-400 block font-bold">{t.labelBudget}</label>
                     <select
                       value={budget}
                       onChange={(e) => setBudget(e.target.value)}
-                      className="w-full rounded-xl border bg-[#F8FAFC] dark:bg-[#020617] border-neutral-250 dark:border-neutral-800 px-4 py-3 text-neutral-950 dark:text-neutral-50 transition focus:outline-none focus:border-blue-500 cursor-pointer"
+                      className="w-full rounded-xl border bg-[#F8FAFC] dark:bg-[#020617] border-neutral-200 dark:border-neutral-800 px-4 py-3 text-neutral-950 dark:text-neutral-50 transition focus:outline-none focus:border-blue-500 cursor-pointer"
                     >
                       <option value="low">{t.budgetOptionLow}</option>
                       <option value="medium">{t.budgetOptionMid}</option>
@@ -823,33 +823,33 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
 
                   {/* Row 5: Subject line */}
                   <div className="space-y-1.5 text-left">
-                    <label className="text-neutral-500 dark:text-neutral-450 block font-bold">{t.labelSubject}</label>
+                    <label className="text-neutral-500 dark:text-neutral-400 block font-bold">{t.labelSubject}</label>
                     <input
                       type="text"
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
                       placeholder="e.g. Domain setup assistance or custom database integration price"
-                      className="w-full rounded-xl border bg-[#F8FAFC] dark:bg-[#020617] border-neutral-250 dark:border-neutral-800 px-4 py-3 text-neutral-950 dark:text-neutral-50 transition focus:outline-none focus:border-blue-500"
+                      className="w-full rounded-xl border bg-[#F8FAFC] dark:bg-[#020617] border-neutral-200 dark:border-neutral-800 px-4 py-3 text-neutral-950 dark:text-neutral-50 transition focus:outline-none focus:border-blue-500"
                     />
                   </div>
 
                   {/* Row 6: Detailed MSG Box */}
                   <div className="space-y-1.5 text-left">
-                    <label className="text-neutral-500 dark:text-neutral-450 block font-bold">{t.labelMsg} *</label>
+                    <label className="text-neutral-500 dark:text-neutral-400 block font-bold">{t.labelMsg} *</label>
                     <textarea
                       required
                       value={msg}
                       onChange={(e) => setMsg(e.target.value)}
                       rows={4}
                       placeholder="Include website requirements, deadline preferences, theme links if you have any..."
-                      className="w-full rounded-xl border bg-[#F8FAFC] dark:bg-[#020617] border-neutral-250 dark:border-neutral-800 px-4 py-3 text-neutral-950 dark:text-neutral-50 transition focus:outline-none focus:border-blue-500"
+                      className="w-full rounded-xl border bg-[#F8FAFC] dark:bg-[#020617] border-neutral-200 dark:border-neutral-800 px-4 py-3 text-neutral-950 dark:text-neutral-50 transition focus:outline-none focus:border-blue-500"
                     />
                   </div>
 
                   {/* Row 7: Drag and Drop Upload Brief simulation button */}
                   <div className="space-y-1.5 text-left">
-                    <label className="text-neutral-500 dark:text-neutral-450 block font-bold">{t.labelAttachment}</label>
-                    <div className="border-2 border-dashed border-neutral-200 dark:border-neutral-800 rounded-2xl p-6.5 text-center bg-[#F8FAFC]/50 dark:bg-[#020617]/40 relative group hover:border-blue-500 dark:hover:border-blue-500 transition-colors">
+                    <label className="text-neutral-500 dark:text-neutral-400 block font-bold">{t.labelAttachment}</label>
+                    <div className="border-2 border-dashed border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 text-center bg-[#F8FAFC]/50 dark:bg-[#020617]/40 relative group hover:border-blue-500 dark:hover:border-blue-500 transition-colors">
                       <input
                         type="file"
                         accept=".pdf,.doc,.docx,.png,.jpg,.jpeg"
@@ -858,7 +858,7 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
                         title="Upload attachment file"
                       />
                       <UploadCloud className="w-8 h-8 mx-auto text-neutral-400 group-hover:text-blue-500 dark:group-hover:text-cyan-400 transition-colors mb-2" />
-                      <p className="text-xs text-neutral-600 dark:text-neutral-350 font-bold">
+                      <p className="text-xs text-neutral-600 dark:text-neutral-300 font-bold">
                         {t.attachmentPlaceholder}
                       </p>
                       <p className="text-[10px] text-neutral-400 font-medium mt-1">
@@ -921,12 +921,12 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
                   {/* Simulated printing client receipt details box */}
                   {transmittedLog && (
                     <div className="bg-neutral-50 dark:bg-neutral-900 border border-neutral-200/50 dark:border-neutral-800 p-4 rounded-2xl text-left text-xs font-mono space-y-2 max-w-lg mx-auto">
-                      <div className="pb-2 border-b border-neutral-250 dark:border-neutral-800 flex items-center justify-between text-[10px] text-neutral-400">
+                      <div className="pb-2 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between text-[10px] text-neutral-400">
                         <span>STATION: WEBZONE-MAIN-SMTP-01</span>
                         <span>STATUS: {transmittedLog.status}</span>
                       </div>
                       
-                      <div className="space-y-1 text-neutral-600 dark:text-neutral-350 select-text">
+                      <div className="space-y-1 text-neutral-600 dark:text-neutral-300 select-text">
                         <p><span className="text-blue-500">Sender:</span> {transmittedLog.payload.clientName} ({transmittedLog.payload.clientEmail})</p>
                         <p><span className="text-blue-500">Phone:</span> {transmittedLog.payload.clientPhone}</p>
                         <p><span className="text-blue-500">Target Segment:</span> {transmittedLog.payload.requestedService}</p>
@@ -945,14 +945,14 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
                   <div className="flex items-center justify-center gap-3 pt-3">
                     <button
                       onClick={handleResetForm}
-                      className="px-5 py-2.5 rounded-xl border border-neutral-250 dark:border-neutral-800 text-xs font-bold text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-900 cursor-pointer"
+                      className="px-5 py-2.5 rounded-xl border border-neutral-200 dark:border-neutral-800 text-xs font-bold text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-900 cursor-pointer"
                     >
                       ← Send Another Inquiry
                     </button>
 
                     <button
                       onClick={() => {
-                        window.open("https://wa.me/966570511931", "_blank");
+                        window.open("https://wa.me/8801864000005", "_blank");
                       }}
                       className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold cursor-pointer"
                     >
@@ -970,36 +970,36 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
       </section>
 
       {/* ================= 4. QUICK CONTACT METHODS & 5. LIVE CHAT SYSTEM ================= */}
-      <section className="bg-[#FAF9F6] dark:bg-[#0b0f19] border-t border-b border-neutral-200/50 dark:border-neutral-900 py-16">
+      <section className="bg-[#FAF9F6] dark:bg-[#0b0f19] border-t border-b border-neutral-200/50 dark:border-neutral-900 py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
             
             <div className="text-left space-y-4">
               <span className="px-3.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[10px] uppercase font-mono font-black tracking-wider inline-block select-none animate-pulse">
                 ⚡ {t.chatStatus}
               </span>
-              <h2 className="text-2xl sm:text-3.5xl font-black text-neutral-950 dark:text-white leading-tight bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-600 bg-clip-text text-transparent">
+              <h2 className="inline-block text-2xl sm:text-3xl lg:text-4xl font-black leading-tight pb-1 bg-gradient-to-r from-blue-700 via-indigo-600 to-purple-600 dark:from-cyan-300 dark:via-blue-400 dark:to-violet-400 bg-clip-text text-transparent font-display">
                 {t.chatTitle}
               </h2>
-              <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 font-medium leading-relaxed">
+              <p className="text-xs sm:text-sm md:text-base text-neutral-500 dark:text-neutral-400 font-medium leading-relaxed">
                 {t.chatSub}
               </p>
 
               {/* Verified SLA info indicator bar with clean background styling */}
-              <div className="p-4 bg-gradient-to-r from-emerald-550/5 to-teal-550/5 dark:from-emerald-500/10 dark:to-teal-500/10 border border-emerald-500/20 rounded-xl flex items-center gap-3 text-xs text-neutral-600 dark:text-neutral-300 font-semibold leading-normal">
+              <div className="p-4 bg-gradient-to-r from-emerald-500/5 to-teal-500/5 dark:from-emerald-500/10 dark:to-teal-500/10 border border-emerald-500/20 rounded-xl flex items-center gap-3 text-xs text-neutral-600 dark:text-neutral-300 font-semibold leading-normal">
                 <span className="text-base p-1.5 bg-emerald-500/10 rounded-lg">🕒</span>
                 <span>Active global support desk operates efficiently in UTC+3 & UTC+6 timezones. Messages on WhatsApp connect instantly to standby developers.</span>
               </div>
             </div>
 
             {/* Instant Social encryption triggers */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-5">
               
               {/* WhatsApp Trigger */}
               <button
                 onClick={() => {
-                  window.open("https://wa.me/966570511931", "_blank");
+                  window.open("https://wa.me/8801864000005", "_blank");
                 }}
                 className="relative p-6 bg-white dark:bg-[#0c1222] border border-emerald-500/30 hover:border-emerald-500 rounded-2xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:shadow-emerald-500/10 text-center space-y-3 cursor-pointer group flex flex-col items-center justify-between overflow-hidden"
               >
@@ -1037,7 +1037,7 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
                   <h4 className="text-xs sm:text-[13px] font-black text-neutral-950 dark:text-white uppercase tracking-wider pt-2">{t.btnMessager}</h4>
                   <p className="text-[10px] text-neutral-400 font-semibold">Fast Facebook dispatch.</p>
                 </div>
-                <span className="text-[10px] font-black font-mono text-indigo-505 bg-indigo-500/10 px-3 py-1.5 rounded-full group-hover:bg-indigo-500 group-hover:text-white transition-all block mt-4 leading-none">VISIT PAGE →</span>
+                <span className="text-[10px] font-black font-mono text-indigo-500 bg-indigo-500/10 px-3 py-1.5 rounded-full group-hover:bg-indigo-500 group-hover:text-white transition-all block mt-4 leading-none">VISIT PAGE →</span>
               </button>
 
             </div>
@@ -1048,30 +1048,30 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
       </section>
 
       {/* ================= 6. SOCIAL MEDIA SECTION ================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center space-y-8" id="social-networks-desk">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 text-center space-y-8" id="social-networks-desk">
         <div className="space-y-2">
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-950 dark:text-white bg-gradient-to-r from-purple-600 via-pink-500 to-blue-600 bg-clip-text text-transparent">
+          <h2 className="inline-block text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight pb-1 bg-gradient-to-r from-purple-700 via-pink-600 to-blue-600 dark:from-violet-300 dark:via-pink-400 dark:to-cyan-300 bg-clip-text text-transparent font-display">
             {t.socialTitle}
           </h2>
-          <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 max-w-xl mx-auto font-medium">
+          <p className="text-xs sm:text-sm md:text-base text-neutral-500 dark:text-neutral-400 max-w-xl mx-auto font-medium">
             {t.socialSub}
           </p>
         </div>
 
         {/* Dynamic Social Grid Icons representation with premium hover gradients */}
-        <div className="grid grid-cols-2 md:grid-cols-6 gap-4 max-w-4xl mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-5 max-w-4xl mx-auto">
           {[
             { label: "Facebook Page", color: "hover:bg-gradient-to-br hover:from-blue-600 hover:to-indigo-700 hover:text-white text-blue-600 hover:shadow-md hover:shadow-blue-500/20", icon: <Facebook className="w-5 h-5" />, click: handleStartFacebookChat },
-            { label: "Telegram Support", color: "hover:bg-gradient-to-br hover:from-sky-450 hover:to-blue-600 hover:text-white text-sky-500 hover:shadow-md hover:shadow-sky-400/20", icon: <Send className="w-5 h-5" />, click: handleStartTelegramChat },
+            { label: "Telegram Support", color: "hover:bg-gradient-to-br hover:from-sky-400 hover:to-blue-600 hover:text-white text-sky-500 hover:shadow-md hover:shadow-sky-400/20", icon: <Send className="w-5 h-5" />, click: handleStartTelegramChat },
             { label: "LinkedIn Company", color: "hover:bg-gradient-to-br hover:from-blue-700 hover:to-sky-800 hover:text-white text-blue-700 hover:shadow-md hover:shadow-blue-700/20", icon: <Linkedin className="w-5 h-5" />, click: handleStartLinkedinChat },
             { label: "Instagram Log", color: "hover:bg-gradient-to-br hover:from-pink-500 hover:via-red-500 hover:to-yellow-500 hover:text-white text-pink-600 hover:shadow-md hover:shadow-pink-500/20", icon: <Instagram className="w-5 h-5" />, click: handleStartInstagramChat },
-            { label: "YouTube Channel", color: "hover:bg-gradient-to-br hover:from-red-650 hover:to-rose-800 hover:text-white text-red-600 hover:shadow-md hover:shadow-red-600/20", icon: <Youtube className="w-5 h-5" />, click: handleStartYoutubeChat },
-            { label: "WebzoneBD Node", color: "hover:bg-gradient-to-br hover:from-neutral-800 hover:to-neutral-950 hover:text-white text-neutral-850 dark:text-neutral-200 hover:shadow-md hover:shadow-neutral-800/20", icon: <Globe className="w-5 h-5" />, click: () => window.open("https://www.webzonebd.com", "_blank") }
+            { label: "YouTube Channel", color: "hover:bg-gradient-to-br hover:from-red-600 hover:to-rose-800 hover:text-white text-red-600 hover:shadow-md hover:shadow-red-600/20", icon: <Youtube className="w-5 h-5" />, click: handleStartYoutubeChat },
+            { label: "WebzoneBD Node", color: "hover:bg-gradient-to-br hover:from-neutral-800 hover:to-neutral-950 hover:text-white text-neutral-800 dark:text-neutral-200 hover:shadow-md hover:shadow-neutral-800/20", icon: <Globe className="w-5 h-5" />, click: () => window.open("https://www.webzonebd.com", "_blank") }
           ].map((soc, sIndex) => (
             <button
               key={sIndex}
               onClick={soc.click}
-              className={`p-5 bg-white dark:bg-[#0c1222] border border-neutral-250/60 dark:border-neutral-850 rounded-2xl transition-all duration-300 flex flex-col items-center gap-2 cursor-pointer font-bold select-none text-[11px] hover:-translate-y-1 hover:shadow-lg active:scale-95 ${soc.color}`}
+              className={`p-5 bg-white dark:bg-[#0c1222] border border-neutral-200/60 dark:border-neutral-800 rounded-2xl transition-all duration-300 flex flex-col items-center gap-2 cursor-pointer font-bold select-none text-[11px] hover:-translate-y-1 hover:shadow-lg active:scale-95 ${soc.color}`}
             >
               <span className="p-2.5 bg-neutral-100 dark:bg-neutral-900 rounded-xl transition-colors">{soc.icon}</span>
               <span className="tracking-wide">{soc.label}</span>
@@ -1082,17 +1082,17 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
 
       {/* ================= 7. GOOGLE MAP SECTION ================= */}
       <section className="bg-white dark:bg-[#0F172A] border-t border-b border-neutral-200/50 dark:border-neutral-900 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center text-left">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-10 items-center text-left">
             
             <div className="lg:col-span-2 space-y-6">
               <span className="px-3 py-1 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-cyan-400 border border-blue-200/40 rounded-full text-[10px] tracking-wider uppercase font-black font-mono">
                 📍 office location details
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-950 dark:text-white">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-neutral-950 dark:text-white font-display">
                 How to Reach Us
               </h2>
-              <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 font-medium leading-relaxed">
+              <p className="text-xs sm:text-sm md:text-base text-neutral-500 dark:text-neutral-400 font-medium leading-relaxed">
                 We maintain our active administrative and operational headquarters for client software design. This includes our physical office in Dhaka (Bangladesh) and our online-only specialized contact hub in Saudi Arabia.
               </p>
 
@@ -1102,11 +1102,11 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
                   className={`p-4 rounded-xl border transition-all cursor-pointer ${
                     activeOffice === 'riyadh' 
                       ? 'border-[#2563EB] bg-blue-500/5' 
-                      : 'border-neutral-200/50 dark:border-neutral-850 bg-neutral-50/50 dark:bg-neutral-900/10'
+                      : 'border-neutral-200/50 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/10'
                   }`}
                 >
                   <h4 className="text-xs font-black text-neutral-900 dark:text-white">📍 Saudi Arabia Operations (Online)</h4>
-                  <p className="text-[11px] text-neutral-450 font-semibold leading-normal mt-1">
+                  <p className="text-[11px] text-neutral-500 dark:text-neutral-400 font-semibold leading-normal mt-1">
                     No Physical Branch - Premium Online Support & WhatsApp Channel Only.
                   </p>
                 </div>
@@ -1116,17 +1116,17 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
                   className={`p-4 rounded-xl border transition-all cursor-pointer ${
                     activeOffice === 'dhaka' 
                       ? 'border-[#2563EB] bg-blue-500/5' 
-                      : 'border-neutral-200/50 dark:border-neutral-850 bg-neutral-50/50 dark:bg-neutral-900/10'
+                      : 'border-neutral-200/50 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/10'
                   }`}
                 >
                   <h4 className="text-xs font-black text-neutral-900 dark:text-white">📍 Dhaka Main HQ Hub (Bangladesh)</h4>
-                  <p className="text-[11px] text-neutral-455 font-semibold leading-normal mt-1">Azimpur, Dhanmondi Road, Dhaka 1205, Bangladesh.</p>
+                  <p className="text-[11px] text-neutral-500 dark:text-neutral-400 font-semibold leading-normal mt-1">Azimpur, Dhanmondi Road, Dhaka 1205, Bangladesh.</p>
                 </div>
               </div>
             </div>
 
             {/* Simulated High-tech interactive map representation instead of failing iframe */}
-            <div className="lg:col-span-3 h-80 sm:h-96 rounded-2xl overflow-hidden border border-neutral-200/60 dark:border-neutral-800 bg-linear-to-tr from-slate-900 to-indigo-950 p-6 flex flex-col justify-between text-white relative shadow-inner">
+            <div className="lg:col-span-3 h-80 sm:h-96 rounded-2xl overflow-hidden border border-neutral-200/60 dark:border-neutral-800 bg-linear-to-tr from-slate-900 to-indigo-950 p-6 md:p-8 flex flex-col justify-between text-white relative shadow-inner">
               
               {/* Graphic background representing geographical connections */}
               <div className="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
@@ -1185,24 +1185,24 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
       </section>
 
       {/* ================= 8. FAQ SECTION ================= */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-left" id="faq-accordions">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20 text-left" id="faq-accordions">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
           
-          <div className="lg:col-span-2 space-y-4.5">
-            <span className="px-3.5 py-1 rounded-full bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-pink-400 border border-purple-250/30 text-[10px] uppercase font-mono font-black tracking-wider inline-block">
+          <div className="lg:col-span-2 space-y-4">
+            <span className="px-3.5 py-1 rounded-full bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-pink-400 border border-purple-200/30 text-[10px] uppercase font-mono font-black tracking-wider inline-block">
               <HelpCircle className="w-3.5 h-3.5 shrink-0 inline-block align-middle mr-1.5" />
               <span>SLA FAQ BOARD</span>
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extra-black text-neutral-950 dark:text-white leading-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-neutral-950 dark:text-white leading-tight font-display">
               {t.faqTitle}
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 font-medium leading-relaxed">
+            <p className="text-xs sm:text-sm md:text-base text-neutral-500 dark:text-neutral-400 font-medium leading-relaxed">
               {t.faqSub}
             </p>
 
-            <div className="p-4 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200/55 dark:border-neutral-800 text-xs leading-relaxed text-neutral-500">
+            <div className="p-4 rounded-xl bg-neutral-100 dark:bg-neutral-900 border border-neutral-200/50 dark:border-neutral-800 text-xs leading-relaxed text-neutral-500">
               <span className="font-extrabold text-[#2563EB] block mb-1">🛠️ Webzone Core Developers Support</span>
-              Have questions regarding specific API endpoints, custom webhook payloads or WordPress plugin licenses? Let us know on WhatsApp for fast response!
+              Have questions regarding specific API endpoints, custom webhook payloads or WordPress plugins & setup? Let us know on WhatsApp for fast response!
             </div>
           </div>
 
@@ -1212,7 +1212,7 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
               return (
                 <div 
                   key={index}
-                  className="border border-neutral-200/60 dark:border-neutral-850/80 rounded-2xl overflow-hidden bg-white dark:bg-[#0F172A] transition-colors"
+                  className="border border-neutral-200/60 dark:border-neutral-800 rounded-2xl overflow-hidden bg-white dark:bg-[#0F172A] transition-colors"
                 >
                   <button
                     onClick={() => {
@@ -1330,7 +1330,7 @@ Message Details: ${msg || '[I would like to start a custom IT system project wit
 
             <button
               onClick={() => {
-                window.open("https://wa.me/966570511931", "_blank");
+                window.open("https://wa.me/8801864000005", "_blank");
               }}
               className="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs transition duration-150 flex items-center justify-center gap-1.5 cursor-pointer text-center active:scale-95"
             >

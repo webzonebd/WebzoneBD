@@ -16,6 +16,8 @@ import VpsPerformanceChart from './VpsPerformanceChart';
 import DomainSearch from './DomainSearch';
 import HostingHero from './HostingHero';
 import ServiceCard3D from './ServiceCard3D';
+import PremiumHostingCard from './PremiumHostingCard';
+import HostingPlanAllFeatures from './HostingPlanAllFeatures';
 
 export interface FeaturedHostingBenefit {
   id: string;
@@ -1579,6 +1581,27 @@ export default function Hosting({
   const [hostingSearchQuery, setHostingSearchQuery] = useState('');
   const [showHostingSuggestions, setShowHostingSuggestions] = useState(false);
   const [highlightedPackageId, setHighlightedPackageId] = useState<string | null>(null);
+  const [expandedPlanFeatures, setExpandedPlanFeatures] = useState<Record<string, boolean>>({});
+
+  const togglePlanAllFeatures = (planId: string) => {
+    const isDesktop = typeof window !== 'undefined' && window.innerWidth >= 768;
+    if (isDesktop) {
+      const currentIds = packagesList[activeTab].map((p) => p.id);
+      const anyClosed = currentIds.some((id) => !expandedPlanFeatures[id]);
+      setExpandedPlanFeatures((prev) => {
+        const next = { ...prev };
+        currentIds.forEach((id) => {
+          next[id] = anyClosed;
+        });
+        return next;
+      });
+    } else {
+      setExpandedPlanFeatures((prev) => ({
+        ...prev,
+        [planId]: !prev[planId]
+      }));
+    }
+  };
   const hostingSearchRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -1711,7 +1734,7 @@ export default function Hosting({
     if (msgType === 'sales') {
       window.open(`https://host.webzonebd.com/contact.php?text=${encodeURIComponent(defaultMsg)}`, '_blank', 'noopener,noreferrer');
     } else {
-      window.open(`https://wa.me/966570511931?text=${encodeURIComponent(defaultMsg)}`, '_blank', 'noopener,noreferrer');
+      window.open(`https://wa.me/8801864000005?text=${encodeURIComponent(defaultMsg)}`, '_blank', 'noopener,noreferrer');
     }
   };
 
@@ -2068,7 +2091,7 @@ export default function Hosting({
 ----------------------------------
 Sent from WebzoneBD Premium Order System`;
 
-      window.open(`https://wa.me/966570511931?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      window.open(`https://wa.me/8801864000005?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       setFormSubmitted(true);
       if (triggerToast) {
         triggerToast(language === 'bn' ? 'অর্ডার সফলভাবে জমা হয়েছে!' : 'Order submitted successfully!', 'success');
@@ -2112,12 +2135,12 @@ Sent from WebzoneBD Premium Order System`;
       />
 
       {/* ================================= HOSTING CATEGORIES ================================= */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="redesigned-categories">
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <h2 className="text-3xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-tight mb-4">
+      <section className="py-16 md:py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="redesigned-categories">
+        <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-tight mb-4 font-display">
             {currentTrans.categoriesHeading}
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          <p className="text-sm sm:text-base md:text-lg text-slate-600 dark:text-slate-300">
             {currentTrans.categoriesSub}
           </p>
 
@@ -2249,14 +2272,14 @@ Sent from WebzoneBD Premium Order System`;
                   selectTab(cat.id as any);
                   handleScrollToId('redesigned-packages');
                 }}
-                innerClassName="p-6 sm:p-8"
+                innerClassName="p-6 pt-9 sm:p-7 sm:pt-9"
               >
                 {/* Visual glow accent */}
-                <div className={`absolute top-0 right-0 w-24 h-24 bg-gradient-to-br ${cat.color} opacity-6 blur-xl pointer-events-none group-hover:opacity-18 transition`} />
+                <div className={`absolute top-0 end-0 w-24 h-24 bg-gradient-to-br ${cat.color} opacity-6 blur-xl pointer-events-none group-hover:opacity-18 transition`} />
                 
-                {/* Floating Badge */}
+                {/* Corner Badge pinned flush to top-end corner */}
                 {cat.badge && (
-                  <span className="absolute top-4 right-4 text-white font-mono font-black text-[9px] uppercase tracking-wider px-3 py-1 rounded-full shadow bg-gradient-to-r from-blue-600 to-cyan-500">
+                  <span className="absolute top-0 end-0 z-20 text-white font-mono font-black text-[9px] uppercase tracking-wider px-3 py-1 rounded-es-xl shadow bg-gradient-to-r from-blue-600 to-cyan-500">
                     {cat.badge}
                   </span>
                 )}
@@ -2313,7 +2336,7 @@ Sent from WebzoneBD Premium Order System`;
                     </span>
                     <ul className="space-y-1.5">
                       {highlights.map((hlt, hIdx) => (
-                        <li key={hIdx} className="text-[11px] font-bold text-slate-650 dark:text-slate-350 leading-snug flex items-start gap-1.5">
+                        <li key={hIdx} className="text-[11px] font-bold text-slate-600 dark:text-slate-300 leading-snug flex items-start gap-1.5">
                           <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
                           <span>{hlt}</span>
                         </li>
@@ -2491,15 +2514,15 @@ Sent from WebzoneBD Premium Order System`;
       </section>
 
       {/* ================================= HOSTING PACKAGES ================================= */}
-      <section className="py-20 bg-slate-50/50 dark:bg-slate-950/20 border-y border-slate-200/30 dark:border-slate-900/40" id="redesigned-packages">
+      <section className="py-20 lg:py-24 bg-slate-50/50 dark:bg-slate-950/20 border-y border-slate-200/30 dark:border-slate-900/40" id="redesigned-packages">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="text-center max-w-3xl mx-auto mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-12 md:mb-14">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black font-mono bg-blue-500/10 text-blue-700 dark:bg-cyan-400/10 dark:text-cyan-400 uppercase tracking-widest mb-3">
               <Server className="w-3 h-3 fill-current" />
               <span>Premium Hosting Node Server Tiers</span>
             </span>
-            <h2 className="text-3xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-tight mb-4">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-tight mb-4 font-display">
               {currentTrans.packagesHeading}
             </h2>
             <p className="text-xs sm:text-sm md:text-base text-slate-500 dark:text-slate-300">
@@ -2975,7 +2998,7 @@ Sent from WebzoneBD Premium Order System`;
                 type="button"
                 id="billing-cycle-dropdown-trigger"
                 onClick={() => setIsBillingDropdownOpen(!isBillingDropdownOpen)}
-                className="w-full flex items-center justify-between gap-3 px-5 py-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-850 rounded-2xl shadow-sm hover:border-blue-500 hover:shadow-md transition-all duration-250 text-xs font-black text-slate-800 dark:text-slate-100 cursor-pointer"
+                className="w-full flex items-center justify-between gap-3 px-5 py-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm hover:border-blue-500 hover:shadow-md transition-all duration-200 text-xs font-black text-slate-800 dark:text-slate-100 cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
                   <span className={`w-3 h-3 rounded-full ${
@@ -3044,7 +3067,7 @@ Sent from WebzoneBD Premium Order System`;
                           className={`w-full text-left px-4 py-3 rounded-xl transition flex items-center justify-between text-xs cursor-pointer ${
                             billingCycle === opt.id 
                               ? 'bg-blue-50/70 dark:bg-blue-950/30 text-blue-600 dark:text-blue-400 font-bold' 
-                              : 'text-slate-600 dark:text-slate-350 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
+                              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
                           }`}
                         >
                           <div className="flex items-center gap-3">
@@ -3074,8 +3097,8 @@ Sent from WebzoneBD Premium Order System`;
           </div>
 
           {/* Cards dynamic listings */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 justify-center items-stretch max-w-6xl mx-auto">
-            {packagesList[activeTab].map((pkg) => {
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7 justify-center items-start md:items-stretch max-w-6xl mx-auto">
+            {packagesList[activeTab].map((pkg, pkgIndex) => {
               const priceData = getDisplayPrice(pkg.id, billingCycle);
               const displayPrice = priceData.monthlyAvg;
 
@@ -3099,220 +3122,264 @@ Sent from WebzoneBD Premium Order System`;
                 }
               }
 
+              const isBestValue = Boolean(
+                activeBadge &&
+                  (activeBadge.includes('Best Value') ||
+                    activeBadge.includes('সেরা ভ্যালু') ||
+                    activeBadge.includes('সেরা পছন্দ'))
+              );
+              const isPopular = Boolean(activeBadge) && !isBestValue;
+              const cardAccent = isBestValue
+                ? 'emerald'
+                : isPopular
+                ? 'blue'
+                : 'slate';
+              const visibleFeatures = pkg.features.slice(0, 6);
+              const extraFeatures = pkg.features.slice(6);
+              const isFeaturesExpanded = Boolean(expandedPlanFeatures[pkg.id]);
+
               return (
-                <motion.div
-                  key={pkg.id}
+                <div
+                  key={`${activeTab}-${pkg.id}`}
                   id={`pkg-card-${pkg.id}`}
-                  layout
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.4 }}
-                  className={`h-full transition-all duration-500 rounded-3xl ${
-                    highlightedPackageId === pkg.id 
-                      ? 'ring-4 ring-cyan-400 dark:ring-cyan-300 ring-offset-4 ring-offset-slate-900 scale-[1.03] shadow-[0_0_50px_rgba(6,182,212,0.6)]' 
-                      : ''
-                  }`}
+                  className="h-full"
                 >
-                  <ServiceCard3D
-                    glowGradient={
-                      activeBadge && (activeBadge.includes('Best Value') || activeBadge.includes('সেরা ভ্যালু'))
-                        ? 'from-emerald-500 via-teal-500 to-cyan-400'
-                        : 'from-blue-600 via-indigo-500 to-purple-500'
-                    }
-                    isSelected={!!activeBadge}
-                    innerClassName="p-6 sm:p-8"
+                  <PremiumHostingCard
+                    accent={cardAccent}
+                    isFeatured={Boolean(activeBadge)}
+                    isHighlighted={highlightedPackageId === pkg.id}
+                    index={pkgIndex}
                   >
-                    {/* Floating Badge */}
+                    {/* Refined Status Badge (static, crisp SaaS style) */}
                     {activeBadge && (
-                      <span className={`absolute top-4 right-4 text-white font-mono font-black text-[9px] uppercase tracking-wider px-3 py-1 rounded-full shadow animate-pulse bg-gradient-to-r ${
-                        activeBadge.includes('Best Value') || activeBadge.includes('সেরা ভ্যালু')
-                          ? 'from-emerald-500 to-teal-600'
-                          : 'from-blue-600 to-indigo-650'
-                      }`}>
+                      <span
+                        className={`absolute top-3 end-3 text-white font-mono font-black text-[8.5px] uppercase tracking-wider px-2 py-0.5 rounded-full shadow-sm bg-gradient-to-r ${
+                          isBestValue
+                            ? 'from-emerald-500 to-teal-600'
+                            : 'from-blue-600 to-cyan-500'
+                        }`}
+                      >
                         {activeBadge}
                       </span>
                     )}
 
-                  <div className="space-y-6">
-                    <div className="flex items-center gap-3">
-                      <div className="p-3 rounded-2xl bg-gradient-to-tr from-[#2563EB] to-[#8B5CF6] text-white flex items-center justify-center shadow-lg">
-                        {activeTab === 'bdix' ? <Database className="w-5 h-5" /> : activeTab === 'vps' ? <Cpu className="w-5 h-5" /> : <Layers className="w-5 h-5" />}
+                    <div className="space-y-3">
+                      <div className="flex items-center gap-2.5 pe-20">
+                        <div
+                          className={`p-2.5 rounded-xl text-white flex items-center justify-center shadow-md transition-transform duration-300 ease-out group-hover/hcard:scale-105 group-hover/hcard:-rotate-3 shrink-0 bg-gradient-to-tr ${
+                            isBestValue
+                              ? 'from-emerald-500 to-teal-600'
+                              : isPopular
+                              ? 'from-blue-600 to-cyan-500'
+                              : 'from-slate-700 to-slate-900 dark:from-indigo-600 dark:to-blue-600'
+                          }`}
+                        >
+                          {activeTab === 'bdix' ? <Database className="w-4 h-4" /> : activeTab === 'vps' ? <Cpu className="w-4 h-4" /> : <Layers className="w-4 h-4" />}
+                        </div>
+                        <div className="min-w-0">
+                          <h3 className="text-base sm:text-[17px] font-black text-slate-900 dark:text-white font-display leading-tight">
+                            {language === 'bn' ? pkg.nameBn : language === 'ar' ? pkg.nameAr : pkg.name}
+                          </h3>
+                          <span className="inline-block text-[9.5px] font-mono uppercase bg-blue-500/10 dark:bg-cyan-500/10 text-blue-600 dark:text-cyan-400 px-2 py-0.5 rounded-md font-bold mt-0.5">
+                            {pkg.storage}
+                          </span>
+                        </div>
                       </div>
-                      <div>
-                        <h3 className="text-xl font-black text-slate-900 dark:text-white font-display">
-                          {language === 'bn' ? pkg.nameBn : language === 'ar' ? pkg.nameAr : pkg.name}
-                        </h3>
-                        <span className="inline-block text-[10px] font-mono uppercase bg-blue-500/10 dark:bg-cyan-500/10 text-blue-600 dark:text-cyan-400 px-2.5 py-0.5 rounded-md font-bold mt-1">
-                          {pkg.storage}
-                        </span>
-                      </div>
-                    </div>
 
-                    {/* Select Billing Cycle Duration Selector Inside Card */}
-                    <div className="pt-3 pb-1 border-t border-slate-100 dark:border-slate-800">
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 dark:text-slate-500 font-mono">
-                          {language === 'bn' ? 'বিলিং সাইকেল সময়কাল' : language === 'ar' ? 'دورة الفوترة' : 'Billing Cycle Duration'}
-                        </span>
-                        <span className="text-[9.5px] font-black text-blue-600 dark:text-cyan-400 font-mono">
-                          {billingCycle === '24' ? '30% OFF 🔥' : billingCycle === '12' ? '20% OFF ⭐' : 'Regular'}
-                        </span>
+                      {/* Select Billing Cycle Duration Selector Inside Card */}
+                      <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                        <div className="flex items-center justify-between mb-1.5">
+                          <span className="text-[9.5px] uppercase font-bold tracking-wider text-slate-400 dark:text-slate-500 font-mono">
+                            {language === 'bn' ? 'বিলিং সাইকেল সময়কাল' : language === 'ar' ? 'دورة الفوترة' : 'Billing Cycle Duration'}
+                          </span>
+                          <span className="text-[9px] font-black text-blue-600 dark:text-cyan-400 font-mono">
+                            {billingCycle === '24' ? '30% OFF' : billingCycle === '12' ? '20% OFF' : 'Regular'}
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-3 gap-1 p-0.5 bg-slate-100/85 dark:bg-slate-900/90 rounded-xl border border-slate-200/60 dark:border-slate-800/80">
+                          {[
+                            { cycle: '1' as const, label: language === 'bn' ? '১ মাস' : language === 'ar' ? 'شهر' : '1 Mo', badge: '' },
+                            { cycle: '12' as const, label: language === 'bn' ? '১২ মাস' : language === 'ar' ? '١٢ شهر' : '12 Mo', badge: '-20%' },
+                            { cycle: '24' as const, label: language === 'bn' ? '২৪ মাস' : language === 'ar' ? '٢٤ شهر' : '24 Mo', badge: '-30%' }
+                          ].map((btn) => {
+                            const isSelected = billingCycle === btn.cycle;
+                            return (
+                              <button
+                                key={btn.cycle}
+                                type="button"
+                                onClick={() => setBillingCycle(btn.cycle)}
+                                className={`relative py-1 px-1.5 rounded-lg text-center cursor-pointer transition-all duration-200 flex flex-col items-center justify-center ${
+                                  isSelected
+                                    ? 'bg-white dark:bg-slate-800 text-blue-600 dark:text-cyan-400 font-black shadow-sm border border-blue-500/20 dark:border-cyan-500/30'
+                                    : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-white/50 dark:hover:bg-slate-800/50 font-medium'
+                                }`}
+                              >
+                                <span className="text-[10.5px] leading-tight font-bold">{btn.label}</span>
+                                {btn.badge && (
+                                  <span className={`text-[8px] font-mono leading-none font-bold px-1 rounded-full ${
+                                    isSelected
+                                      ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                                      : 'text-emerald-500/80 dark:text-emerald-400/80'
+                                  }`}>
+                                    {btn.badge}
+                                  </span>
+                                )}
+                              </button>
+                            );
+                          })}
+                        </div>
                       </div>
-                      <div className="grid grid-cols-3 gap-1.5 p-1 bg-slate-100/80 dark:bg-slate-900/90 rounded-xl border border-slate-200/60 dark:border-slate-800/80">
-                        {[
-                          { cycle: '1' as const, label: language === 'bn' ? '১ মাস' : language === 'ar' ? 'شهر' : '1 Mo', badge: '' },
-                          { cycle: '12' as const, label: language === 'bn' ? '১২ মাস' : language === 'ar' ? '١٢ شهر' : '12 Mo', badge: '-20%' },
-                          { cycle: '24' as const, label: language === 'bn' ? '২৪ মাস' : language === 'ar' ? '٢٤ شهر' : '24 Mo', badge: '-30%' }
-                        ].map((btn) => {
-                          const isSelected = billingCycle === btn.cycle;
-                          return (
-                            <button
-                              key={btn.cycle}
-                              type="button"
-                              onClick={() => setBillingCycle(btn.cycle)}
-                              className={`relative py-1.5 px-2 rounded-lg text-center cursor-pointer transition-all duration-200 flex flex-col items-center justify-center ${
-                                isSelected
-                                  ? 'bg-white dark:bg-slate-800 text-blue-600 dark:text-cyan-400 font-black shadow-sm border border-blue-500/20 dark:border-cyan-500/30'
-                                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-white/50 dark:hover:bg-slate-800/50 font-medium'
+
+                      {/* Pricing view with smooth vertical swap animation */}
+                      <div className="py-2.5 border-y border-slate-100 dark:border-slate-800/80">
+                        <div className="flex items-baseline gap-1.5 font-sans overflow-hidden">
+                          <AnimatePresence mode="wait">
+                            <motion.span
+                              key={`${pkg.id}-${billingCycle}-${currency}`}
+                              initial={{ opacity: 0, y: 10 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0, y: -10 }}
+                              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                              className={`text-2xl sm:text-3xl font-extrabold tabular-nums ${
+                                isBestValue
+                                  ? 'text-emerald-600 dark:text-emerald-400'
+                                  : 'text-[#2563EB] dark:text-cyan-400'
                               }`}
                             >
-                              <span className="text-[11px] leading-tight font-bold">{btn.label}</span>
-                              {btn.badge && (
-                                <span className={`text-[8.5px] font-mono leading-none font-bold mt-0.5 px-1 py-0.2 rounded-full ${
-                                  isSelected
-                                    ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-                                    : 'text-emerald-500/80 dark:text-emerald-400/80'
-                                }`}>
-                                  {btn.badge}
-                                </span>
-                              )}
-                            </button>
+                              {formatPriceVal(displayPrice)}
+                            </motion.span>
+                          </AnimatePresence>
+                          <span className="text-[11px] font-bold text-slate-400">
+                            {formatPeriod()}
+                          </span>
+                        </div>
+
+                        {/* Display equivalent prices in other supported currencies */}
+                        <div className="flex flex-wrap items-center gap-1.5 mt-1.5 px-2 py-0.5 rounded-lg bg-slate-50 dark:bg-slate-900/50 text-[10px] text-slate-500 dark:text-slate-400 border border-slate-100 dark:border-slate-800/50 font-mono">
+                          <span className="font-sans font-medium text-slate-400 text-[9.5px] uppercase tracking-wider">or:</span>
+                          {currency !== 'BDT' && (
+                            <span className="font-extrabold text-neutral-800 dark:text-neutral-200">
+                              🇧🇩 ৳{Math.round(priceData.bdtTotal / months)}{formatPeriod()}
+                            </span>
+                          )}
+                          {currency !== 'BDT' && currency !== 'SAR' && <span className="text-slate-300 dark:text-slate-700">|</span>}
+                          {currency !== 'SAR' && (
+                            <span className="font-extrabold text-neutral-800 dark:text-neutral-200">
+                              🇸🇦 ﷼{(priceData.monthlyAvg * (rates.SAR ?? 3.75) / targetRate).toFixed(2)}{formatPeriod()}
+                            </span>
+                          )}
+                          {currency !== 'USD' && (currency === 'BDT' || currency === 'SAR') && <span className="text-slate-300 dark:text-slate-700">|</span>}
+                          {currency !== 'USD' && (
+                            <span className="font-extrabold text-neutral-800 dark:text-neutral-200">
+                              🇺🇸 ${(priceData.monthlyAvg / targetRate).toFixed(2)}{formatPeriod()}
+                            </span>
+                          )}
+                        </div>
+
+                        {billingCycle !== '1' ? (
+                          <div className="mt-2 space-y-0.5 bg-emerald-500/5 p-1.5 rounded-lg border border-emerald-500/15 font-mono text-[10px] leading-snug text-slate-500 dark:text-slate-400 text-start">
+                            <div className="flex justify-between items-center">
+                              <span>{language === 'bn' ? 'রেগুলার প্রাইস:' : language === 'ar' ? 'السعر العادي:' : 'Regular Price:'}</span>
+                              <span className="line-through tabular-nums">{formatPriceVal(baselineTotalTarget)}</span>
+                            </div>
+                            <div className="flex justify-between items-center font-bold text-[#10B981]">
+                              <span>{language === 'bn' ? 'বিশেষ ছাড়কৃত মূল্য:' : language === 'ar' ? 'سعر العرض:' : 'Special Price:'}</span>
+                              <span className="tabular-nums">{formatPriceVal(totalCostTarget)}</span>
+                            </div>
+                            <div className="flex justify-between items-center text-[9.5px] bg-emerald-500/10 dark:bg-emerald-500/20 px-1.5 py-0.5 rounded text-emerald-600 dark:text-emerald-400 font-extrabold mt-0.5">
+                              <span>{language === 'bn' ? 'মোট সাশ্রয়:' : language === 'ar' ? 'إجمالي التوفير:' : 'Total Savings:'}</span>
+                              <span className="tabular-nums">{formatPriceVal(totalSavingsTarget)}</span>
+                            </div>
+                          </div>
+                        ) : (
+                          <p className="text-[9.5px] text-slate-400 font-bold mt-1.5 font-mono">
+                            ⚡ {language === 'bn' 
+                              ? '১২ এবং ২৪ মাসের পেমেন্টে ক্যাশব্যাক সহ ২০% থেকে ৩০% ছাড় পান।' 
+                              : language === 'ar' 
+                              ? 'وفر ما يصل إلى ٣٠٪ عند اختيار باقات الدفع السنوية.'
+                              : 'Save 20% to 30% when purchasing in 12 or 24 month cycles.'}
+                          </p>
+                        )}
+                      </div>
+
+                      {/* VPS Performance Chart integration */}
+                      {activeTab === 'vps' && (
+                        <VpsPerformanceChart />
+                      )}
+
+                      {/* Perfect for bullet points */}
+                      <div className="p-2 bg-slate-50/90 dark:bg-slate-900/50 rounded-xl text-start border border-slate-200/50 dark:border-slate-800/60">
+                        <span className="text-[9px] font-black uppercase text-slate-400 tracking-wider block mb-1">
+                          {currentTrans.perfectFor}
+                        </span>
+                        <ul className="space-y-0.5">
+                          {pkg.perfectFor.map((p, idx) => (
+                            <li key={idx} className="text-[10.5px] font-bold text-slate-600 dark:text-slate-300 leading-snug flex items-start gap-1.5">
+                              <span className="text-emerald-500">•</span>
+                              <span>{p}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      {/* Core Features / Specs List with intuitive SVG icons */}
+                      <div className="space-y-0.5 text-start">
+                        {visibleFeatures.map((feature, i) => {
+                          const spec = getSpecDetail(feature);
+                          const SpecIcon = spec.icon;
+                          return (
+                            <div 
+                              key={i} 
+                              className="group/item flex items-start gap-2 p-1 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-900/60 transition-colors duration-200 text-[11.5px]"
+                            >
+                              <div className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 border shadow-2xs transition-transform duration-200 group-hover/item:scale-105 mt-0.5 ${spec.colorClass}`}>
+                                <SpecIcon className="w-3 h-3 stroke-[2.2]" />
+                              </div>
+                              <span className="text-slate-700 dark:text-slate-200 font-medium leading-snug flex-1">
+                                {feature}
+                              </span>
+                            </div>
                           );
                         })}
                       </div>
                     </div>
 
-                    {/* Pricing view */}
-                    <div className="py-4 border-y border-slate-100 dark:border-slate-800">
-                      <div className="flex items-baseline gap-1.5 font-sans">
-                        <span className="text-3xl sm:text-4xl font-extrabold text-[#2563EB] dark:text-cyan-400">
-                          {formatPriceVal(displayPrice)}
-                        </span>
-                        <span className="text-xs font-bold text-slate-400">
-                          {formatPeriod()}
-                        </span>
+                    {/* Pricing action CTAs + HostSeba-style "See All Features" */}
+                    <div className="mt-4">
+                      <div className="space-y-1.5">
+                        <button
+                          onClick={() => handleExternalNav(pkg.url)}
+                          className={`group/cta relative overflow-hidden w-full py-2.5 text-white text-xs font-black rounded-xl shadow-md cursor-pointer flex items-center justify-center gap-1.5 transition-all duration-300 active:scale-[0.99] bg-gradient-to-r ${
+                            isBestValue
+                              ? 'from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 shadow-emerald-500/20'
+                              : 'from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 shadow-blue-500/20'
+                          }`}
+                        >
+                          <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover/cta:translate-x-full transition-transform duration-700 ease-out bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+                          <span className="relative z-10">{currentTrans.orderButton}</span>
+                          <ExternalLink className="relative z-10 w-3.5 h-3.5 transition-transform duration-200 group-hover/cta:translate-x-0.5" />
+                        </button>
+                        <button
+                          onClick={() => handleOpenOrderModal(pkg.id)}
+                          className="w-full py-2 bg-slate-50 hover:bg-emerald-50/70 dark:bg-slate-900 dark:hover:bg-emerald-950/30 text-emerald-600 dark:text-emerald-400 text-[10.5px] font-extrabold rounded-xl border border-slate-200/90 dark:border-slate-800 transition-colors cursor-pointer flex items-center justify-center gap-1.5 hover:border-emerald-400/50"
+                        >
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+                          <span>{language === 'bn' ? 'হোয়াটসঅ্যাপ অর্ডার ফর্ম' : language === 'ar' ? 'طلب عبر الواتساب' : 'WhatsApp Order Form'}</span>
+                        </button>
                       </div>
 
-                      {/* Display equivalent prices in other supported currencies */}
-                      <div className="flex flex-wrap items-center gap-1.5 mt-2 px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-900/40 text-[10.5px] text-slate-500 dark:text-slate-400 border border-slate-100 dark:border-slate-800/40 font-mono">
-                        <span className="font-sans font-medium text-slate-400 text-[10px] uppercase tracking-wider">or:</span>
-                        {currency !== 'BDT' && (
-                          <span className="font-extrabold text-neutral-800 dark:text-neutral-200">
-                            🇧🇩 ৳{Math.round(priceData.bdtTotal / months)}{formatPeriod()}
-                          </span>
-                        )}
-                        {currency !== 'BDT' && currency !== 'SAR' && <span className="text-slate-350 dark:text-slate-700">|</span>}
-                        {currency !== 'SAR' && (
-                          <span className="font-extrabold text-neutral-800 dark:text-neutral-200">
-                            🇸🇦 ﷼{(priceData.monthlyAvg * (rates.SAR ?? 3.75) / targetRate).toFixed(2)}{formatPeriod()}
-                          </span>
-                        )}
-                        {currency !== 'USD' && (currency === 'BDT' || currency === 'SAR') && <span className="text-slate-350 dark:text-slate-700">|</span>}
-                        {currency !== 'USD' && (
-                          <span className="font-extrabold text-neutral-800 dark:text-neutral-200">
-                            🇺🇸 ${(priceData.monthlyAvg / targetRate).toFixed(2)}{formatPeriod()}
-                          </span>
-                        )}
-                      </div>
-
-                      {billingCycle !== '1' ? (
-                        <div className="mt-3.5 space-y-1 bg-emerald-500/5 p-2 rounded-xl border border-emerald-500/10 font-mono text-[10.5px] leading-relaxed text-slate-500 dark:text-slate-400 text-left">
-                          <div className="flex justify-between items-center">
-                            <span>{language === 'bn' ? 'রেগুলার প্রাইস:' : language === 'ar' ? 'السعر العادي:' : 'Regular Price:'}</span>
-                            <span className="line-through">{formatPriceVal(baselineTotalTarget)}</span>
-                          </div>
-                          <div className="flex justify-between items-center font-bold text-[#10B981]">
-                            <span>{language === 'bn' ? 'বিশেষ ছাড়কৃত মূল্য:' : language === 'ar' ? 'ಸعر العرض:' : 'Special Price:'}</span>
-                            <span>{formatPriceVal(totalCostTarget)}</span>
-                          </div>
-                          <div className="flex justify-between items-center text-[10px] bg-emerald-500/10 dark:bg-emerald-500/20 px-1.5 py-0.5 rounded text-emerald-600 dark:text-emerald-400 font-extrabold mt-1">
-                            <span>{language === 'bn' ? 'মোট সাশ্রয়:' : language === 'ar' ? 'إجمالي التوفير:' : 'Total Savings:'}</span>
-                            <span>{formatPriceVal(totalSavingsTarget)}</span>
-                          </div>
-                        </div>
-                      ) : (
-                        <p className="text-[10px] text-slate-400 font-bold mt-2 font-mono">
-                          ⚡ {language === 'bn' 
-                            ? '১২ এবং ২৪ মাসের পেমেন্টে ক্যাশব্যাক সহ ২০% থেকে ৩০% ছাড় পান।' 
-                            : language === 'ar' 
-                            ? 'وفر ما يصل إلى ٣٠٪ عند اختيار باقات الدفع السنوية.'
-                            : 'Save 20% to 30% when purchasing in 12 or 24 month cycles.'}
-                        </p>
-                      )}
+                      <HostingPlanAllFeatures
+                        planId={pkg.id}
+                        category={activeTab}
+                        storage={pkg.storage}
+                        language={language}
+                        isExpanded={isFeaturesExpanded}
+                        onToggle={() => togglePlanAllFeatures(pkg.id)}
+                        extraFeatures={extraFeatures}
+                      />
                     </div>
-
-                    {/* VPS Performance Chart integration */}
-                    {activeTab === 'vps' && (
-                      <VpsPerformanceChart />
-                    )}
-
-                    {/* Perfect for bullet points */}
-                    <div className="p-3 bg-slate-50 dark:bg-slate-950/20 rounded-xl text-left border border-slate-200/40 dark:border-slate-800/50">
-                      <span className="text-[9.5px] font-black uppercase text-slate-400 tracking-wider block mb-1.5">
-                        {currentTrans.perfectFor}
-                      </span>
-                      <ul className="space-y-1">
-                        {pkg.perfectFor.map((p, idx) => (
-                          <li key={idx} className="text-[11px] font-bold text-slate-650 dark:text-slate-350 leading-snug flex items-start gap-1">
-                            <span className="text-emerald-500">•</span>
-                            <span>{p}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    {/* Core Features / Specs List with intuitive SVG icons */}
-                    <div className="space-y-2 text-left">
-                      {pkg.features.map((feature, i) => {
-                        const spec = getSpecDetail(feature);
-                        const SpecIcon = spec.icon;
-                        return (
-                          <div 
-                            key={i} 
-                            className="group/item flex items-start gap-2.5 p-1.5 rounded-xl hover:bg-slate-100/60 dark:hover:bg-slate-900/60 transition-all duration-200 text-xs"
-                          >
-                            <div className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 border shadow-xs transition-transform duration-200 group-hover/item:scale-110 mt-0.5 ${spec.colorClass}`}>
-                              <SpecIcon className="w-3.5 h-3.5 stroke-[2.2]" />
-                            </div>
-                            <span className="text-slate-750 dark:text-slate-250 font-medium leading-relaxed flex-1">
-                              {feature}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
-
-                  </div>
-
-                  {/* Pricing action CTAs */}
-                  <div className="mt-8 space-y-2.5">
-                    <button
-                      onClick={() => handleExternalNav(pkg.url)}
-                      className="w-full py-3.5 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white text-xs font-black rounded-xl shadow-md cursor-pointer flex items-center justify-center gap-1 transition-all duration-300 hover:scale-[1.01]"
-                    >
-                      <span>{currentTrans.orderButton}</span>
-                      <ExternalLink className="w-3.5 h-3.5" />
-                    </button>
-                    <button
-                      onClick={() => handleOpenOrderModal(pkg.id)}
-                      className="w-full py-2 bg-slate-50 hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-850 text-emerald-600 dark:text-emerald-400 text-[11px] font-extrabold rounded-xl border border-slate-200 dark:border-slate-800 transition cursor-pointer flex items-center justify-center gap-1.5 hover:border-emerald-500/30"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                      <span>{language === 'bn' ? '🟢 হোয়াটসঅ্যাপ অর্ডার ফর্ম' : language === 'ar' ? '🟢 طلب عبر الواتساب' : '🟢 WhatsApp Order Form'}</span>
-                    </button>
-                  </div>
-                  </ServiceCard3D>
-                </motion.div>
+                  </PremiumHostingCard>
+                </div>
               );
             })}
           </div>
@@ -3321,20 +3388,20 @@ Sent from WebzoneBD Premium Order System`;
       </section>
 
       {/* ================================= HOSTING FEATURES SECTION ================================= */}
-      <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-20 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[9px] font-mono font-black bg-emerald-500/10 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-400 uppercase tracking-widest mb-3">
             ✓ WebzoneBD Standard Features
           </span>
-          <h2 className="text-3xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-tight mb-4">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-tight mb-4 font-display">
             {currentTrans.featsTitle}
           </h2>
-          <p className="text-sm text-slate-600 dark:text-slate-300">
+          <p className="text-sm md:text-base text-slate-600 dark:text-slate-300">
             {currentTrans.featsSub}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-6 lg:gap-8">
           {[
             { title: currentTrans.feat1, desc: currentTrans.feat1Desc, icon: Zap, color: 'text-orange-500 bg-orange-500/10 border-orange-500/20' },
             { title: currentTrans.feat2, desc: currentTrans.feat2Desc, icon: Lock, color: 'text-indigo-500 bg-indigo-500/10 border-indigo-500/20' },
@@ -3466,7 +3533,7 @@ Sent from WebzoneBD Premium Order System`;
                   {/* Dynamic Price Specs Row */}
                   <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-900/30 transition duration-150 group bg-emerald-500/5">
                     <td className="py-5 px-6 font-extrabold text-slate-900 dark:text-white flex items-center gap-3">
-                      <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-650 dark:text-emerald-400 group-hover:scale-110 transition-transform duration-250">
+                      <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform duration-200">
                         <DollarSign className="w-4 h-4" />
                       </div>
                       <div className="text-left">
@@ -3474,13 +3541,13 @@ Sent from WebzoneBD Premium Order System`;
                         <span className="block text-[8.5px] font-mono text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">{language === 'bn' ? 'স্বয়ংক্রিয় রূপান্তর' : language === 'ar' ? 'تحويل تلقائي' : 'Auto Real-time Rate'}</span>
                       </div>
                     </td>
-                    <td className="py-5 px-6 text-center border-l border-slate-100 dark:border-slate-800/40 text-emerald-600 dark:text-emerald-450 font-extrabold font-mono text-base">
+                    <td className="py-5 px-6 text-center border-l border-slate-100 dark:border-slate-800/40 text-emerald-600 dark:text-emerald-400 font-extrabold font-mono text-base">
                       {formatPriceVal(getMonthlyPrice(packagesList[activeTab][0].id))}<span className="text-[10px] text-slate-400 font-normal">/mo</span>
                     </td>
-                    <td className="py-5 px-6 text-center border-l border-slate-100 dark:border-slate-800/40 text-emerald-600 dark:text-emerald-450 font-extrabold font-mono text-base bg-indigo-50/30 dark:bg-indigo-950/30">
+                    <td className="py-5 px-6 text-center border-l border-slate-100 dark:border-slate-800/40 text-emerald-600 dark:text-emerald-400 font-extrabold font-mono text-base bg-indigo-50/30 dark:bg-indigo-950/30">
                       {formatPriceVal(getMonthlyPrice(packagesList[activeTab][1].id))}<span className="text-[10px] text-slate-400 font-normal">/mo</span>
                     </td>
-                    <td className="py-5 px-6 text-center border-l border-slate-100 dark:border-slate-800/40 text-emerald-600 dark:text-emerald-450 font-extrabold font-mono text-base">
+                    <td className="py-5 px-6 text-center border-l border-slate-100 dark:border-slate-800/40 text-emerald-600 dark:text-emerald-400 font-extrabold font-mono text-base">
                       {formatPriceVal(getMonthlyPrice(packagesList[activeTab][2].id))}<span className="text-[10px] text-slate-400 font-normal">/mo</span>
                     </td>
                   </tr>
@@ -3520,7 +3587,7 @@ Sent from WebzoneBD Premium Order System`;
                   {/* SSL Specs Row */}
                   <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-900/30 transition duration-150 group">
                     <td className="py-5 px-6 font-bold text-slate-900 dark:text-white flex items-center gap-3">
-                      <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-650 dark:text-emerald-400 group-hover:scale-110 transition-transform duration-250">
+                      <div className="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform duration-200">
                         <Shield className="w-4 h-4" />
                       </div>
                       <span>{activeTab === 'vps' ? 'OS Web Terminal' : currentTrans.compSSL}</span>

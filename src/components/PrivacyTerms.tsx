@@ -84,7 +84,7 @@ export default function PrivacyTerms({ language, theme }: PrivacyTermsProps) {
             "Customers are solely responsible for ensuring that their target Linux or cPanel hosting environment fully meets the stated requirements of the software.",
             "If unexpected installation issues occur due to: Server Misconfiguration, Outdated PHP Versions, Missing Core IonCube or cURL Extensions, Database Syntax Errors, or Directory Permissions, our support desk will assist you.",
             "We provide active customer support through local dashboard tickets, official email, and our dedicated Riyadh helpline.",
-            "Saudi Arabia WhatsApp Support Line: +966 570511931 (Active daily)",
+            "Main WhatsApp Support Line: +8801864000005 (Active daily)",
             "Any custom modification, software redesign work, third-party payment gateways integration, or major development changes are considered separate services and are not included in the standard license product cost."
           ]
         },
@@ -148,7 +148,7 @@ export default function PrivacyTerms({ language, theme }: PrivacyTermsProps) {
             "Company Namespace: WebzoneBD IT Solution",
             "SaaS Website Address: www.webzonebd.com",
             "Support Email Helpline: info@webzonebd.com",
-            "WhatsApp Global Assistance: +966 570511931 (Saudi Arabia)",
+            "WhatsApp Global Assistance: +8801864000005",
             "Our friendly on-site developers are eager to assist through digital tickets, secure email pipelines, and real-time WhatsApp interactive portals."
           ]
         }
@@ -204,7 +204,7 @@ export default function PrivacyTerms({ language, theme }: PrivacyTermsProps) {
             "গ্রাহক তার হোস্টিং পরিবেশ বা পিএইচপি রেডি সংস্করণ সঠিকভাবে সফটওয়্যারটির সাথে সামঞ্জস্যপূর্ণ কিনা তা নিশ্চিত করার জন্য সম্পূর্ণ দায়ী থাকবেন।",
             "যদি সার্ভার মিসকনফিগারেশন, আউটডেটেড পিএইচপি সংস্করণ, পিএইচপি এক্সটেনশন অনুপস্থিতি, ডেটাবেজ এরর অথবা পারমিশন ভুলের দরুন ইনস্টল করতে সমস্যা দেখা দেয় তবে সাহায্য করতে আমাদের টিম সদা প্রস্তুত।",
             "আমাদের সাপোর্ট চ্যানেলগুলোর মধ্যে রয়েছে সাপোর্ট টিকিট ড্যাশবোর্ড, অফিশিয়াল ইমেইল এবং সরাসরি হোয়াটসঅ্যাপ সাপোর্ট।",
-            "সৌদি ডিরেক্ট ওয়াটসঅ্যাপ নম্বর: +966 570511931 (গ্রাহক সহায়তার জন্য সক্রিয়)",
+            "প্রধান হোয়াটসঅ্যাপ নম্বর: +8801864000005 (গ্রাহক সহায়তার জন্য সক্রিয়)",
             "যেকোনো প্রকার কাস্টমাইজেশন, ডিজাইন পরিবর্তন, থার্ড-পার্টি ট্র্যাকিং সংযুক্তিকরণ বা অতিরিক্ত সফটওয়্যার ডেভলপমেন্ট কাস্টম সার্ভিসের অন্তর্ভুক্ত যা স্ট্যান্ডার্ড প্রোডাক্ট লাইসেন্সের আওতাভুক্ত নয়।"
           ]
         },
@@ -268,7 +268,7 @@ export default function PrivacyTerms({ language, theme }: PrivacyTermsProps) {
             "কোম্পানি: ওয়েবজোনবিডি আইটি সলিউশন",
             "ওয়েবসাইট লিংক: www.webzonebd.com",
             "অফিশিয়াল ইমেইল: info@webzonebd.com",
-            "হোয়াটসঅ্যাপ সাপোর্ট লাইন: +966 570511931 (সৌদি কার্যালয়)",
+            "হোয়াটসঅ্যাপ সাপোর্ট লাইন: +8801864000005 (প্রধান কার্যালয়)",
             "আমাদের সাপোর্ট টিম দিন-রাত চব্বিশ ঘণ্টা টিকিট পদ্ধতি, ইমেইল এবং হোয়াটসঅ্যাপ লাইভ চ্যাটের মাধ্যমে গ্রাহকদের তথ্য দিয়ে সাহায্য করতে সদা প্রস্তুত।"
           ]
         }
@@ -324,7 +324,7 @@ export default function PrivacyTerms({ language, theme }: PrivacyTermsProps) {
             "يقع عبء التحقق وتجهيز بيئات تشغيل Linux والتأكد من دعم إصدارات PHP المقررة للمنتجات البرمجية على العميل بشكل تام.",
             "عند مواجهة عقبات تهيئة ملقمات الويب مثل: Server Misconfiguration، أو Outdated PHP، أو غياب إضافات IonCube التشفيرية، أو مشاكل قواعد البيانات، يقوم مستشارونا بالتدخل للإسناد.",
             "نوفر منصة دعم متكاملة من خلال نظام التذاكر للعملاء باللوحة، أو البريد المعتمد للمبيعات والنظم، وتطبيقات الواتساب المباشر بالقسم الفني.",
-            "رقم الدعم بالواتساب (فرع السعودية): +966 570511931 (نشط على توازن اليوم)",
+            "رقم الدعم بالواتساب: +8801864000005 (نشط على توازن اليوم)",
             "جميع الأعمال المتعلقة بالتعديل المخصص، أو إعادة تخطيط الهوية البصرية، أو ربط طرف ثالث لبوابات المدفوعات تُصنّف كأعمال برمجية وتطويرية مستقلة وتخضع لتقديرات عمل مستقل لا يشملها الترخيص الأساسي."
           ]
         },
@@ -388,7 +388,7 @@ export default function PrivacyTerms({ language, theme }: PrivacyTermsProps) {
             "اسم الكيان التجاري: ويب زون بي دي للحلول التقنية (WebzoneBD IT Solution)",
             "رابط بوابة الإنترنت: www.webzonebd.com",
             "صندوق البريد التقني: info@webzonebd.com",
-            "الخط الهاتفي الفعال: +966 570511931 (الرياض، المملكة العربية السعودية)",
+            "الخط الهاتفي الفعال: +8801864000005 (الرياض، المملكة العربية السعودية)",
             "يعمل فنيونا ومهندسونا على مدار الـ 24 ساعة عبر مكاتب فرز التذاكر، رسائل المبيعات بالبريد الإلكتروني، والواتساب لدعم نمو مشاريعكم بنجاح وتميز تقني ملموس."
           ]
         }

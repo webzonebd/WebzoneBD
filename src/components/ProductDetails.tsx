@@ -338,31 +338,31 @@ export default function ProductDetails({
   const dynamicPackageDetails = useMemo(() => {
     if (selectedLicense === 'personal') {
       return {
-        overview: language === 'bn' 
-          ? `পার্সোনাল লাইসেন্স: একক ডোমেইন ভিত্তিক ব্যক্তিগত ওয়েবসাইট, টেস্ট বা ব্যক্তিগত স্টার্টআপের জন্য আদর্শ। "${product.nameBn || product.name}" এর স্ট্যান্ডার্ড ফাইল, ৩ মাসের নিয়মিত আপডেট এবং ডকুমেন্টেশন পাবেন।`
+        overview: language === 'bn'
+          ? `পার্সোনাল প্যাকেজ: একক ডোমেইন ভিত্তিক ব্যক্তিগত ওয়েবসাইট, টেস্ট বা ব্যক্তিগত স্টার্টআপের জন্য আদর্শ। "${product.nameBn || product.name}" এর স্ট্যান্ডার্ড ফাইল, ৩ মাসের নিয়মিত আপডেট এবং ডকুমেন্টেশন পাবেন।`
           : language === 'ar'
-          ? `رخصة شخصية: مثالية للمواقع الشخصية لنطاق واحد أو للاختبار. تتضمن ملفات الأداء القياسي لـ "${product.name}" وتحديثات لمدة 3 أشهر.`
-          : `Personal License: Perfect for single-domain personal websites, testing, or a private startup. Includes standard performance files of "${product.name}", 3 months of basic community updates, and standard documentation.`,
-        features: language === 'bn' 
+          ? `الباقة الشخصية: مثالية للمواقع الشخصية لنطاق واحد أو للاختبار. تتضمن ملفات الأداء القياسي لـ "${product.name}" وتحديثات لمدة 3 أشهر.`
+          : `Personal Package: Perfect for single-domain personal websites, testing, or a private startup. Includes standard performance files of "${product.name}", 3 months of basic community updates, and standard documentation.`,
+        features: language === 'bn'
           ? [
-              "১টি ডোমেইন লাইসেন্স অ্যাক্টিভেশন",
+              "১টি ডোমেইন সেটআপ সাপোর্ট",
               "স্ট্যান্ডার্ড কোর ফিচারসমূহ অন্তর্ভুক্ত",
-              "লাইফটাইম অটোমেটেড সেলফ-আপডেট",
+              "ফ্রি অটোমেটেড আপডেট",
               "৩ মাসের বেসিক চ্যাট সাপোর্ট ফোরাম",
               "বিস্তারিত অফলাইন সেটআপ গাইড ও ডকুমেন্টেশন"
             ]
           : language === 'ar'
           ? [
-              "تفعيل ترخيص لنطاق واحد",
+              "دعم إعداد لنطاق واحد",
               "الميزات الأساسية القياسية متضمنة",
-              "تحديثات ذاتية مدى الحياة",
+              "تحديثات تلقائية مجانية",
               "دعم أساسي عبر الدردشة لمدة 3 أشهر",
               "وثائق إعداد مفصلة بدون اتصال"
             ]
           : [
-              "Single Domain License Activation",
+              "Single Domain Setup",
               "Standard Core Features Included",
-              "Lifetime Automated Self-Updates",
+              "Automated Updates Included",
               "3 Months Basic Chat Support Forum",
               "Detailed Offline Setup Documentation"
             ]
@@ -370,41 +370,41 @@ export default function ProductDetails({
     } else if (selectedLicense === 'business') {
       return {
         overview: language === 'bn'
-          ? `বিজনেস লাইসেন্স: প্রতিষ্ঠিত ব্যবসা ও বাণিজ্যিক ব্যবহারের জন্য চমৎকার সমাধান। ৩টি ডোমেইন লাইসেন্স, ডাটাবেস অপ্টিমাইজেশন, এবং পাবেন ৬ মাসের প্রায়োরিটি ভিআইপি সেটআপ ও ইনস্টলেশন সাপোর্ট।`
+          ? `বিজনেস প্যাকেজ: প্রতিষ্ঠিত ব্যবসা ও বাণিজ্যিক ব্যবহারের জন্য চমৎকার সমাধান। ৩টি ডোমেইন সেটআপ, ডাটাবেস অপ্টিমাইজেশন, এবং পাবেন ৬ মাসের প্রায়োরিটি ভিআইপি সেটআপ ও ইনস্টলেশন সাপোর্ট।`
           : language === 'ar'
-          ? `رخصة تجارية: مُحسّنة للشركات القائمة والبوابات التجارية عالية الحركة. تدعم ما يصل إلى 3 نطاقات، و6 أشهر من الدعم ذي الأولوية VIP والمساعدة في التثبيت المجاني.`
-          : `Business License: Optimized for established businesses, high-traffic commercial portals, or multiple setups. Supports up to 3 domains, custom db optimization, and includes 6 months of VIP priority setup + free installation assistance.`,
+          ? `الباقة التجارية: مُحسّنة للشركات القائمة والبوابات التجارية عالية الحركة. تدعم ما يصل إلى 3 نطاقات، و6 أشهر من الدعم ذي الأولوية VIP والمساعدة في التثبيت المجاني.`
+          : `Business Package: Optimized for established businesses, high-traffic commercial portals, or multiple setups. Supports up to 3 domains, custom db optimization, and includes 6 months of VIP priority setup + free installation assistance.`,
         features: language === 'bn'
           ? [
-              "৩টি ডোমেইন লাইসেন্স অ্যাক্টিভেশন",
+              "৩টি ডোমেইন সেটআপ সাপোর্ট",
               "প্রিমিয়াম হাই-স্পিড পারফরম্যান্স ও ক্যাশিং",
               "আমাদের টিম দ্বারা সম্পূর্ণ ফ্রি রিমোট সেটআপ",
               "৬ মাসের প্রায়োরিটি ভিআইপি গ্রাহক সেবা",
-              "বাণিজ্যিক ব্যবসা বা SaaS এ ব্যবহারের অনুমতি"
+              "বাণিজ্যিক ব্যবসা বা SaaS এ ব্যবহারের সুবিধা"
             ]
           : language === 'ar'
           ? [
-              "تفعيل ترخيص لما يصل إلى 3 نطاقات",
+              "دعم إعداد لما يصل إلى 3 نطاقات",
               "أداء ممتاز عالي السرعة وتخزين مؤقت",
               "تثبيت مجاني عن بعد بواسطة خبير",
               "دعم عملاء VIP ذي أولوية لمدة 6 أشهر",
-              "يُسمح بالاستخدام التجاري للشركات / SaaS"
+              "مناسب للاستخدام التجاري للشركات / SaaS"
             ]
           : [
-              "Up to 3 Domains License Activation",
+              "Up to 3 Domains Setup",
               "Premium High-Speed Performance & Caching",
               "Free Remote Setup & Installation by Expert",
               "6 Months Priority VIP Customer Support",
-              "Commercial Business/SaaS Use Allowed"
+              "Commercial Business/SaaS Ready"
             ]
       };
     } else {
       return {
         overview: language === 'bn'
-          ? `ডেভেলপার/এজেন্সি লাইসেন্স: কাস্টম ক্লায়েন্ট প্রজেক্ট এবং এন্টারপ্রাইজ সিস্টেমের জন্য সেরা। আনলিমিটেড ডোমেইন সেটআপ, ১০০% হোয়াইট-লেবেল সোর্স কোড অ্যাক্সেস এবং ১২ মাসের ডিরেক্ট ইঞ্জিনিয়ার সাপোর্ট পাবেন।`
+          ? `ডেভেলপার/এজেন্সি প্যাকেজ: কাস্টম ক্লায়েন্ট প্রজেক্ট এবং এন্টারপ্রাইজ সিস্টেমের জন্য সেরা। আনলিমিটেড ডোমেইন সেটআপ, ১০০% হোয়াইট-লেবেল সোর্স কোড অ্যাক্সেস এবং ১২ মাসের ডিরেক্ট ইঞ্জিনিয়ার সাপোর্ট পাবেন।`
           : language === 'ar'
-          ? `رخصة المطور/الوكالة: الأنسب لوكالات البرمجيات ومشاريع تسليم العملاء وأنظمة المؤسسات. توفر عمليات تثبيت غير محدودة للمجالات، والوصول الكامل إلى الكود المصدري الأبيض، و12 شهرًا من دعم المهندسين المباشر.`
-          : `Developer/Agency License: Best suited for software agencies, client delivery projects, and enterprise systems. Offers unlimited domain installs, complete raw white-label source code access, and 12 months of direct engineer support.`,
+          ? `باقة المطور/الوكالة: الأنسب لوكالات البرمجيات ومشاريع تسليم العملاء وأنظمة المؤسسات. توفر عمليات تثبيت غير محدودة للمجالات، والوصول الكامل إلى الكود المصدري الأبيض، و12 شهرًا من دعم المهندسين المباشر.`
+          : `Developer/Agency Package: Best suited for software agencies, client delivery projects, and enterprise systems. Offers unlimited domain installs, complete raw white-label source code access, and 12 months of direct engineer support.`,
         features: language === 'bn'
           ? [
               "আনলিমিটেড ডোমেইন ও ক্লায়েন্ট ইনস্টলেশন",
@@ -495,7 +495,7 @@ export default function ProductDetails({
     return {
       type: isLaravel ? "Laravel Script (Web Application)" : isWordPress ? "WordPress Theme" : "Digital Script Solution",
       version: isLaravel ? "v3.2.0 (Stable)" : "v2.1.4",
-      license: "GPLv2 / WebZoneBD Digital Commercial",
+      license: "Complete Source Code Package",
       size: isLaravel ? "38.2 MB" : "14.5 MB",
       platform: isLaravel ? "Linux / VPS / Shared hosting" : "WordPress CMS",
       framework: isLaravel ? "Laravel 11.x, AlpineJS, Tailwind" : "Elementor, Redux Framework",
@@ -507,7 +507,7 @@ export default function ProductDetails({
 
   // FAQs
   const defaultFaqs = [
-    { q: "Is the installation free?", a: "Yes! If you purchase the Developer or Business license, our team provides complimentary setup on your cPanel VPS host within 12 hours." },
+    { q: "Is the installation free?", a: "Yes! If you purchase the Developer or Business package, our team provides complimentary setup on your cPanel VPS host within 12 hours." },
     { q: "Do I get lifetime free updates?", a: "Absolutely. All packages purchased from WebZoneBD include lifetime original updates directly via your dashboard." },
     { q: "What is the refund policy?", a: "As this is an downloadable digital product, we do not offer general refunds. However, if our script fails to execute due to bug loops and our staff cannot resolve it, we provide a 100% money-back guarantee." },
     { q: "How does manual payment verification work?", a: "You pay via local BDT wallets (bKash/Nagad) or Saudi banks. Upload the screenshot voucher with TxnID. Our system instantly audits ledger accounts to approve and unlock your download within 5 seconds." }
@@ -580,9 +580,9 @@ export default function ProductDetails({
     const advanceStr = getPriceInCurrency(advanceUsd);
     const dueStr = getPriceInCurrency(dueUsd);
 
-    const text = `Assalamu Alaikum WebzoneBD,\n\nI want to quickly purchase:\n📦 Product Name: ${product.name}\n🔑 Selected License: ${selectedLicense.toUpperCase()}\n💰 Total Order Price: ${totalStr}\n💳 Advance Payment Option: ${advancePercent}%\n💵 Advance Payable: ${advanceStr}${advancePercent < 100 ? `\n⏳ Remaining Due: ${dueStr}` : ''}\n\nPlease share payment steps and manual activation details. My email: ${user?.email || 'Guest User'}`;
+    const text = `Assalamu Alaikum WebzoneBD,\n\nI want to quickly purchase:\n📦 Product Name: ${product.name}\n🧩 Selected Package: ${selectedLicense.toUpperCase()}\n💰 Total Order Price: ${totalStr}\n💳 Advance Payment Option: ${advancePercent}%\n💵 Advance Payable: ${advanceStr}${advancePercent < 100 ? `\n⏳ Remaining Due: ${dueStr}` : ''}\n\nPlease share payment steps and delivery details. My email: ${user?.email || 'Guest User'}`;
     const encoded = encodeURIComponent(text);
-    window.open(`https://wa.me/966570511931?text=${encoded}`, '_blank');
+    window.open(`https://wa.me/8801864000005?text=${encoded}`, '_blank');
     triggerToast("Redirecting to WhatsApp Order Desk...");
   };
 
@@ -794,10 +794,10 @@ export default function ProductDetails({
         </div>
 
         {/* 1. PRODUCT HERO SECTION */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start" dir={language === 'ar' ? 'rtl' : 'ltr'}>
           
           {/* Image Gallery with Hover Zoom */}
-          <div className="lg:col-span-7 space-y-4">
+          <div className="lg:col-span-7 lg:sticky lg:top-24 space-y-4">
             <div 
               className={`relative aspect-video rounded-3xl overflow-hidden group cursor-zoom-in border transition-all ${
                 isDark ? 'bg-slate-950 border-white/5' : 'bg-slate-100 border-slate-200'
@@ -897,194 +897,378 @@ export default function ProductDetails({
           </div>
 
           {/* Product Buying Controls Panel */}
-          <div className={`p-6 rounded-3xl border space-y-6 shadow-xl relative backdrop-blur-xl transition-all duration-300 ${
-            isDark ? 'bg-[#0F172A]/70 border-white/5' : 'bg-white border-slate-200/80'
+          <div className={`lg:col-span-5 p-6 sm:p-7 rounded-3xl border space-y-6 relative overflow-hidden transition-all duration-300 ${
+            isDark
+              ? 'bg-gradient-to-b from-slate-900/95 via-slate-900/90 to-[#0c1324] border-white/10 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)]'
+              : 'bg-white border-slate-200/90 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.12)]'
           }`}>
-            <div className="absolute top-0 right-10 w-32 h-32 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none" />
-            
-            {/* Title & Metadata */}
-            <div className="space-y-2">
-              <div className="flex items-center gap-1.5">
-                <div className="flex items-center text-amber-500 gap-0.5">
-                  {[1, 2, 3, 4, 5].map(star => (
-                    <Star key={star} className="w-3.5 h-3.5 fill-current" />
-                  ))}
-                </div>
-                <span className="text-xs font-mono font-bold text-amber-500">{product.rating}</span>
-                <span className={`text-xs ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>({mergedReviews.length} client feedback reviews)</span>
+            <div className={`absolute -top-20 -right-16 w-56 h-56 rounded-full blur-3xl pointer-events-none ${
+              isDark ? 'bg-indigo-500/10' : 'bg-indigo-500/8'
+            }`} />
+
+            {/* 1. Title & Clean Unboxed Metadata */}
+            <div className="relative space-y-3 text-start">
+              <div className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                <span className={`font-semibold ${isDark ? 'text-indigo-300' : 'text-indigo-600'}`}>
+                  {getCategoryName(product.category)}
+                </span>
+                <span aria-hidden="true" className={isDark ? 'text-slate-700' : 'text-slate-300'}>·</span>
+                <span className="inline-flex items-center gap-1">
+                  <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                  <span className={`font-bold font-mono tabular-nums ${isDark ? 'text-slate-100' : 'text-slate-900'}`}>
+                    {Number(product.rating).toFixed(1)}
+                  </span>
+                  <span className="tabular-nums">({mergedReviews.length})</span>
+                </span>
+                <span aria-hidden="true" className={isDark ? 'text-slate-700' : 'text-slate-300'}>·</span>
+                <span className="tabular-nums">
+                  {language === 'bn' ? `${product.views + 120}+ বিক্রিত` : `${product.views + 120}+ sold`}
+                </span>
               </div>
 
-              <h1 className={`text-2xl sm:text-3xl font-black tracking-tight leading-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                {language === 'bn' ? product.nameBn : language === 'ar' ? product.nameAr : product.name}
+              <h1 className={`text-2xl sm:text-[1.75rem] xl:text-[1.9rem] font-extrabold font-display tracking-tight leading-[1.2] text-balance ${
+                isDark ? 'text-white' : 'text-slate-900'
+              }`}>
+                {language === 'bn' ? (product.nameBn || product.name) : language === 'ar' ? (product.nameAr || product.name) : product.name}
               </h1>
 
-              <div className={`flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-                <span className="flex items-center gap-1">
-                  <ShoppingBag className="w-3.5 h-3.5 text-slate-400" />
-                  <span>Total Sales: <strong className={isDark ? 'text-white' : 'text-slate-800'}>{product.views + 120} units sold</strong></span>
+              <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium ${
+                isDark ? 'text-slate-300' : 'text-slate-600'
+              }`}>
+                <span className={`inline-flex items-center gap-1.5 ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`}>
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  <span>{language === 'bn' ? 'তাৎক্ষণিক ডেলিভারি' : language === 'ar' ? 'تسليم فوري' : 'Instant Delivery'}</span>
                 </span>
-                <span className="text-slate-300 dark:text-slate-600">•</span>
-                <span className="text-emerald-500 flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Verified Stock (Instant cPanel Delivery)</span>
+                <span aria-hidden="true" className={isDark ? 'text-slate-700' : 'text-slate-300'}>·</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className={`w-3.5 h-3.5 shrink-0 ${isDark ? 'text-indigo-400' : 'text-indigo-600'}`} />
+                  <span>{language === 'bn' ? 'পূর্ণ সোর্স কোড ও সাপোর্ট' : language === 'ar' ? 'كود مصدري كامل' : 'Full Source Code'}</span>
                 </span>
               </div>
             </div>
 
-            {/* Dynamic Multi-Currency Pricing Block */}
-            <div className={`p-4 rounded-2xl border space-y-3 text-left transition-all ${
-              isDark ? 'bg-slate-950/60 border-white/5' : 'bg-slate-50 border-slate-200/60'
-            }`}>
-              <div className="flex items-center justify-between">
-                <span className={`text-xs font-semibold ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Products Pricing:</span>
-                
-                {/* 15. Multi Currency Selector */}
-                <div className={`flex gap-1 p-1 rounded-xl border ${
-                  isDark ? 'bg-[#1E293B] border-white/5' : 'bg-slate-200/60 border-slate-300'
-                }`}>
-                  {(['USD', 'BDT', 'SAR'] as Currency[]).map(curr => (
-                    <button
-                      key={curr}
-                      onClick={() => setCurrency(curr)}
-                      className={`px-2 py-1 rounded-lg text-[10px] font-bold transition font-mono ${
-                        currency === curr 
-                          ? 'bg-indigo-600 text-white shadow-md' 
-                          : isDark ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
-                      }`}
-                    >
-                      {curr}
-                    </button>
-                  ))}
-                </div>
-              </div>
+            {/* 2. Modern Dynamic Price & Currency Card */}
+            {(() => {
+              const activeBase = product.discountPrice || product.price;
+              const originalBase = product.price;
+              const discountPct = originalBase > activeBase
+                ? Math.round(((originalBase - activeBase) / originalBase) * 100)
+                : 0;
+              const totalUsd = activeBase * licensePriceMultiplier[selectedLicense];
+              const advanceUsd = totalUsd * (advancePercent / 100);
+              const dueUsd = totalUsd - advanceUsd;
 
-              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
-                <div className="flex items-baseline gap-3">
-                  <span className="text-3xl font-extrabold font-mono text-emerald-500 tracking-tight">
-                    {getLicensePrice(selectedLicense)}
-                  </span>
-                  <span className={`text-sm line-through font-mono ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
-                    {getLicenseOriginalPrice(selectedLicense)}
-                  </span>
-                </div>
-
-                {/* Horizontal line in mobile mode */}
-                <div className="block sm:hidden w-full h-[1px] bg-slate-250 dark:bg-white/10 my-1" id="mobile-pricing-divider" />
-
-                <span className="inline-flex items-center px-2.5 py-1 sm:py-0.5 rounded-full bg-pink-500/10 text-pink-500 text-[10.5px] font-bold font-mono">
-                  Save -40% + Affiliate bonus code
-                </span>
-              </div>
-
-              {activeReferralPartner && (
-                <div className="text-[11px] text-emerald-500 font-mono font-medium flex items-center gap-1 bg-emerald-500/5 p-2 rounded-xl border border-emerald-500/10">
-                  <Check className="w-3 h-3" />
-                  <span>Additional 15% partner commission discount applied directly to price!</span>
-                </div>
-              )}
-            </div>
-
-            {/* Pricing & License Picker */}
-            <div className="space-y-3 text-left">
-              <span className={`text-xs font-bold ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>Select Products Package:</span>
-              <div className="grid grid-cols-3 gap-2.5">
-                {(['personal', 'business', 'developer'] as const).map(lic => (
-                  <button
-                    key={lic}
-                    onClick={() => setSelectedLicense(lic)}
-                    className={`p-3 rounded-2xl border text-center transition flex flex-col items-center justify-center gap-1 cursor-pointer transition-all duration-300 ${
-                      selectedLicense === lic 
-                        ? 'bg-indigo-500/10 border-indigo-500 text-indigo-600 dark:text-indigo-400 ring-4 ring-indigo-500/15 font-semibold' 
-                        : isDark
-                          ? 'bg-slate-900/40 border-white/5 text-slate-400 hover:border-slate-800'
-                          : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 hover:border-slate-300'
-                    }`}
-                  >
-                    <span className="text-[10px] font-mono tracking-wider font-extrabold uppercase">{lic}</span>
-                    <span className={`text-xs font-bold font-mono ${isDark ? 'text-white' : 'text-slate-900'}`}>{getLicensePrice(lic)}</span>
-                  </button>
-                ))}
-              </div>
-              <p className={`text-[10.5px] text-center leading-relaxed font-light ${isDark ? 'text-slate-500' : 'text-slate-400'}`}>
-                {selectedLicense === 'personal' && "✓ Single Domain Setup • 3 Months Free Support • Standard updates"}
-                {selectedLicense === 'business' && "✓ 3 Domains installation • 6 Months Priority VIP support • Installation service"}
-                {selectedLicense === 'developer' && "✓ Unlimited clients domain installs • 12 Months Support • White label source code"}
-              </p>
-            </div>
-
-            {/* 💳 Advance Payment Option & Order Breakdown */}
-            <div className={`p-4 rounded-2xl border space-y-3.5 my-3 text-left transition-all ${
-              isDark ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'
-            }`}>
-              <div className="flex items-center justify-between">
-                <span className={`text-xs font-bold ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
-                  {language === 'bn' ? 'অ্যাডভান্স পেমেন্ট অপশন' : 'Advance Payment Option'}
-                </span>
-                <span className="text-[10px] text-pink-500 font-mono font-bold">
-                  {language === 'bn' ? 'অগ্রিম নির্বাচন' : 'Select escrow advance'}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-3 gap-2">
-                {([30, 50, 100] as const).map((percent) => {
-                  const isActive = advancePercent === percent;
-                  return (
-                    <button
-                      key={percent}
-                      type="button"
-                      onClick={() => setAdvancePercent(percent)}
-                      className={`p-2.5 rounded-xl border text-center transition-all duration-200 flex flex-col items-center gap-0.5 cursor-pointer ${
-                        isActive
-                          ? 'border-transparent bg-gradient-to-r from-[#7C3AED]/15 via-[#A855F7]/15 to-[#EC4899]/15 text-[#7C3AED] ring-1 ring-[#7C3AED]/50 font-bold'
-                          : isDark
-                          ? 'border-slate-800 bg-slate-950/40 text-slate-400 hover:text-slate-200'
-                          : 'border-slate-200 bg-white text-slate-600 hover:text-slate-900'
-                      }`}
-                    >
-                      <span className="text-xs font-black font-mono">{percent}%</span>
-                      <span className="text-[9.5px]">
-                        {percent === 100 
-                          ? (language === 'bn' ? '১০০% ফুল' : '100% Full Pay') 
-                          : (language === 'bn' ? `${percent}% অ্যাডভান্স` : `${percent}% Advance`)
-                        }
+              return (
+                <>
+                  <div className={`relative p-5 rounded-2xl border space-y-4 text-start transition-all ${
+                    isDark
+                      ? 'bg-gradient-to-br from-slate-950/90 via-slate-900/75 to-indigo-950/40 border-white/10'
+                      : 'bg-gradient-to-br from-slate-50 via-white to-indigo-50/55 border-slate-200/90'
+                  }`}>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className={`text-xs font-semibold ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                        {language === 'bn' ? 'নির্বাচিত প্যাকেজ মূল্য' : language === 'ar' ? 'سعر الباقة المحددة' : 'Selected Package Price'}
                       </span>
-                    </button>
-                  );
-                })}
-              </div>
 
-              {/* Detailed Order Price Breakdown */}
-              <div className={`pt-3 border-t space-y-2 text-xs font-mono ${isDark ? 'border-slate-800/80' : 'border-slate-200'}`}>
-                <div className="flex items-center justify-between">
-                  <span className={isDark ? 'text-slate-400' : 'text-slate-600'}>
-                    {language === 'bn' ? 'মোট মূল্য (Total Order Price):' : 'Total Order Price:'}
-                  </span>
-                  <span className={`font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                    {getPriceInCurrency((product.discountPrice || product.price) * licensePriceMultiplier[selectedLicense])}
-                  </span>
-                </div>
+                      {/* Multi-Currency Segmented Switch */}
+                      <div className={`inline-flex items-center gap-0.5 p-1 rounded-xl border ${
+                        isDark ? 'bg-slate-900/90 border-white/10' : 'bg-slate-200/65 border-slate-300/70'
+                      }`}>
+                        {(['USD', 'BDT', 'SAR'] as Currency[]).map(curr => (
+                          <button
+                            key={curr}
+                            type="button"
+                            onClick={() => setCurrency(curr)}
+                            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all font-mono cursor-pointer whitespace-nowrap shrink-0 ${
+                              currency === curr
+                                ? isDark
+                                  ? 'bg-indigo-500 text-white shadow-sm'
+                                  : 'bg-white text-slate-900 shadow-xs'
+                                : isDark
+                                ? 'text-slate-400 hover:text-slate-100'
+                                : 'text-slate-600 hover:text-slate-900'
+                            }`}
+                          >
+                            {curr}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
 
-                <div className="flex items-center justify-between">
-                  <span className={isDark ? 'text-slate-400' : 'text-slate-600'}>
-                    {language === 'bn' ? `অগ্রিম জমার পরিমাণ (${advancePercent}%):` : `Advance Payable (${advancePercent}%):`}
-                  </span>
-                  <strong className="text-emerald-500 font-black">
-                    {getPriceInCurrency(((product.discountPrice || product.price) * licensePriceMultiplier[selectedLicense]) * (advancePercent / 100))}
-                  </strong>
-                </div>
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1.5">
+                      <span className={`text-[2rem] sm:text-[2.25rem] font-black font-mono tabular-nums tracking-tight leading-none ${
+                        isDark ? 'text-white' : 'text-slate-900'
+                      }`}>
+                        {getLicensePrice(selectedLicense)}
+                      </span>
+                      {discountPct > 0 && (
+                        <>
+                          <span className={`text-sm sm:text-base line-through font-mono tabular-nums ${
+                            isDark ? 'text-slate-500' : 'text-slate-400'
+                          }`}>
+                            {getLicenseOriginalPrice(selectedLicense)}
+                          </span>
+                          <span className={`text-xs font-bold font-mono tabular-nums ${
+                            isDark ? 'text-emerald-400' : 'text-emerald-700'
+                          }`}>
+                            {language === 'bn' ? `${discountPct}% ছাড়` : `Save ${discountPct}%`}
+                          </span>
+                        </>
+                      )}
+                    </div>
 
-                {advancePercent < 100 && (
-                  <div className="flex items-center justify-between">
-                    <span className={isDark ? 'text-slate-400' : 'text-slate-600'}>
-                      {language === 'bn' ? `ডেলিভারির পর বকেয়া (${100 - advancePercent}%):` : `Due Balance Remaining:`}
-                    </span>
-                    <strong className="text-amber-500 font-bold">
-                      {getPriceInCurrency(((product.discountPrice || product.price) * licensePriceMultiplier[selectedLicense]) * ((100 - advancePercent) / 100))}
-                    </strong>
+                    {activeReferralPartner && (
+                      <div className={`text-xs font-medium flex items-center gap-2 pt-3 border-t ${
+                        isDark ? 'text-emerald-300 border-white/10' : 'text-emerald-700 border-slate-200/80'
+                      }`}>
+                        <Check className="w-3.5 h-3.5 shrink-0" />
+                        <span>
+                          {language === 'bn'
+                            ? 'রেফারেল পার্টনার ১৫% অতিরিক্ত ছাড় সক্রিয় হয়েছে।'
+                            : 'Additional 15% referral discount applied to this order.'}
+                        </span>
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-            </div>
+
+                  {/* 3. Select Product Package */}
+                  <div className="space-y-3 text-start">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className={`text-xs font-bold ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
+                        {language === 'bn' ? 'প্যাকেজ নির্বাচন করুন' : language === 'ar' ? 'اختر الباقة' : 'Select Package'}
+                      </span>
+                      <span className={`text-xs capitalize font-medium ${isDark ? 'text-indigo-300' : 'text-indigo-600'}`}>
+                        {selectedLicense === 'personal'
+                          ? (language === 'bn' ? 'পার্সোনাল' : 'Personal')
+                          : selectedLicense === 'business'
+                          ? (language === 'bn' ? 'বিজনেস' : 'Business')
+                          : (language === 'bn' ? 'ডেভেলপার' : 'Developer')}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2.5">
+                      {(['personal', 'business', 'developer'] as const).map(lic => {
+                        const isSelected = selectedLicense === lic;
+                        const label = lic === 'personal'
+                          ? (language === 'bn' ? 'পার্সোনাল' : 'Personal')
+                          : lic === 'business'
+                          ? (language === 'bn' ? 'বিজনেস' : 'Business')
+                          : (language === 'bn' ? 'ডেভেলপার' : 'Developer');
+                        return (
+                          <button
+                            key={lic}
+                            type="button"
+                            onClick={() => setSelectedLicense(lic)}
+                            className={`relative px-2.5 py-3 rounded-2xl border text-center transition-all duration-200 flex flex-col items-center justify-center gap-1 cursor-pointer ${
+                              isSelected
+                                ? isDark
+                                  ? 'bg-indigo-500/15 border-indigo-400/70 text-white shadow-[0_0_0_1px_rgba(129,140,248,0.35)]'
+                                  : 'bg-indigo-50/90 border-indigo-500 text-indigo-950 shadow-[0_0_0_1px_rgba(99,102,241,0.2)]'
+                                : isDark
+                                ? 'bg-slate-950/50 border-white/10 text-slate-400 hover:border-white/20 hover:text-slate-200'
+                                : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-white hover:border-slate-300 hover:text-slate-900'
+                            }`}
+                          >
+                            <span className={`text-[11px] font-semibold whitespace-nowrap ${
+                              isSelected ? (isDark ? 'text-indigo-300' : 'text-indigo-700') : ''
+                            }`}>
+                              {label}
+                            </span>
+                            <span className={`text-xs sm:text-[13px] font-extrabold font-mono tabular-nums whitespace-nowrap ${
+                              isDark ? 'text-white' : 'text-slate-900'
+                            }`}>
+                              {getLicensePrice(lic)}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <p className={`text-xs leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                      {selectedLicense === 'personal' && (language === 'bn'
+                        ? '১টি ডোমেইন সেটআপ · ৩ মাসের ফ্রি সাপোর্ট · নিয়মিত আপডেট'
+                        : 'Single domain setup · 3 months free support · Standard updates')}
+                      {selectedLicense === 'business' && (language === 'bn'
+                        ? '৩টি ডোমেইন সেটআপ · ৬ মাসের প্রায়োরিটি সাপোর্ট · ফ্রি ইনস্টলেশন'
+                        : 'Up to 3 domains · 6 months priority support · Free installation')}
+                      {selectedLicense === 'developer' && (language === 'bn'
+                        ? 'আনলিমিটেড ডোমেইন · ১২ মাসের ডিরেক্ট সাপোর্ট · হোয়াইট-লেবেল সোর্স কোড'
+                        : 'Unlimited client domains · 12 months support · White-label source code')}
+                    </p>
+                  </div>
+
+                  {/* 4. Modern Advance Payment Option & Split Breakdown */}
+                  <div className={`p-5 rounded-2xl border space-y-4 text-start transition-all ${
+                    isDark
+                      ? 'bg-slate-950/65 border-white/10'
+                      : 'bg-slate-50/90 border-slate-200/90'
+                  }`}>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                          isDark ? 'bg-indigo-500/15 text-indigo-300' : 'bg-indigo-100 text-indigo-600'
+                        }`}>
+                          <Wallet className="w-4 h-4" />
+                        </div>
+                        <div className="min-w-0">
+                          <h3 className={`text-xs sm:text-[13px] font-bold leading-snug ${
+                            isDark ? 'text-white' : 'text-slate-900'
+                          }`}>
+                            {language === 'bn' ? 'অ্যাডভান্স পেমেন্ট অপশন' : language === 'ar' ? 'خيار الدفع المقدم' : 'Advance Payment Option'}
+                          </h3>
+                          <p className={`text-[11px] leading-snug ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                            {language === 'bn' ? 'আপনার সুবিধামতো অগ্রিম পরিশোধ নির্বাচন করুন' : language === 'ar' ? 'اختر نسبة الدفع المقدم المناسبة لك' : 'Choose your preferred payment split'}
+                          </p>
+                        </div>
+                      </div>
+                      <span className={`text-[11px] font-semibold font-mono tabular-nums shrink-0 ${
+                        isDark ? 'text-emerald-400' : 'text-emerald-700'
+                      }`}>
+                        {advancePercent}% {language === 'bn' ? 'এখন' : 'now'}
+                      </span>
+                    </div>
+
+                    {/* Interactive 3-tier Split Cards */}
+                    <div className="grid grid-cols-3 gap-2">
+                      {([30, 50, 100] as const).map((percent) => {
+                        const isActive = advancePercent === percent;
+                        const optionAmount = totalUsd * (percent / 100);
+                        return (
+                          <button
+                            key={percent}
+                            type="button"
+                            onClick={() => setAdvancePercent(percent)}
+                            aria-pressed={isActive}
+                            className={`relative p-3 rounded-xl border text-center transition-all duration-200 flex flex-col items-center gap-1 cursor-pointer ${
+                              isActive
+                                ? isDark
+                                  ? 'border-indigo-400/80 bg-gradient-to-b from-indigo-500/20 to-violet-500/10 text-white shadow-[0_6px_20px_-8px_rgba(99,102,241,0.55)]'
+                                  : 'border-indigo-600 bg-white text-slate-900 shadow-[0_8px_20px_-10px_rgba(79,70,229,0.35)] ring-1 ring-indigo-600/20'
+                                : isDark
+                                ? 'border-white/10 bg-slate-900/55 text-slate-400 hover:border-white/20 hover:text-slate-200'
+                                : 'border-slate-200 bg-white/75 text-slate-600 hover:bg-white hover:border-slate-300 hover:text-slate-900'
+                            }`}
+                          >
+                            <div className="flex items-center justify-center gap-1">
+                              <span className={`text-sm font-black font-mono tabular-nums ${
+                                isActive
+                                  ? isDark ? 'text-indigo-200' : 'text-indigo-700'
+                                  : isDark ? 'text-slate-200' : 'text-slate-800'
+                              }`}>
+                                {percent}%
+                              </span>
+                              {isActive && (
+                                <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ${
+                                  isDark ? 'text-emerald-400' : 'text-emerald-600'
+                                }`} />
+                              )}
+                            </div>
+                            <span className={`text-[10.5px] font-medium whitespace-nowrap ${
+                              isActive
+                                ? isDark ? 'text-slate-200' : 'text-slate-700'
+                                : isDark ? 'text-slate-400' : 'text-slate-500'
+                            }`}>
+                              {percent === 100
+                                ? (language === 'bn' ? 'ফুল পেমেন্ট' : language === 'ar' ? 'دفع كامل' : 'Full Pay')
+                                : (language === 'bn' ? 'অ্যাডভান্স' : language === 'ar' ? 'مقدم' : 'Advance')}
+                            </span>
+                            <span className={`text-[11px] font-bold font-mono tabular-nums pt-0.5 border-t w-full ${
+                              isActive
+                                ? isDark ? 'border-white/15 text-emerald-300' : 'border-indigo-100 text-emerald-700'
+                                : isDark ? 'border-white/5 text-slate-400' : 'border-slate-100 text-slate-500'
+                            }`}>
+                              {getPriceInCurrency(optionAmount)}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {/* Visual Payment Split Bar */}
+                    <div className="space-y-1.5">
+                      <div className={`w-full h-2 rounded-full overflow-hidden flex ${
+                        isDark ? 'bg-slate-800' : 'bg-slate-200'
+                      }`}>
+                        <div
+                          className="h-full bg-gradient-to-r from-indigo-500 via-violet-500 to-emerald-500 transition-all duration-300"
+                          style={{ width: `${advancePercent}%` }}
+                        />
+                      </div>
+                      <div className={`flex items-center justify-between text-[11px] font-mono tabular-nums ${
+                        isDark ? 'text-slate-400' : 'text-slate-500'
+                      }`}>
+                        <span>
+                          {language === 'bn' ? `অগ্রিম ${advancePercent}%` : `${advancePercent}% Pay Today`}
+                        </span>
+                        {advancePercent < 100 ? (
+                          <span>
+                            {language === 'bn' ? `বকেয়া ${100 - advancePercent}%` : `${100 - advancePercent}% After Delivery`}
+                          </span>
+                        ) : (
+                          <span className={isDark ? 'text-emerald-400' : 'text-emerald-700'}>
+                            {language === 'bn' ? 'কোনো বকেয়া নেই' : 'Zero Due Remaining'}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Clean Hairline Order Breakdown */}
+                    <div className={`pt-3.5 border-t space-y-2.5 text-xs ${
+                      isDark ? 'border-white/10' : 'border-slate-200'
+                    }`}>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className={isDark ? 'text-slate-400' : 'text-slate-600'}>
+                          {language === 'bn' ? 'মোট প্যাকেজ মূল্য' : language === 'ar' ? 'إجمالي السعر' : 'Total Order Price'}
+                        </span>
+                        <span className={`font-semibold font-mono tabular-nums ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
+                          {getPriceInCurrency(totalUsd)}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center justify-between gap-2">
+                        <span className={`font-semibold ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
+                          {language === 'bn'
+                            ? `এখন পরিশোধযোগ্য (${advancePercent}%)`
+                            : language === 'ar'
+                            ? `المبلغ المستحق الآن (${advancePercent}%)`
+                            : `Pay Today (${advancePercent}%)`}
+                        </span>
+                        <strong className={`text-sm font-black font-mono tabular-nums ${
+                          isDark ? 'text-emerald-400' : 'text-emerald-700'
+                        }`}>
+                          {getPriceInCurrency(advanceUsd)}
+                        </strong>
+                      </div>
+
+                      {advancePercent < 100 ? (
+                        <div className="flex items-center justify-between gap-2">
+                          <span className={isDark ? 'text-slate-400' : 'text-slate-600'}>
+                            {language === 'bn'
+                              ? `ডেলিভারির পর বকেয়া (${100 - advancePercent}%)`
+                              : language === 'ar'
+                              ? `المتبقي عند التسليم (${100 - advancePercent}%)`
+                              : `Due After Delivery (${100 - advancePercent}%)`}
+                          </span>
+                          <strong className={`font-bold font-mono tabular-nums ${
+                            isDark ? 'text-amber-400' : 'text-amber-700'
+                          }`}>
+                            {getPriceInCurrency(dueUsd)}
+                          </strong>
+                        </div>
+                      ) : (
+                        <p className={`text-[11px] leading-snug ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                          {language === 'bn'
+                            ? 'পূর্ণ পেমেন্টে তাৎক্ষণিক ডাউনলোড ও অগ্রাধিকার সেটআপ সাপোর্ট চালু হবে।'
+                            : language === 'ar'
+                            ? 'الدفع الكامل يتيح لك التحميل الفوري وأولوية التثبيت.'
+                            : 'Full payment unlocks instant download and priority setup assistance.'}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                </>
+              );
+            })()}
 
             {/* 'Product Brief Overview' and 'Features Included' under 'Select Products Package' */}
             <div id="product-overview-features-box" className={`p-4 rounded-2xl border text-left space-y-4 transition-all ${
@@ -1460,7 +1644,7 @@ export default function ProductDetails({
                     {[
                       { label: "Product Type", val: specs.type },
                       { label: "Software Version", val: specs.version },
-                      { label: "License Terms", val: specs.license },
+                      { label: "Package Includes", val: specs.license },
                       { label: "Asset File Size", val: specs.size },
                       { label: "Server Host Platform", val: specs.platform },
                       { label: "Code Frameworks", val: specs.framework },
@@ -1691,11 +1875,11 @@ export default function ProductDetails({
                         <h4 className={`text-sm font-black tracking-tight ${isDark ? 'text-white' : 'text-slate-900'}`}>Elite SaaS Launchpad</h4>
                       </div>
                       <p className={`text-[11px] leading-relaxed font-light ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-                        {language === 'bn' 
-                          ? 'ফুল স্ক্রিপ্ট লাইসেন্স + ১ বছর প্রিমিয়াম এসএসডি ক্লাউড হোস্টিং নোড + প্রফেশনাল ইন্সটলেশন ও কনফিগারেশন সেটআপ এবং ডেমো ম্যাপিং।' 
-                          : language === 'ar' 
-                          ? 'الترخيص الكامل + استضافة سحابية فائقة السرعة لمدة عام + الإعداد والتركيب الفني المتكامل مع ربط النطاق.' 
-                          : 'Full code license + 1-Year High-Speed SSD VPS Node + Professional server installation, SSL configuration & mapping setup.'}
+                        {language === 'bn'
+                          ? 'ফুল সোর্স কোড প্যাকেজ + ১ বছর প্রিমিয়াম এসএসডি ক্লাউড হোস্টিং নোড + প্রফেশনাল ইন্সটলেশন ও কনফিগারেশন সেটআপ এবং ডেমো ম্যাপিং।'
+                          : language === 'ar'
+                          ? 'باقة الكود المصدري الكاملة + استضافة سحابية فائقة السرعة لمدة عام + الإعداد والتركيب الفني المتكامل مع ربط النطاق.'
+                          : 'Full source code package + 1-Year High-Speed SSD VPS Node + Professional server installation, SSL configuration & mapping setup.'}
                       </p>
                     </div>
                     <div className="pt-4 mt-4 border-t border-slate-200/50 dark:border-white/5 flex items-end justify-between">
@@ -2170,7 +2354,7 @@ export default function ProductDetails({
           }`}>
             <MessageSquare className="w-8 h-8 text-indigo-500" />
             <h4 className={`text-xs font-black font-mono uppercase tracking-wide ${isDark ? 'text-white' : 'text-slate-805'}`}>WhatsApp Support Forum</h4>
-            <p className="text-[11px] text-slate-450 dark:text-slate-400 font-light">Direct technical conversation with engineers over +966570511931.</p>
+            <p className="text-[11px] text-slate-450 dark:text-slate-400 font-light">Direct technical conversation with engineers over +8801864000005.</p>
           </div>
           <div className={`p-5 rounded-2xl border transition space-y-3 ${
             isDark ? 'bg-[#0B0F19]/50 border-white/5 hover:border-indigo-500/20' : 'bg-white border-slate-200 hover:shadow-md'
@@ -3276,7 +3460,7 @@ export default function ProductDetails({
                         <div className="space-y-2 max-w-md mx-auto">
                           <p className={`text-base font-black font-mono uppercase tracking-wide ${isDark ? 'text-white' : 'text-slate-900'}`}>VOUCHER APPROVED & DOWNLOAD ACTIVE!</p>
                           <p className={`text-xs leading-relaxed font-light ${isDark ? 'text-slate-350' : 'text-slate-600'}`}>
-                            Assalamu Alaikum! Our manual checkout reconciliation cleared ledger balance. Your digital asset licenses are registered. You can download the zip package source code instantly from here or in your Customer Downloads panel.
+                            Assalamu Alaikum! Our manual checkout reconciliation cleared your balance. Your digital product package is ready. You can download the zip source code instantly from here or in your Customer Downloads panel.
                           </p>
                         </div>
 

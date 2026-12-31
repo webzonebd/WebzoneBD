@@ -143,7 +143,7 @@ export default function FAQ({ language, theme }: FAQProps) {
       resetFilters: "Reset Filters",
       needMoreHelp: "Still have questions or need a custom solution?",
       chatWhatsApp: "Instant WhatsApp Chat",
-      whatsappNumber: "+966 57 051 1931 / +880 1705 11931",
+      whatsappNumber: "+8801864000005",
       avgResponse: "Average response within 10-15 minutes"
     },
     bn: {
@@ -164,7 +164,7 @@ export default function FAQ({ language, theme }: FAQProps) {
       resetFilters: "ফিল্টার রিসেট করুন",
       needMoreHelp: "আরও কিছু জানতে চান বা স্পেশালাইজড পরামর্শ প্রয়োজন?",
       chatWhatsApp: "হোয়াটসঅ্যাপে সরাসরি কথা বলুন",
-      whatsappNumber: "+৯৬৬ ৫৭ ০৫১ ১৯৩১ / ০১৭০৫১১৯৩১",
+      whatsappNumber: "+৮৮০১৮৬৪০০০০০৫",
       avgResponse: "গড় রেসপন্স টাইম ১০ থেকে ১৫ মিনিট"
     },
     ar: {
@@ -185,7 +185,7 @@ export default function FAQ({ language, theme }: FAQProps) {
       resetFilters: "إعادة ضبط التصفية",
       needMoreHelp: "هل لديك استفسار إضافي أو تحتاج إلى استشارة تقنية مخصصة؟",
       chatWhatsApp: "محادثة فورية عبر واتساب",
-      whatsappNumber: "+966 57 051 1931",
+      whatsappNumber: "+8801864000005",
       avgResponse: "متوسط سرعة الرد من 10 إلى 15 دقيقة"
     }
   }[language];
@@ -444,7 +444,7 @@ export default function FAQ({ language, theme }: FAQProps) {
 
         <a
           id="faq-whatsapp-support-link"
-          href="https://wa.me/966570511931?text=Hello%20WebzoneBD%20Support,%20I%20have%20a%20question%20regarding%20services"
+          href="https://wa.me/8801864000005?text=Hello%20WebzoneBD%20Support,%20I%20have%20a%20question%20regarding%20services"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-600/20 transition-all duration-150 min-h-[44px] cursor-pointer"

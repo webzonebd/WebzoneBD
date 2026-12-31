@@ -177,7 +177,7 @@ export default function Package({ language, theme }: PackageProps) {
       savings: "Save 1,501 SAR",
       savingsBn: "সঞ্চয় ১,৫০১ SAR",
       savingsAr: "وفر 1,501 ريال سعودي",
-      whatsappNumber: "+966570511931",
+      whatsappNumber: "+8801864000005",
       includedServices: [
         { en: "Google Business Profile Setup", bn: "গুগল বিজনেস প্রোফাইল ম্যাপ ও রিভিউ সেটআপ", ar: "تأسيس موقعك على خرائط جوجل والحصول على موافقة سريعة" },
         { en: "Haraj Account Setup", bn: "সৌদি জনপ্রিয় 'হারাজ' (Haraj) অ্যাকাউন্ট সেটআপ", ar: "تجهيز حسابك وتوثيقه على منصة حراج السعودية الشهيرة" },
@@ -297,7 +297,7 @@ export default function Package({ language, theme }: PackageProps) {
                     </span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-tight font-display bg-gradient-to-r from-slate-900 via-slate-850 to-slate-900 dark:from-white dark:via-slate-200 dark:to-white bg-clip-text">
+                  <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-tight font-display">
                     {transPackageName}
                   </h3>
 
@@ -338,7 +338,7 @@ export default function Package({ language, theme }: PackageProps) {
                       </span>
                       
                       <div className="flex items-baseline gap-1 sm:justify-end">
-                        <span className="text-3.5xl sm:text-4xl font-extrabold font-mono bg-gradient-to-r from-blue-600 via-cyan-500 to-indigo-600 dark:from-cyan-400 dark:via-blue-400 dark:to-indigo-300 bg-clip-text text-transparent tracking-tight">
+                        <span className="text-3xl sm:text-4xl font-extrabold font-mono bg-gradient-to-r from-blue-600 via-cyan-600 to-indigo-600 dark:from-cyan-300 dark:via-blue-400 dark:to-indigo-300 bg-clip-text text-transparent tracking-tight">
                           {pkg.currency} {pkg.offerPrice}
                         </span>
                       </div>
@@ -477,7 +477,7 @@ export default function Package({ language, theme }: PackageProps) {
             </button>
 
             <button
-              onClick={() => handleWhatsAppChat("+966570511931", "Complete IT Enterprise Consultation")}
+              onClick={() => handleWhatsAppChat("+8801864000005", "Complete IT Enterprise Consultation")}
               className="w-full sm:w-auto px-6 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs rounded-xl transition duration-200 flex items-center justify-center gap-2 cursor-pointer shadow-md"
             >
               <Phone className="w-4 h-4 fill-white shrink-0" />

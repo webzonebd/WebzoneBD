@@ -26,6 +26,10 @@ import ProductDetails from './components/ProductDetails';
 import Footer from './components/Footer';
 import Hero from './components/Hero';
 import Services from './components/Services';
+import TailoredServiceCategories from './components/TailoredServiceCategories';
+import HomeTailoredHostingCategories from './components/HomeTailoredHostingCategories';
+import CoreWebsiteSolutions from './components/CoreWebsiteSolutions';
+import TechnologiesWeLeverage from './components/TechnologiesWeLeverage';
 import MacBookCartGenieAnimation from './components/MacBookCartGenieAnimation';
 import ErrorBoundary from './components/ErrorBoundary';
 import { lazyWithRetry } from './utils/lazyWithRetry';
@@ -41,7 +45,7 @@ const FAQ = lazyWithRetry(() => import('./components/FAQ'));
 const PrivacyTerms = lazyWithRetry(() => import('./components/PrivacyTerms'));
 import Notification from './components/Notification';
 const AuthSystem = lazyWithRetry(() => import('./components/AuthSystem'));
-import DomainSearch from './components/DomainSearch';
+import HeroProductSearchBar from './components/HeroProductSearchBar';
 import LiveChatWidget from './components/LiveChatWidget';
 const Hosting = lazyWithRetry(() => import('./components/Hosting'));
 const Solutions = lazyWithRetry(() => import('./components/Solutions'));
@@ -146,15 +150,15 @@ const seoConfig: Record<string, Record<Language, { title: string; description: s
   faq: {
     en: {
       title: "Frictionless Support Center & Instant FAQ - WebzoneBD",
-      description: "Find solutions for license activation, server setup, billing transfers, secure gateways, domains validation, and reseller hosting guidelines."
+      description: "Find solutions for package downloads, server setup, billing transfers, secure gateways, domains validation, and reseller hosting guidelines."
     },
     bn: {
       title: "হেল্প সেন্টার এবং সাধারণ প্রশ্নাবলী (FAQ) - ওয়েবজোনবিডি",
-      description: "লাইসেন্স অ্যাক্টিভেশন, ডিএনএস নেমসার্ভার আপডেট, পেমেন্ট গেটওয়ে, কুপন রিডিম এবং রিফান্ড পলিসি সম্পর্কিত সকল প্রশ্নের তাৎক্ষণিক সমাধান।"
+      description: "প্রোডাক্ট ডাউনলোড, ডিএনএস নেমসার্ভার আপডেট, পেমেন্ট গেটওয়ে, কুপন রিডিম এবং রিফান্ড পলিসি সম্পর্কিত সকল প্রশ্নের তাৎক্ষণিক সমাধান।"
     },
     ar: {
       title: "مركز الدعم الفني والأسئلة الشائعة - ويب زون بي دي",
-      description: "ابحث عن إجابات فورية لأسئلتك حول تفعيل التراخيص، تحديثات النطاقات، طرق الدفع الفوري ومعالجة الفواتير الإلكترونية."
+      description: "ابحث عن إجابات فورية لأسئلتك حول تحميل المنتجات، تحديثات النطاقات، طرق الدفع الفوري ومعالجة الفواتير الإلكترونية."
     }
   },
   contact: {
@@ -224,7 +228,7 @@ const seoConfig: Record<string, Record<Language, { title: string; description: s
     },
     ar: {
       title: "شروط الدفع المعالجة وسياسة المسترجعات البرمجية - ويب زون بي دي",
-      description: "تفاصيل استرجاع الأموال وعروض التوزيع والتراخيص الرقمية والمنتجات السحابية المفعلة بشكل آلي وسلس."
+      description: "تفاصيل استرجاع الأموال وعروض التوزيع والمنتجات الرقمية والسحابية المفعلة بشكل آلي وسلس."
     }
   },
   affiliate: {
@@ -244,7 +248,7 @@ const seoConfig: Record<string, Record<Language, { title: string; description: s
   auth: {
     en: {
       title: "Customer Secure Authentication Portal - WebzoneBD",
-      description: "Sign in safely using secure OTP code handshake protocol or register a new client profile to instantly manage your licenses and server logs."
+      description: "Sign in safely using secure OTP code handshake protocol or register a new client profile to instantly manage your downloads and server logs."
     },
     bn: {
       title: "কাস্টমার লগইন এবং সিকিউরড রেজিস্ট্রেশন প্যানেল - ওয়েবজোনবিডি",
@@ -252,7 +256,7 @@ const seoConfig: Record<string, Record<Language, { title: string; description: s
     },
     ar: {
       title: "بوابة الولوج الآمنة للعملاء والشركاء - ويب زون بي دي",
-      description: "تسجيل الدخول الآمن بخطوتين (OTP Verification Code) أو إنشاء حساب مستخدم للتحكم بتراخيصك الفورية."
+      description: "تسجيل الدخول الآمن بخطوتين (OTP Verification Code) أو إنشاء حساب مستخدم للتحكم بتنزيلاتك وطلباتك الفورية."
     }
   },
   dashboard: {
@@ -266,13 +270,13 @@ const seoConfig: Record<string, Record<Language, { title: string; description: s
     },
     ar: {
       title: "لوحة تحكم المستخدم وإدارة الاشتراكات المباشرة - ويب زون بي دي",
-      description: "راقب تراخيص السكربتات المفعّلة، تحكّم بإعدادات خوادم الأسماء للنطاقات، نزّل الملفات المصدرية المباشرة وافتح التذاكر الفنية."
+      description: "راقب باقات السكربتات المفعّلة، تحكّم بإعدادات خوادم الأسماء للنطاقات، نزّل الملفات المصدرية المباشرة وافتح التذاكر الفنية."
     }
   },
   admin: {
     en: {
       title: "WordPress-Style Command Controls Console - WebzoneBD",
-      description: "Superuser dashboard panel to manage digital items catalog, verify secure transaction vouchers, reset license tokens, and respond to logs."
+      description: "Superuser dashboard panel to manage digital items catalog, verify secure transaction vouchers, manage downloads, and respond to logs."
     },
     bn: {
       title: "সুপার অ্যাডমিন কন্টেন্ট ম্যানেজমেন্ট সিস্টেম - ওয়েবজোনবিডি",
@@ -280,7 +284,7 @@ const seoConfig: Record<string, Record<Language, { title: string; description: s
     },
     ar: {
       title: "لوحة تحكم السوبر أدمن المتقدمة CMS - ويب زون بي دي",
-      description: "إدارة ملفات المنتجات، مراجعة دفعات التحويل الرقمي المأمنة وبطاقات الدعم وتراخيص السكربتات ووضع حد الخصومات المسموحة."
+      description: "إدارة ملفات المنتجات، مراجعة دفعات التحويل الرقمي المأمنة وبطاقات الدعم وتنزيلات السكربتات ووضع حد الخصومات المسموحة."
     }
   },
   offers: {
@@ -302,16 +306,9 @@ const seoConfig: Record<string, Record<Language, { title: string; description: s
 export default function App() {
   const [language, setLanguageState] = useState<Language>(() => {
     const saved = localStorage.getItem('webzone_language');
-    if (saved === 'en' || saved === 'bn' || saved === 'ar') return saved as Language;
-
-    // Quick synchronous check for Bangladesh (timezone or locale)
-    try {
-      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      const isBDLocale = navigator.language && (navigator.language.includes('bn') || navigator.language.includes('BD'));
-      const isBDTz = tz && (tz.includes('Dhaka') || tz.includes('Chittagong') || tz.includes('Asia/Dhaka'));
-      if (isBDTz || isBDLocale) return 'bn';
-    } catch (e) {
-      // ignore
+    const manual = localStorage.getItem('webzone_language_manual') === 'true';
+    if (manual && (saved === 'en' || saved === 'bn' || saved === 'ar')) {
+      return saved as Language;
     }
     return 'en';
   });
@@ -326,50 +323,7 @@ export default function App() {
     return (saved as Theme) || 'light';
   });
 
-  // Auto-detect language based on location (Bangladesh -> bn, others -> en)
-  useEffect(() => {
-    const saved = localStorage.getItem('webzone_language');
-    const manual = localStorage.getItem('webzone_language_manual');
-    if (!saved && !manual) {
-      // 1. Try ipapi.co
-      fetch('https://ipapi.co/json/')
-        .then(res => res.json())
-        .then(data => {
-          if (data && data.country_code === 'BD') {
-            setLanguageState('bn');
-          } else {
-            setLanguageState('en');
-          }
-        })
-        .catch(() => {
-          // 2. Fallback to ip-api.com
-          fetch('https://ip-api.com/json')
-            .then(res => res.json())
-            .then(data => {
-              if (data && (data.countryCode === 'BD' || data.country === 'Bangladesh')) {
-                setLanguageState('bn');
-              } else {
-                setLanguageState('en');
-              }
-            })
-            .catch(() => {
-              // 3. Fallback to ipinfo.io
-              fetch('https://ipinfo.io/json')
-                .then(res => res.json())
-                .then(data => {
-                  if (data && data.country === 'BD') {
-                    setLanguageState('bn');
-                  } else {
-                    setLanguageState('en');
-                  }
-                })
-                .catch(() => {
-                  // Keep synchronous default guess
-                });
-            });
-        });
-    }
-  }, []);
+  // First-time visitors always start in English; language only changes on explicit selection or admin simulation.
 
   // Capture incoming referral parameters for affiliate tracking
   useEffect(() => {
@@ -385,6 +339,31 @@ export default function App() {
         triggerToast(`🎁 Active Affiliate Link loaded! Referred by certified partner (${ref}). Up to 40% discount applies!`);
       }, 1500);
     }
+  }, []);
+
+  // Quietly prefetch popular Desktop routes during browser idle time for instant navigation
+  useEffect(() => {
+    if (typeof window === 'undefined' || window.innerWidth < 768) return;
+    const prefetch = () => {
+      import('./components/Marketplace').catch(() => {});
+      import('./components/Hosting').catch(() => {});
+      import('./components/DomainPage').catch(() => {});
+      import('./components/Solutions').catch(() => {});
+      import('./components/Portfolio').catch(() => {});
+      import('./components/Contact').catch(() => {});
+      import('./components/OffersPage').catch(() => {});
+      import('./components/Blog').catch(() => {});
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === 'function') {
+      const id = w.requestIdleCallback(prefetch, { timeout: 2500 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(prefetch, 1200);
+    return () => window.clearTimeout(timer);
   }, []);
   const [currentPage, setCurrentPage] = useState<string>(() => {
     const path = window.location.pathname;
@@ -649,21 +628,33 @@ export default function App() {
 
   // States with pre-seeded values for offline high fidelity sandbox
   const [products, setProducts] = useState<Product[]>(() => {
+    const PRODUCTS_PRICE_VERSION = 'bd-reasonable-2026-v1';
     try {
       const saved = localStorage.getItem('webzone_products');
       if (saved) {
         const parsed = JSON.parse(saved) as Product[];
+        const needsPriceSync = localStorage.getItem('webzone_products_price_v') !== PRODUCTS_PRICE_VERSION;
+        const samplePriceMap = needsPriceSync
+          ? new Map(sampleProducts.map(sp => [sp.id, { price: sp.price, discountPrice: sp.discountPrice }]))
+          : null;
+
         return parsed.map(p => {
-          if (p.id === 'prod-1' && p.image.includes('photo-1460925895917-afdab827c52f')) {
-            p.image = 'https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&w=800&q=80';
-          } else if (p.id === 'prod-2' && p.image.includes('photo-1504711434969-e33886168f5c')) {
-            p.image = 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=800&q=80';
-          } else if (p.id === 'prod-3' && p.image.includes('photo-1499750310107-5fef28a66643')) {
-            p.image = 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800&q=80';
-          } else if (p.id === 'prod-4' && p.image.includes('photo-1522071820081-009f0129c71c')) {
-            p.image = 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80';
+          const updated = { ...p };
+          if (samplePriceMap && samplePriceMap.has(updated.id)) {
+            const nextPricing = samplePriceMap.get(updated.id)!;
+            updated.price = nextPricing.price;
+            updated.discountPrice = nextPricing.discountPrice;
           }
-          return p;
+          if (updated.id === 'prod-1' && updated.image.includes('photo-1460925895917-afdab827c52f')) {
+            updated.image = 'https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&w=800&q=80';
+          } else if (updated.id === 'prod-2' && updated.image.includes('photo-1504711434969-e33886168f5c')) {
+            updated.image = 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?auto=format&fit=crop&w=800&q=80';
+          } else if (updated.id === 'prod-3' && updated.image.includes('photo-1499750310107-5fef28a66643')) {
+            updated.image = 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800&q=80';
+          } else if (updated.id === 'prod-4' && updated.image.includes('photo-1522071820081-009f0129c71c')) {
+            updated.image = 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80';
+          }
+          return updated;
         });
       }
       return sampleProducts;
@@ -1028,17 +1019,9 @@ export default function App() {
       targetCurrency = fall;
     }
 
-    // Language automatic update logic
-    const isManualLanguage = localStorage.getItem('webzone_language_manual') === 'true';
-    let targetLanguage: Language = 'en';
-    if (sim === 'BD' || resolvedCountryName === 'Bangladesh') {
-      targetLanguage = 'bn';
-    } else if (sim === 'SA' || resolvedCountryName === 'Saudi Arabia') {
-      targetLanguage = 'en'; // Defaults to English for Arabia as explicitly requested by the user
-    }
-
-    // Force language if simulation changed, OR if no manual preference is set yet
-    if (simChanged || (!isManualLanguage && isFirstTime)) {
+    // First-time visitors default to English; only switch language when admin changes country simulation
+    if (simChanged) {
+      const targetLanguage: Language = sim === 'BD' ? 'bn' : 'en';
       setLanguageState(targetLanguage);
       localStorage.setItem('webzone_language', targetLanguage);
     }
@@ -1450,6 +1433,7 @@ export default function App() {
   // Persistent state handlers
   useEffect(() => {
     localStorage.setItem('webzone_products', JSON.stringify(products));
+    localStorage.setItem('webzone_products_price_v', 'bd-reasonable-2026-v1');
   }, [products]);
 
   useEffect(() => {
@@ -2395,39 +2379,124 @@ export default function App() {
       <main className="flex-1 pb-32 md:pb-0">
         <ErrorBoundary fallbackTitle="Page View Notice">
           <Suspense fallback={
-            <div className="min-h-[400px] flex flex-col items-center justify-center p-8 text-center text-zinc-500 dark:text-zinc-400 font-sans">
-              <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-blue-500 dark:border-cyan-400 mb-4 animate-pulse"></div>
-              <p className="text-sm font-medium">Loading panel...</p>
+            <div className="min-h-[420px] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 flex flex-col items-center justify-center text-center font-sans">
+              <div className="relative w-12 h-12 mb-5">
+                <div className="absolute inset-0 rounded-full border-2 border-blue-500/15 dark:border-cyan-400/15" />
+                <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-[#2563EB] border-r-[#06B6D4] animate-spin" />
+              </div>
+              <p className="text-sm md:text-base font-semibold text-slate-800 dark:text-slate-100">
+                {language === 'bn'
+                  ? 'একটু অপেক্ষা করুন, পেজটি সাজানো হচ্ছে...'
+                  : language === 'ar'
+                  ? 'لحظة من فضلك، جاري تجهيز الصفحة...'
+                  : 'Just a moment, getting things ready...'}
+              </p>
+              <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1.5 max-w-xs">
+                {language === 'bn'
+                  ? 'সেরা অভিজ্ঞতার জন্য দ্রুত লোড হচ্ছে।'
+                  : language === 'ar'
+                  ? 'نعمل على تحميل المحتوى بسرعة لك.'
+                  : 'Loading smoothly for the best experience.'}
+              </p>
+              <div className="hidden md:grid grid-cols-3 gap-4 w-full max-w-3xl mt-10">
+                <div className="h-28 rounded-2xl bg-slate-200/60 dark:bg-slate-800/50 skeleton-shimmer" />
+                <div className="h-28 rounded-2xl bg-slate-200/60 dark:bg-slate-800/50 skeleton-shimmer" />
+                <div className="h-28 rounded-2xl bg-slate-200/60 dark:bg-slate-800/50 skeleton-shimmer" />
+              </div>
             </div>
           }>
         {currentPage === 'home' && (
-          <div className="space-y-5 animate-in fade-in duration-300">
+          <div className="space-y-5 md:space-y-10 lg:space-y-14 animate-in fade-in duration-300">
             {/* Embedded Hero & Domain Search group without space-y-5 gap */}
             <div className="flex flex-col">
               <Hero
                 language={language}
                 theme={theme}
+                currency={currency}
+                currencySettings={currencySettings}
                 searchTerm={searchTerm}
                 setSearchTerm={setSearchTerm}
                 setCurrentPage={setCurrentPage}
                 triggerToast={triggerToast}
+                addToCart={addToCart}
               />
 
-              {/* Premium Domain Registration Search section */}
-              <DomainSearch
+              {/* Mobile/Tablet: Hero Product Search Bar moved into the slot below Hero (Domain Registration & Search moved into Hero) */}
+              <section
+                id="homepage-product-search"
+                className="lg:hidden relative w-full overflow-hidden bg-slate-900 border-y border-slate-800 py-7 md:py-10 text-white"
+              >
+                <div className="absolute top-6 left-8 pointer-events-none opacity-20">
+                  <div className="w-52 h-52 rounded-full bg-blue-500 blur-[70px]"></div>
+                </div>
+                <div className="absolute bottom-4 right-8 pointer-events-none opacity-20">
+                  <div className="w-60 h-60 rounded-full bg-cyan-500 blur-[80px]"></div>
+                </div>
+
+                <div className="max-w-3xl mx-auto px-4 sm:px-6 relative z-10 space-y-4">
+                  <div className="text-center space-y-1.5">
+                    <h2 className="text-base sm:text-xl font-black font-display tracking-tight text-white">
+                      {language === 'bn'
+                        ? 'ডিজিটাল স্টোর ও সার্ভিস খুঁজুন'
+                        : language === 'ar'
+                        ? 'ابحث في المتجر والخدمات'
+                        : 'Search Store & Services'}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-slate-300">
+                      {language === 'bn'
+                        ? 'পিএইচপি স্ক্রিপ্ট, ওয়ার্ডপ্রেস থিম, প্লাগইন বা হোস্টিং প্যাকেজ সহজেই খুঁজে নিন।'
+                        : language === 'ar'
+                        ? 'اعثر بسرعة على السكربتات والقوالب والإضافات وخطط الاستضافة.'
+                        : 'Find PHP scripts, WordPress themes, plugins, and hosting packages fast.'}
+                    </p>
+                  </div>
+
+                  <HeroProductSearchBar
+                    language={language}
+                    searchTerm={searchTerm}
+                    setSearchTerm={setSearchTerm}
+                    setCurrentPage={setCurrentPage}
+                    triggerToast={triggerToast}
+                    variant="section"
+                  />
+                </div>
+              </section>
+
+              {/* Tailored Service Categories moved into the former Tailored Hosting Categories slot */}
+              <TailoredServiceCategories
                 language={language}
                 theme={theme}
                 currency={currency}
-                addToCart={addToCart}
-                setCurrentPage={setCurrentPage}
                 currencySettings={currencySettings}
+                setCurrentPage={setCurrentPage}
               />
             </div>
 
-            {/* Services highlights preview */}
+            {/* Tailored Hosting Categories (from Hosting page with CHV Host-style card effects) */}
             <ScrollReveal className="w-full">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-4">
-                {/* Embed services */}
+              <HomeTailoredHostingCategories
+                language={language}
+                theme={theme}
+                currency={currency}
+                currencySettings={currencySettings}
+                setCurrentPage={setCurrentPage}
+              />
+            </ScrollReveal>
+
+            {/* Core Website Solutions (3-Table Section) replacing Featured Digital Store Scripts */}
+            <ScrollReveal className="w-full">
+              <CoreWebsiteSolutions
+                language={language}
+                theme={theme}
+                currency={currency}
+                currencySettings={currencySettings}
+                setCurrentPage={setCurrentPage}
+              />
+            </ScrollReveal>
+
+            {/* Top Services & Tailored Categories (moved into the former Trusted by Corporate Partners Globally slot) */}
+            <ScrollReveal className="w-full">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-8 md:pt-12 md:pb-12 lg:pt-16 lg:pb-16 border-t border-neutral-200/50 dark:border-neutral-900/60">
                 <Services
                   user={user}
                   language={language}
@@ -2446,85 +2515,14 @@ export default function App() {
               </div>
             </ScrollReveal>
 
-            {/* Featured marketplace items - Reveal on scroll */}
+            {/* Technologies We Leverage (from Portfolio page) */}
             <ScrollReveal className="w-full">
-              <div className="bg-neutral-100 dark:bg-neutral-900/10 border-y border-neutral-200/50 dark:border-neutral-900 pt-5 pb-12">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                  <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
-                    <div>
-                      <h3 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white flex items-center gap-1.5">
-                        <Sparkles className="text-blue-600 dark:text-cyan-400 w-5 h-5" />
-                        <span>{tHome.featuredTitle}</span>
-                      </h3>
-                      <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-450">{tHome.featuredDesc}</p>
-                    </div>
-
-                    <button
-                      onClick={() => setCurrentPage('marketplace')}
-                      className="px-5 py-2.5 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white hover:scale-[1.02] hover:shadow-[0_0_12px_rgba(37,99,235,0.4)] text-xs font-black rounded-xl transition flex items-center gap-1.5 shrink-0 whitespace-nowrap cursor-pointer"
-                    >
-                      <span>{language === 'bn' ? "সকল স্ক্রিপ্ট দেখুন" : language === 'ar' ? "تصفح البرامج" : "Browse All Store"}</span>
-                      <ArrowRight className={`w-4 h-4 ${isRtl ? 'rotate-180' : ''}`} />
-                    </button>
-                  </div>
-
-                  {/* Embed Marketplace with blank search */}
-                  <Marketplace
-                    language={language}
-                    theme={theme}
-                    addToCart={addToCart}
-                    setCartOpen={setCartOpen}
-                    searchTerm=""
-                    currency={currency}
-                    wishlist={wishlist}
-                    toggleWishlist={toggleWishlist}
-                    currencySettings={currencySettings}
-                    triggerToast={triggerToast}
-                    user={user}
-                    isAdmin={isAdmin}
-                    onOpenLogin={() => setIsAuthPopupOpen(true)}
-                    onUpdateProduct={handleUpdateProduct}
-                    onQuickBuy={handleQuickBuyWithWhatsApp}
-                  />
-                </div>
-              </div>
-            </ScrollReveal>
-
-
-            {/* Client feedback testimonials list preview - Reveal on scroll */}
-            <ScrollReveal className="w-full">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-neutral-200/50 dark:border-neutral-900/60" id="agency-testimonials">
-                <div className="text-center space-y-2 mb-10">
-                  <h3 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white">{tHome.reviewsTitle}</h3>
-                  <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">{tHome.reviewsDesc}</p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {clientTestimonials.map((item, i) => (
-                    <div key={i} className="p-6 bg-white dark:bg-neutral-950/40 border border-neutral-200/50 dark:border-neutral-800 rounded-3xl flex flex-col justify-between hover:scale-101 transition duration-200">
-                      <p className="text-xs sm:text-sm italic text-neutral-600 dark:text-neutral-300 leading-relaxed font-serif mb-4">
-                        "{language === 'bn' ? item.textBn : language === 'ar' ? item.textAr : item.text}"
-                      </p>
-
-                      <div className="flex items-center gap-3">
-                        <img src={item.avatar} className="w-10 h-10 rounded-full object-cover shrink-0" referrerPolicy="no-referrer" />
-                        <div className="text-left">
-                          <p className="font-bold text-neutral-900 dark:text-white text-xs sm:text-sm">{item.name}</p>
-                          <p className="text-[10px] text-neutral-500 font-mono">{item.role}</p>
-                        </div>
-
-                        <div className="ml-auto flex text-amber-500 gap-0.5">
-                          <Star className="w-3.5 h-3.5 fill-amber-500 stroke-amber-500" />
-                          <Star className="w-3.5 h-3.5 fill-amber-500 stroke-amber-500" />
-                          <Star className="w-3.5 h-3.5 fill-amber-505 stroke-amber-500" />
-                          <Star className="w-3.5 h-3.5 fill-amber-500 stroke-amber-500" />
-                          <Star className="w-3.5 h-3.5 fill-amber-500 stroke-amber-500" />
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <TechnologiesWeLeverage
+                language={language}
+                sectionId="homepage-technologies-we-leverage"
+                badgesId="homepage-tech-visuals-badges"
+                className="border-t border-neutral-200/50 dark:border-neutral-900/60"
+              />
             </ScrollReveal>
           </div>
         )}
@@ -2863,9 +2861,25 @@ export default function App() {
           <div className="animate-in fade-in duration-200">
             {(user?.role === 'admin' || user?.role === 'super_admin' || user?.role === 'editor') ? (
               <Suspense fallback={
-                <div className="min-h-[400px] flex flex-col items-center justify-center p-8 text-center text-zinc-500 font-sans">
-                  <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-cyan-500 mb-4"></div>
-                  <p className="text-sm font-medium">Loading Admin Panel...</p>
+                <div className="min-h-[420px] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 flex flex-col items-center justify-center text-center font-sans">
+                  <div className="relative w-12 h-12 mb-5">
+                    <div className="absolute inset-0 rounded-full border-2 border-blue-500/15 dark:border-cyan-400/15" />
+                    <div className="absolute inset-0 rounded-full border-2 border-transparent border-t-[#2563EB] border-r-[#06B6D4] animate-spin" />
+                  </div>
+                  <p className="text-sm md:text-base font-semibold text-slate-800 dark:text-slate-100">
+                    {language === 'bn'
+                      ? 'আপনার অ্যাডমিন ওয়ার্কস্পেস প্রস্তুত হচ্ছে...'
+                      : language === 'ar'
+                      ? 'جاري تجهيز لوحة التحكم الخاصة بك...'
+                      : 'Preparing your workspace...'}
+                  </p>
+                  <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1.5">
+                    {language === 'bn'
+                      ? 'সব তথ্য নিরাপদে লোড করা হচ্ছে।'
+                      : language === 'ar'
+                      ? 'يتم تحميل بياناتك بأمان.'
+                      : 'Almost there, loading your tools safely.'}
+                  </p>
                 </div>
               }>
                 <AdminPanel

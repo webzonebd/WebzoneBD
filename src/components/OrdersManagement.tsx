@@ -48,6 +48,7 @@ import {
   FormattedOrderSummary,
   EmailReceiptDispatchResult
 } from '../utils/orderReceipt';
+import { downloadInvoicePdf, printInvoicePdf } from '../utils/generateInvoicePdf';
 
 interface OrdersManagementProps {
   orders: Order[];
@@ -1991,12 +1992,26 @@ export default function OrdersManagement({
                     </h3>
                   </div>
 
-                  <button
-                    onClick={() => setInspectingOrder(null)}
-                    className="p-1.5 rounded-lg border border-transparent hover:border-slate-200 dark:hover:border-white/[0.08] text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        downloadInvoicePdf(inspectingOrder, formatPrice(inspectingOrder.price));
+                        triggerToast(`📄 Printable Invoice PDF generated for #${inspectingOrder.id}!`);
+                      }}
+                      className="px-3 py-1.5 bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 cursor-pointer transition active:scale-95 shadow-md shadow-purple-500/20"
+                      title="Generate printable PDF invoice with transaction details"
+                    >
+                      <FileText className="w-3.5 h-3.5" />
+                      <span>Generate Invoice</span>
+                    </button>
+                    <button
+                      onClick={() => setInspectingOrder(null)}
+                      className="p-1.5 rounded-lg border border-transparent hover:border-slate-200 dark:hover:border-white/[0.08] text-slate-400 hover:text-slate-900 dark:hover:text-white transition cursor-pointer"
+                    >
+                      <X className="w-5 h-5" />
+                    </button>
+                  </div>
                 </div>
 
                 {/* Tab select bar */}
@@ -2211,13 +2226,29 @@ export default function OrdersManagement({
                     <div className="h-full min-h-[450px] flex flex-col space-y-3 animate-in fade-in duration-200 text-left">
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest font-mono">HTML Live Invoice Rendering</span>
-                        <button
-                          onClick={() => setSelectedOrderForInvoiceModal(inspectingOrder)}
-                          className="px-3 py-1 bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold rounded-lg flex items-center gap-1 cursor-pointer transition active:scale-95"
-                        >
-                          <Printer className="w-3.5 h-3.5" />
-                          <span>Trigger Official Print Modal</span>
-                        </button>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              downloadInvoicePdf(inspectingOrder, formatPrice(inspectingOrder.price));
+                              triggerToast(`📄 Printable Invoice PDF generated for #${inspectingOrder.id}!`);
+                            }}
+                            className="px-3 py-1 bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold rounded-lg flex items-center gap-1.5 cursor-pointer transition active:scale-95 shadow-sm"
+                          >
+                            <FileText className="w-3.5 h-3.5" />
+                            <span>Generate Invoice (PDF)</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              printInvoicePdf(inspectingOrder, formatPrice(inspectingOrder.price));
+                            }}
+                            className="px-3 py-1 bg-slate-100 dark:bg-white/[0.08] hover:bg-slate-200 dark:hover:bg-white/[0.12] text-slate-700 dark:text-slate-200 text-xs font-bold rounded-lg flex items-center gap-1.5 cursor-pointer transition active:scale-95"
+                          >
+                            <Printer className="w-3.5 h-3.5" />
+                            <span>Print Invoice</span>
+                          </button>
+                        </div>
                       </div>
 
                       <div className="flex-1 rounded-2xl overflow-hidden border border-slate-100 dark:border-white/[0.08] min-h-[350px] bg-white relative">
@@ -2405,6 +2436,18 @@ export default function OrdersManagement({
                     }`}
                   >
                     Close Drawer
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      downloadInvoicePdf(inspectingOrder, formatPrice(inspectingOrder.price));
+                      triggerToast(`📄 Printable Invoice PDF generated for #${inspectingOrder.id}!`);
+                    }}
+                    className="px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-md shadow-purple-500/20 active:scale-95 transition"
+                  >
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>Generate Invoice (PDF)</span>
                   </button>
 
                   <button

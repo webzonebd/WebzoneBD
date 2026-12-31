@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { 
-  Star, ShoppingBag, ExternalLink, Eye, Heart, 
-  ChevronLeft, ChevronRight, Play, ShieldCheck, 
-  Sparkles, Flame, CheckCircle2, Download, Zap, Award
+import {
+  Star, Eye, Heart,
+  ChevronLeft, ChevronRight, Play, ShieldCheck,
+  CheckCircle2, Download, Zap, Layers, Code2
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Product, Language, Theme } from '../types';
@@ -39,7 +39,9 @@ export default function StoreHeroSlider({
   triggerToast,
   onQuickBuy
 }: StoreHeroSliderProps) {
-  // Select 5-6 top spotlight products for the Google Play style hero slider
+  const isRtl = language === 'ar';
+  const isLight = theme === 'light';
+
   const slides = React.useMemo(() => {
     let pool = [...products];
     if (activeCategory && activeCategory !== 'all') {
@@ -49,8 +51,9 @@ export default function StoreHeroSlider({
       }
     }
 
-    // Filter featured, best sellers, high ratings, or top downloaded scripts
-    const curated = pool.filter(p => p.isFeatured || p.isTrending || p.isBestSeller || p.rating >= 4.7);
+    const curated = pool.filter(
+      p => p.isFeatured || p.isTrending || p.isBestSeller || p.rating >= 4.7
+    );
     const chosen = curated.length >= 3 ? curated : pool;
     return chosen.slice(0, 6);
   }, [products, activeCategory]);
@@ -59,31 +62,28 @@ export default function StoreHeroSlider({
   const [direction, setDirection] = useState<number>(1);
   const [isPaused, setIsPaused] = useState(false);
   const [recentlyAddedId, setRecentlyAddedId] = useState<string | null>(null);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
   const autoPlayTimerRef = useRef<any>(null);
-  const SLIDE_DURATION = 5500; // 5.5s per slide
+  const SLIDE_DURATION = 5500;
 
-  // Reset index if category changes and slides length shrinks
   useEffect(() => {
     setCurrentIndex(0);
   }, [activeCategory]);
 
-  // Navigate to next slide
   const handleNext = useCallback(() => {
     if (slides.length <= 1) return;
     setDirection(1);
     setCurrentIndex((prev) => (prev + 1) % slides.length);
   }, [slides.length]);
 
-  // Navigate to previous slide
   const handlePrev = useCallback(() => {
     if (slides.length <= 1) return;
     setDirection(-1);
     setCurrentIndex((prev) => (prev - 1 + slides.length) % slides.length);
   }, [slides.length]);
 
-  // Auto-play timer
   useEffect(() => {
     if (isPaused || slides.length <= 1) {
       if (autoPlayTimerRef.current) clearInterval(autoPlayTimerRef.current);
@@ -99,7 +99,6 @@ export default function StoreHeroSlider({
     };
   }, [isPaused, handleNext, slides.length]);
 
-  // Swipe handling
   const minSwipeDistance = 50;
   const onTouchStart = (e: React.TouchEvent) => {
     setTouchEnd(null);
@@ -113,11 +112,9 @@ export default function StoreHeroSlider({
   const onTouchEnd = () => {
     if (!touchStart || !touchEnd) return;
     const distance = touchStart - touchEnd;
-    const isLeftSwipe = distance > minSwipeDistance;
-    const isRightSwipe = distance < -minSwipeDistance;
-    if (isLeftSwipe) {
+    if (distance > minSwipeDistance) {
       handleNext();
-    } else if (isRightSwipe) {
+    } else if (distance < -minSwipeDistance) {
       handlePrev();
     }
   };
@@ -126,117 +123,218 @@ export default function StoreHeroSlider({
 
   const currentSlide = slides[currentIndex] || slides[0];
 
-  // Helper for category name
   const getCatName = (catId: string) => {
     const c = categories.find(cat => cat.id === catId);
-    if (!c) return catId.replace('-', ' ').toUpperCase();
+    if (!c) return catId.replace(/-/g, ' ');
     return language === 'bn' ? c.nameBn : language === 'ar' ? c.nameAr : c.name;
   };
 
-  // Google Play style dynamic theme colors per slide index
   const themeAccents = [
     {
-      gradient: 'from-[#0B132B] via-[#1C2541] to-[#0a1128]',
-      accentBg: 'bg-emerald-500',
-      accentText: 'text-emerald-400',
-      accentBorder: 'border-emerald-500/30',
-      badgeBg: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
-      glow: 'rgba(16, 185, 129, 0.25)',
-      btnBg: 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black shadow-emerald-500/25',
-      tagBadge: language === 'bn' ? "⭐ গুগল প্লে এডিটরস চয়েস" : language === 'ar' ? "⭐ اختيار المحررين" : "⭐ GOOGLE PLAY EDITORS' CHOICE"
+      gradient: isLight
+        ? 'from-[#eefdf7] via-[#f8fffe] to-[#dff7ee]'
+        : 'from-[#081221] via-[#0f2230] to-[#07151b]',
+      leftFade: isLight
+        ? 'lg:from-[#f8fffe] lg:via-[#f8fffe]/45'
+        : 'lg:from-[#0f2230] lg:via-[#0f2230]/45',
+      accentBg: isLight ? 'bg-emerald-600' : 'bg-emerald-400',
+      accentText: isLight ? 'text-emerald-700' : 'text-emerald-300',
+      glow: isLight ? 'rgba(16, 185, 129, 0.22)' : 'rgba(16, 185, 129, 0.26)',
+      shadow: isLight
+        ? '0 22px 50px -22px rgba(5, 150, 105, 0.28), 0 4px 16px -6px rgba(15, 23, 42, 0.08)'
+        : '0 24px 60px -20px rgba(16, 185, 129, 0.28), 0 0 0 1px rgba(255, 255, 255, 0.08) inset',
+      btnBg: isLight
+        ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-600/25'
+        : 'bg-emerald-400 hover:bg-emerald-300 text-slate-950 shadow-emerald-500/25',
+      playIcon: isLight ? 'text-emerald-600 fill-emerald-600' : 'text-emerald-300 fill-emerald-300',
+      kicker: language === 'bn' ? 'এডিটরস চয়েস' : language === 'ar' ? 'اختيار المحررين' : "Editors' Choice"
     },
     {
-      gradient: 'from-[#0f172a] via-[#1e1b4b] to-[#090d16]',
-      accentBg: 'bg-indigo-500',
-      accentText: 'text-indigo-400',
-      accentBorder: 'border-indigo-500/30',
-      badgeBg: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30',
-      glow: 'rgba(99, 102, 241, 0.28)',
-      btnBg: 'bg-indigo-500 hover:bg-indigo-400 text-white font-black shadow-indigo-500/25',
-      tagBadge: language === 'bn' ? "🔥 ট্রেন্ডিং ফ্ল্যাগশিপ স্ক্রিপ্ট" : language === 'ar' ? "🔥 البرمجيات الأكثر طلباً" : "🔥 TOP TRENDING FLAGSHIP"
+      gradient: isLight
+        ? 'from-[#f1f0ff] via-[#f9f8ff] to-[#e4e2ff]'
+        : 'from-[#0d1226] via-[#1c1a42] to-[#0b0e20]',
+      leftFade: isLight
+        ? 'lg:from-[#f9f8ff] lg:via-[#f9f8ff]/45'
+        : 'lg:from-[#1c1a42] lg:via-[#1c1a42]/45',
+      accentBg: isLight ? 'bg-indigo-600' : 'bg-indigo-400',
+      accentText: isLight ? 'text-indigo-700' : 'text-indigo-300',
+      glow: isLight ? 'rgba(99, 102, 241, 0.20)' : 'rgba(99, 102, 241, 0.28)',
+      shadow: isLight
+        ? '0 22px 50px -22px rgba(79, 70, 229, 0.26), 0 4px 16px -6px rgba(15, 23, 42, 0.08)'
+        : '0 24px 60px -20px rgba(99, 102, 241, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.08) inset',
+      btnBg: isLight
+        ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-600/25'
+        : 'bg-indigo-400 hover:bg-indigo-300 text-slate-950 shadow-indigo-500/25',
+      playIcon: isLight ? 'text-indigo-600 fill-indigo-600' : 'text-indigo-300 fill-indigo-300',
+      kicker: language === 'bn' ? 'ট্রেন্ডিং ফ্ল্যাগশিপ' : language === 'ar' ? 'الأكثر طلباً' : 'Top Trending'
     },
     {
-      gradient: 'from-[#0c1a1e] via-[#0e2a36] to-[#050e14]',
-      accentBg: 'bg-cyan-500',
-      accentText: 'text-cyan-400',
-      accentBorder: 'border-cyan-500/30',
-      badgeBg: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30',
-      glow: 'rgba(6, 182, 212, 0.28)',
-      btnBg: 'bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black shadow-cyan-500/25',
-      tagBadge: language === 'bn' ? "⚡ হাই-স্পিড রেডি সলিউশন" : language === 'ar' ? "⚡ برمجيات عالية السرعة" : "⚡ HIGH-SPEED READY SCRIPT"
+      gradient: isLight
+        ? 'from-[#ecfbff] via-[#f6fdff] to-[#daf4fc]'
+        : 'from-[#061822] via-[#0c2d3d] to-[#05121a]',
+      leftFade: isLight
+        ? 'lg:from-[#f6fdff] lg:via-[#f6fdff]/45'
+        : 'lg:from-[#0c2d3d] lg:via-[#0c2d3d]/45',
+      accentBg: isLight ? 'bg-cyan-600' : 'bg-cyan-400',
+      accentText: isLight ? 'text-cyan-700' : 'text-cyan-300',
+      glow: isLight ? 'rgba(6, 182, 212, 0.20)' : 'rgba(6, 182, 212, 0.28)',
+      shadow: isLight
+        ? '0 22px 50px -22px rgba(8, 145, 178, 0.26), 0 4px 16px -6px rgba(15, 23, 42, 0.08)'
+        : '0 24px 60px -20px rgba(6, 182, 212, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.08) inset',
+      btnBg: isLight
+        ? 'bg-cyan-600 hover:bg-cyan-700 text-white shadow-cyan-600/25'
+        : 'bg-cyan-400 hover:bg-cyan-300 text-slate-950 shadow-cyan-500/25',
+      playIcon: isLight ? 'text-cyan-600 fill-cyan-600' : 'text-cyan-300 fill-cyan-300',
+      kicker: language === 'bn' ? 'হাই-স্পিড সলিউশন' : language === 'ar' ? 'حلول سريعة' : 'High-Speed Build'
     },
     {
-      gradient: 'from-[#1e130c] via-[#2a170e] to-[#0f0a06]',
-      accentBg: 'bg-amber-500',
-      accentText: 'text-amber-400',
-      accentBorder: 'border-amber-500/30',
-      badgeBg: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
-      glow: 'rgba(245, 158, 11, 0.25)',
-      btnBg: 'bg-amber-500 hover:bg-amber-400 text-slate-950 font-black shadow-amber-500/25',
-      tagBadge: language === 'bn' ? "👑 বেস্টসেলার মার্কেটপ্লেস পিক" : language === 'ar' ? "👑 الأفضل مبيعاً هذا الشهر" : "👑 #1 BESTSELLER MARKETPLACE PICK"
+      gradient: isLight
+        ? 'from-[#fff7ea] via-[#fffcf5] to-[#fdecd2]'
+        : 'from-[#1b140c] via-[#2c1f11] to-[#120d08]',
+      leftFade: isLight
+        ? 'lg:from-[#fffcf5] lg:via-[#fffcf5]/45'
+        : 'lg:from-[#2c1f11] lg:via-[#2c1f11]/45',
+      accentBg: isLight ? 'bg-amber-600' : 'bg-amber-400',
+      accentText: isLight ? 'text-amber-700' : 'text-amber-300',
+      glow: isLight ? 'rgba(245, 158, 11, 0.20)' : 'rgba(245, 158, 11, 0.24)',
+      shadow: isLight
+        ? '0 22px 50px -22px rgba(217, 119, 6, 0.25), 0 4px 16px -6px rgba(15, 23, 42, 0.08)'
+        : '0 24px 60px -20px rgba(245, 158, 11, 0.26), 0 0 0 1px rgba(255, 255, 255, 0.08) inset',
+      btnBg: isLight
+        ? 'bg-amber-600 hover:bg-amber-700 text-white shadow-amber-600/25'
+        : 'bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-amber-500/25',
+      playIcon: isLight ? 'text-amber-600 fill-amber-600' : 'text-amber-300 fill-amber-300',
+      kicker: language === 'bn' ? 'বেস্টসেলার পিক' : language === 'ar' ? 'الأكثر مبيعاً' : 'Bestseller Pick'
     },
     {
-      gradient: 'from-[#1a0f1d] via-[#281330] to-[#0d0711]',
-      accentBg: 'bg-purple-500',
-      accentText: 'text-purple-400',
-      accentBorder: 'border-purple-500/30',
-      badgeBg: 'bg-purple-500/20 text-purple-300 border-purple-500/30',
-      glow: 'rgba(168, 85, 247, 0.28)',
-      btnBg: 'bg-purple-500 hover:bg-purple-400 text-white font-black shadow-purple-500/25',
-      tagBadge: language === 'bn' ? "✨ প্রিমিয়াম ভেরিফাইড কোড" : language === 'ar' ? "✨ كود برمجي موثق بالكامل" : "✨ PREMIUM VERIFIED SOURCE CODE"
+      gradient: isLight
+        ? 'from-[#faf0ff] via-[#fdf9ff] to-[#f0ddff]'
+        : 'from-[#190f24] via-[#2a173d] to-[#100918]',
+      leftFade: isLight
+        ? 'lg:from-[#fdf9ff] lg:via-[#fdf9ff]/45'
+        : 'lg:from-[#2a173d] lg:via-[#2a173d]/45',
+      accentBg: isLight ? 'bg-purple-600' : 'bg-purple-400',
+      accentText: isLight ? 'text-purple-700' : 'text-purple-300',
+      glow: isLight ? 'rgba(168, 85, 247, 0.20)' : 'rgba(168, 85, 247, 0.28)',
+      shadow: isLight
+        ? '0 22px 50px -22px rgba(147, 51, 234, 0.24), 0 4px 16px -6px rgba(15, 23, 42, 0.08)'
+        : '0 24px 60px -20px rgba(168, 85, 247, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.08) inset',
+      btnBg: isLight
+        ? 'bg-purple-600 hover:bg-purple-700 text-white shadow-purple-600/25'
+        : 'bg-purple-400 hover:bg-purple-300 text-slate-950 shadow-purple-500/25',
+      playIcon: isLight ? 'text-purple-600 fill-purple-600' : 'text-purple-300 fill-purple-300',
+      kicker: language === 'bn' ? 'প্রিমিয়াম ভেরিফাইড' : language === 'ar' ? 'كود موثق' : 'Verified Source'
     },
     {
-      gradient: 'from-[#161329] via-[#201d40] to-[#0b0a17]',
-      accentBg: 'bg-sky-500',
-      accentText: 'text-sky-400',
-      accentBorder: 'border-sky-500/30',
-      badgeBg: 'bg-sky-500/20 text-sky-300 border-sky-500/30',
-      glow: 'rgba(14, 165, 233, 0.28)',
-      btnBg: 'bg-sky-500 hover:bg-sky-400 text-slate-950 font-black shadow-sky-500/25',
-      tagBadge: language === 'bn' ? "🚀 নতুন আল্ট্রা রিলিজ" : language === 'ar' ? "🚀 إصدار جديد متقدم" : "🚀 NEW ULTRA RELEASE"
+      gradient: isLight
+        ? 'from-[#edf5ff] via-[#f7fbff] to-[#dbeafe]'
+        : 'from-[#0c192d] via-[#152d4f] to-[#091324]',
+      leftFade: isLight
+        ? 'lg:from-[#f7fbff] lg:via-[#f7fbff]/45'
+        : 'lg:from-[#152d4f] lg:via-[#152d4f]/45',
+      accentBg: isLight ? 'bg-blue-600' : 'bg-sky-400',
+      accentText: isLight ? 'text-blue-700' : 'text-sky-300',
+      glow: isLight ? 'rgba(59, 130, 246, 0.20)' : 'rgba(14, 165, 233, 0.28)',
+      shadow: isLight
+        ? '0 22px 50px -22px rgba(37, 99, 235, 0.26), 0 4px 16px -6px rgba(15, 23, 42, 0.08)'
+        : '0 24px 60px -20px rgba(14, 165, 233, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.08) inset',
+      btnBg: isLight
+        ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-blue-600/25'
+        : 'bg-sky-400 hover:bg-sky-300 text-slate-950 shadow-sky-500/25',
+      playIcon: isLight ? 'text-blue-600 fill-blue-600' : 'text-sky-300 fill-sky-300',
+      kicker: language === 'bn' ? 'নতুন রিলিজ' : language === 'ar' ? 'إصدار جديد' : 'New Release'
     }
   ];
 
   const currentTheme = themeAccents[currentIndex % themeAccents.length];
   const isWishlisted = wishlist.includes(currentSlide.id);
 
-  // Discount percentage calculation
-  const originalPrice = currentSlide.discountPrice ? currentSlide.price : Math.round(currentSlide.price * 1.35);
+  const originalPrice = currentSlide.discountPrice
+    ? currentSlide.price
+    : Math.round(currentSlide.price * 1.35);
   const activePrice = currentSlide.discountPrice || currentSlide.price;
   const discountPercent = Math.round(((originalPrice - activePrice) / originalPrice) * 100);
 
-  // Slide animation variants
-  const slideVariants = {
+  const slideTitle =
+    language === 'bn'
+      ? currentSlide.nameBn || currentSlide.name
+      : language === 'ar'
+      ? currentSlide.nameAr || currentSlide.name
+      : currentSlide.name;
+
+  const slideDesc =
+    language === 'bn'
+      ? currentSlide.descriptionBn || currentSlide.description
+      : language === 'ar'
+      ? currentSlide.descriptionAr || currentSlide.description
+      : currentSlide.description;
+
+  const slideFeatures = (
+    language === 'bn' && currentSlide.featuresBn?.length
+      ? currentSlide.featuresBn
+      : language === 'ar' && currentSlide.featuresAr?.length
+      ? currentSlide.featuresAr
+      : currentSlide.features
+  )?.slice(0, 3) || [
+    language === 'bn' ? 'রেসপন্সিভ ডিজাইন' : 'Responsive Layout',
+    language === 'bn' ? 'অ্যাডমিন কন্ট্রোল প্যানেল' : 'Admin Control Panel',
+    language === 'bn' ? 'পেমেন্ট গেটওয়ে রেডি' : 'Payment Gateways Ready'
+  ];
+
+  const textVariants = {
     enter: (dir: number) => ({
-      x: dir > 0 ? 120 : -120,
-      opacity: 0,
-      scale: 0.98
+      x: dir > 0 ? 48 : -48,
+      opacity: 0
     }),
     center: {
       x: 0,
       opacity: 1,
-      scale: 1,
       transition: {
-        x: { type: 'spring', stiffness: 320, damping: 32 },
-        opacity: { duration: 0.35 },
-        scale: { duration: 0.35 }
+        x: { type: 'spring' as const, stiffness: 320, damping: 32 },
+        opacity: { duration: 0.3 }
       }
     },
     exit: (dir: number) => ({
-      x: dir > 0 ? -120 : 120,
+      x: dir > 0 ? -48 : 48,
       opacity: 0,
-      scale: 0.98,
       transition: {
-        x: { type: 'spring', stiffness: 320, damping: 32 },
-        opacity: { duration: 0.25 },
-        scale: { duration: 0.25 }
+        x: { type: 'spring' as const, stiffness: 320, damping: 32 },
+        opacity: { duration: 0.2 }
       }
     })
   };
 
+  const imageVariants = {
+    enter: (dir: number) => ({
+      scale: 1.07,
+      opacity: 0,
+      x: dir > 0 ? 32 : -32
+    }),
+    center: {
+      scale: 1,
+      opacity: 1,
+      x: 0,
+      transition: {
+        duration: 0.5,
+        ease: [0.22, 1, 0.36, 1] as const
+      }
+    },
+    exit: (dir: number) => ({
+      scale: 1.04,
+      opacity: 0,
+      x: dir > 0 ? -24 : 24,
+      transition: {
+        duration: 0.3
+      }
+    })
+  };
+
+  const imageFailed = !currentSlide.image || failedImages[currentSlide.id];
+
   return (
-    <div 
-      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 overflow-hidden select-none"
+    <div
+      dir={isRtl ? 'rtl' : 'ltr'}
+      className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10 select-none"
       id="digital-store-google-play-hero"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
@@ -244,347 +342,435 @@ export default function StoreHeroSlider({
       onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
     >
-      {/* 🌟 GOOGLE PLAY STORE HERO BILLBOARD CONTAINER */}
-      <div 
-        className={`relative rounded-[28px] sm:rounded-[36px] bg-gradient-to-br ${currentTheme.gradient} text-white overflow-hidden shadow-2xl border border-white/10 transition-colors duration-700`}
+      {/* Modern Dual-Theme 2-Column Split Featured Product Billboard */}
+      <div
+        className={`relative rounded-[24px] sm:rounded-[30px] bg-gradient-to-br ${currentTheme.gradient} ${
+          isLight
+            ? 'text-slate-900 border border-slate-200/80'
+            : 'text-white border border-white/10'
+        } overflow-hidden transition-all duration-700`}
         style={{
-          boxShadow: `0 20px 50px -15px ${currentTheme.glow}, 0 0 0 1px rgba(255, 255, 255, 0.08) inset`
+          boxShadow: currentTheme.shadow
         }}
       >
-        {/* Background ambient lighting & grid aesthetic like Google Play */}
-        <div 
-          className="absolute inset-0 opacity-25 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none" 
-        />
-        
-        {/* Dynamic Glow Orbs */}
-        <div 
-          className="absolute -top-28 -right-28 w-96 h-96 rounded-full blur-3xl pointer-events-none transition-all duration-700 opacity-60"
+        {/* Subtle Ambient Glow */}
+        <div
+          className={`absolute -top-28 -left-24 w-80 h-80 rounded-full blur-3xl pointer-events-none transition-all duration-700 ${
+            isLight ? 'opacity-55' : 'opacity-45'
+          }`}
           style={{ background: currentTheme.glow }}
         />
-        <div 
-          className="absolute -bottom-28 -left-28 w-80 h-80 rounded-full blur-3xl pointer-events-none transition-all duration-700 opacity-40"
+        <div
+          className={`absolute -bottom-24 left-1/3 w-72 h-72 rounded-full blur-3xl pointer-events-none transition-all duration-700 ${
+            isLight ? 'opacity-40' : 'opacity-25'
+          }`}
           style={{ background: currentTheme.glow }}
         />
 
-        {/* Ambient hero artwork backdrop vignette */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
-          <img 
-            src={currentSlide.image} 
-            alt="Hero Backdrop"
-            className="w-full h-full object-cover filter blur-2xl scale-125 transition-transform duration-1000"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
-        </div>
-
-        {/* 🎬 SLIDER ANIMATED WRAPPER */}
-        <div className="relative min-h-[380px] sm:min-h-[340px] p-6 sm:p-8 md:p-10 flex flex-col justify-between">
-          <AnimatePresence initial={false} custom={direction} mode="wait">
-            <motion.div
-              key={currentSlide.id + currentIndex}
-              custom={direction}
-              variants={slideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              className="w-full flex flex-col items-center sm:items-start text-center sm:text-left space-y-3.5 sm:space-y-4 z-10"
-            >
-              {/* Editors' Choice / Top Tag Badge */}
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                <span className={`px-3 py-1 text-[11px] font-mono tracking-wider font-extrabold uppercase rounded-full border flex items-center gap-1.5 shadow-sm ${currentTheme.badgeBg}`}>
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>{currentTheme.tagBadge}</span>
-                </span>
-
-                <span className="px-2.5 py-0.5 text-[10px] font-mono font-bold text-slate-300 bg-white/10 rounded-full border border-white/10 backdrop-blur-md">
-                  {getCatName(currentSlide.category)}
-                </span>
-
-                {currentSlide.badge && (
-                  <span className="px-2.5 py-0.5 text-[10px] font-mono font-black text-amber-300 bg-amber-500/20 rounded-full border border-amber-500/30">
-                    {currentSlide.badge}
+        {/* Main Split Grid: Left Product Details | Right Full Product Image */}
+        <div className="relative grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[420px] lg:min-h-[440px]">
+          {/* LEFT SIDE: Product Details */}
+          <div className="order-2 lg:order-1 lg:col-span-6 xl:col-span-6 relative z-10 flex flex-col justify-between p-4 sm:p-8 lg:p-10 xl:p-12">
+            <AnimatePresence initial={false} custom={direction} mode="wait">
+              <motion.div
+                key={`details-${currentSlide.id}-${currentIndex}`}
+                custom={direction}
+                variants={textVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                className="flex flex-col justify-center space-y-4 my-auto text-start"
+              >
+                {/* Clean Unboxed Metadata Line */}
+                <div
+                  className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium ${
+                    isLight ? 'text-slate-600' : 'text-slate-300'
+                  }`}
+                >
+                  <span className={`font-bold ${currentTheme.accentText}`}>
+                    {currentTheme.kicker}
                   </span>
-                )}
-              </div>
-
-              {/* Script Title & App Identity */}
-              <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-3.5 sm:gap-4">
-                {/* Google Play App Icon */}
-                <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl md:rounded-[22px] overflow-hidden border-2 border-white/20 shadow-xl shrink-0 group">
-                  <img 
-                    src={currentSlide.image} 
-                    alt={currentSlide.name} 
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+                  <span aria-hidden="true" className={isLight ? 'text-slate-300' : 'text-white/25'}>·</span>
+                  <span>{getCatName(currentSlide.category)}</span>
+                  <span aria-hidden="true" className={isLight ? 'text-slate-300' : 'text-white/25'}>·</span>
+                  <span className={`inline-flex items-center gap-1 ${isLight ? 'text-slate-700' : 'text-slate-200'}`}>
+                    <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 ${isLight ? 'text-emerald-600' : 'text-emerald-400'}`} />
+                    WebzoneBD Verified
+                  </span>
                 </div>
 
-                {/* Title & Developer Attribution */}
-                <div className="space-y-1">
-                  <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black font-display tracking-tight text-white leading-tight drop-shadow-sm">
-                    {language === 'bn' ? currentSlide.nameBn || currentSlide.name : language === 'ar' ? currentSlide.nameAr || currentSlide.name : currentSlide.name}
-                  </h2>
-                  <p className="text-xs sm:text-sm font-medium text-slate-300 flex items-center justify-center sm:justify-start gap-2">
-                    <span className="text-emerald-400 font-bold flex items-center gap-1">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 inline" />
-                      WebzoneBD Verified
-                    </span>
-                    <span>•</span>
-                    <span className="text-slate-400 font-mono text-xs">v{currentSlide.tags?.[0] || '2.4'} Updated</span>
-                    <span>•</span>
-                    <span className="text-cyan-300 font-mono text-xs flex items-center gap-1">
-                      <Award className="w-3 h-3 text-cyan-400" />
-                      Lifetime License
-                    </span>
-                  </p>
-                </div>
-              </div>
+                {/* Product Headline */}
+                <h2
+                  className={`text-2xl sm:text-3xl lg:text-[2.15rem] xl:text-[2.35rem] font-black font-display tracking-tight leading-[1.16] text-balance ${
+                    isLight ? 'text-slate-900' : 'text-white'
+                  }`}
+                >
+                  {slideTitle}
+                </h2>
 
-              {/* Rating, Installs & Trust Metrics Row (Google Play Store format) */}
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 sm:gap-4 text-xs text-slate-200 border-y border-white/10 py-2.5 my-1 w-full sm:w-auto">
-                {/* Star Rating */}
-                <div className="flex items-center gap-1.5">
-                  <span className="font-extrabold text-sm text-white font-mono">{currentSlide.rating.toFixed(1)}</span>
-                  <div className="flex items-center text-amber-400">
-                    {[...Array(5)].map((_, i) => (
-                      <Star 
-                        key={i} 
-                        className={`w-3.5 h-3.5 ${i < Math.floor(currentSlide.rating) ? 'fill-amber-400' : 'text-slate-600'}`} 
-                      />
-                    ))}
+                {/* Trust & Stats Strip */}
+                <div
+                  className={`flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs border-y py-2.5 ${
+                    isLight
+                      ? 'text-slate-700 border-slate-900/10'
+                      : 'text-slate-200 border-white/10'
+                  }`}
+                >
+                  <div className="flex items-center gap-1.5">
+                    <span className={`font-bold text-sm font-mono tabular-nums ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                      {currentSlide.rating.toFixed(1)}
+                    </span>
+                    <div className="flex items-center text-amber-500">
+                      {[...Array(5)].map((_, i) => (
+                        <Star
+                          key={i}
+                          className={`w-3.5 h-3.5 ${
+                            i < Math.floor(currentSlide.rating)
+                              ? 'fill-amber-400 text-amber-400'
+                              : isLight
+                              ? 'text-slate-300'
+                              : 'text-slate-600'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <span className={`font-mono tabular-nums ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
+                      ({currentSlide.reviewsCount || 48})
+                    </span>
                   </div>
-                  <span className="text-slate-400 text-[11px] font-mono">({currentSlide.reviewsCount || 48})</span>
+
+                  <span aria-hidden="true" className={`hidden sm:inline ${isLight ? 'text-slate-300' : 'text-white/20'}`}>|</span>
+
+                  <div className={`flex items-center gap-1 font-mono tabular-nums ${isLight ? 'text-slate-600' : 'text-slate-300'}`}>
+                    <Download className={`w-3.5 h-3.5 ${isLight ? 'text-slate-500' : 'text-slate-400'}`} />
+                    <span className={`font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>
+                      {currentSlide.downloadsCount || 240}+
+                    </span>
+                    <span>{language === 'bn' ? 'ডাউনলোড' : 'Downloads'}</span>
+                  </div>
+
+                  <span aria-hidden="true" className={`hidden sm:inline ${isLight ? 'text-slate-300' : 'text-white/20'}`}>|</span>
+
+                  <div className={`flex items-center gap-1 font-medium ${isLight ? 'text-emerald-700' : 'text-emerald-300'}`}>
+                    <ShieldCheck className={`w-3.5 h-3.5 shrink-0 ${isLight ? 'text-emerald-600' : 'text-emerald-400'}`} />
+                    <span>{language === 'bn' ? 'ক্লিন সোর্স কোড' : 'Full Source Code'}</span>
+                  </div>
                 </div>
 
-                <span className="text-white/20">|</span>
+                {/* Product Description */}
+                <p
+                  className={`text-sm sm:text-[15px] line-clamp-2 sm:line-clamp-3 leading-relaxed max-w-xl ${
+                    isLight ? 'text-slate-600' : 'text-slate-200/90'
+                  }`}
+                >
+                  {slideDesc}
+                </p>
 
-                {/* Downloads Count */}
-                <div className="flex items-center gap-1 font-mono text-[11px]">
-                  <Download className="w-3.5 h-3.5 text-slate-400" />
-                  <span className="font-bold text-white">{currentSlide.downloadsCount || 240}+</span>
-                  <span className="text-slate-400">{language === 'bn' ? 'ডাউনলোড' : 'Installs'}</span>
+                {/* Key Highlights */}
+                <div className={`flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs ${isLight ? 'text-slate-700' : 'text-slate-200'}`}>
+                  {slideFeatures.map((feat, idx) => (
+                    <span key={idx} className="inline-flex items-center gap-1.5">
+                      <Code2 className={`w-3.5 h-3.5 shrink-0 ${currentTheme.accentText}`} />
+                      <span className="truncate max-w-[200px]">{feat}</span>
+                    </span>
+                  ))}
                 </div>
 
-                <span className="text-white/20">|</span>
-
-                {/* Clean Code Assurance */}
-                <div className="flex items-center gap-1 font-mono text-[11px] text-emerald-300">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                  <span>{language === 'bn' ? '১০০% ক্লিন কোড' : '100% Virus-Free'}</span>
-                </div>
-              </div>
-
-              {/* Short Google Play Description */}
-              <p className="text-xs sm:text-sm text-slate-300 line-clamp-2 leading-relaxed font-sans max-w-3xl text-center sm:text-left">
-                {language === 'bn' ? currentSlide.descriptionBn || currentSlide.description : language === 'ar' ? currentSlide.descriptionAr || currentSlide.description : currentSlide.description}
-              </p>
-
-              {/* Feature Tags */}
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 pt-0.5">
-                {(currentSlide.features?.slice(0, 4) || ['Responsive Layout', 'Admin Control Panel', 'Payment Gateways']).map((feat, idx) => (
-                  <span 
-                    key={idx}
-                    className="text-[10.5px] px-2.5 py-0.5 rounded-md bg-white/10 text-slate-200 border border-white/5 backdrop-blur-sm flex items-center gap-1"
-                  >
-                    <Zap className="w-3 h-3 text-amber-400" />
-                    {feat}
-                  </span>
-                ))}
-              </div>
-
-              {/* Price, Offers & Action CTAs (Google Play Action Center) */}
-              <div className="pt-2.5 flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-3 sm:gap-4 w-full">
-                {/* Price Tag with discount - CENTERED ON MOBILE */}
-                <div className="w-full sm:w-auto flex justify-center sm:justify-start">
-                  <div className="inline-flex items-baseline justify-center gap-2.5 bg-black/50 backdrop-blur-md px-4 py-2 rounded-xl border border-white/15 text-center shadow-lg">
-                    <span className="text-2xl sm:text-2xl font-black font-mono text-white tracking-tight">
+                {/* Price & Single-Line Actions Row */}
+                <div className="pt-2 flex flex-col gap-3">
+                  {/* Price */}
+                  <div className="flex items-baseline gap-2.5 shrink-0">
+                    <span
+                      className={`text-2xl sm:text-[1.75rem] font-black font-mono tabular-nums tracking-tight ${
+                        isLight ? 'text-slate-900' : 'text-white'
+                      }`}
+                    >
                       {formatPrice(activePrice)}
                     </span>
                     {originalPrice > activePrice && (
                       <>
-                        <span className="text-xs font-mono text-slate-400 line-through">
+                        <span className={`text-xs sm:text-sm font-mono tabular-nums line-through ${isLight ? 'text-slate-400' : 'text-slate-400'}`}>
                           {formatPrice(originalPrice)}
                         </span>
-                        <span className="text-[10px] font-mono font-black text-emerald-400 bg-emerald-500/20 px-1.5 py-0.5 rounded">
-                          {discountPercent}% OFF
+                        <span className={`text-[11px] font-bold font-mono ${isLight ? 'text-emerald-700' : 'text-emerald-300'}`}>
+                          -{discountPercent}%
                         </span>
                       </>
                     )}
                   </div>
-                </div>
 
-                {/* Action Buttons - CENTERED ON MOBILE */}
-                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-3 w-full sm:w-auto">
-                  {/* Primary CTA: Quick Buy / Install Script (Google Play Button) */}
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      if (onQuickBuy) {
-                        onQuickBuy(currentSlide, e);
-                      } else {
-                        addToCart(currentSlide, e);
-                        if (setCartOpen) {
-                          setCartOpen(true);
+                  {/* Single-Line Action Buttons: Quick Buy · View · Live Demo · Wishlist */}
+                  <div className="flex flex-nowrap items-center gap-1.5 sm:gap-2 w-full">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (onQuickBuy) {
+                          onQuickBuy(currentSlide, e);
+                        } else {
+                          addToCart(currentSlide, e);
+                          if (setCartOpen) setCartOpen(true);
+                          if (triggerToast) {
+                            triggerToast(
+                              language === 'bn'
+                                ? `${currentSlide.nameBn || currentSlide.name} কার্টে যোগ হয়েছে!`
+                                : `${currentSlide.name} added! Redirecting to checkout...`
+                            );
+                          }
                         }
+                      }}
+                      className={`flex-1 min-w-0 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 shadow-lg transition-all duration-150 active:scale-95 cursor-pointer whitespace-nowrap ${currentTheme.btnBg}`}
+                    >
+                      <Zap className="w-3.5 h-3.5 fill-current shrink-0" />
+                      <span className="truncate">
+                        {language === 'bn'
+                          ? 'এখনই কিনুন'
+                          : language === 'ar'
+                          ? 'شراء سريع'
+                          : 'Quick Buy'}
+                      </span>
+                    </button>
+
+                    {onViewProduct && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onViewProduct(currentSlide);
+                        }}
+                        className={`px-2.5 sm:px-3 py-2 sm:py-2.5 rounded-xl border text-[11px] sm:text-xs font-semibold flex items-center justify-center gap-1 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 ${
+                          isLight
+                            ? 'text-slate-700 hover:text-slate-900 bg-white/80 hover:bg-white border-slate-300/80'
+                            : 'text-slate-200 hover:text-white bg-white/8 hover:bg-white/18 border-white/12'
+                        }`}
+                        title={language === 'bn' ? 'বিস্তারিত দেখুন' : 'View Details'}
+                        aria-label={language === 'bn' ? 'বিস্তারিত দেখুন' : 'View Details'}
+                      >
+                        <Eye className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                        <span className="hidden sm:inline">
+                          {language === 'bn' ? 'দেখুন' : language === 'ar' ? 'عرض' : 'View'}
+                        </span>
+                      </button>
+                    )}
+
+                    {currentSlide.demoUrl && (
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          window.open(currentSlide.demoUrl, '_blank', 'noopener,noreferrer');
+                        }}
+                        className={`px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-semibold border backdrop-blur-sm flex items-center justify-center gap-1 transition-all duration-150 active:scale-95 cursor-pointer whitespace-nowrap shrink-0 ${
+                          isLight
+                            ? 'text-slate-800 bg-white/80 hover:bg-white border-slate-300/80 shadow-xs'
+                            : 'text-white bg-white/10 hover:bg-white/20 border-white/15'
+                        }`}
+                      >
+                        <Play className={`w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 ${currentTheme.playIcon}`} />
+                        <span>
+                          {language === 'bn'
+                            ? 'লাইভ ডেমো'
+                            : language === 'ar'
+                            ? 'معاينة حية'
+                            : 'Live Demo'}
+                        </span>
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (!isWishlisted) {
+                          setRecentlyAddedId(currentSlide.id);
+                          setTimeout(() => {
+                            setRecentlyAddedId((prev) =>
+                              prev === currentSlide.id ? null : prev
+                            );
+                          }, 850);
+                        }
+                        toggleWishlist(currentSlide.id);
                         if (triggerToast) {
                           triggerToast(
-                            language === 'bn' 
-                              ? `⚡ ${currentSlide.nameBn || currentSlide.name} কার্টে যোগ হয়েছে! চেকআউটে নেওয়া হচ্ছে...` 
-                              : `⚡ ${currentSlide.name} added! Redirecting to checkout...`
+                            isWishlisted ? 'Removed from wishlist' : 'Added to wishlist'
                           );
                         }
-                      }
-                    }}
-                    className={`px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black flex items-center gap-2 shadow-lg transition-all duration-200 transform active:scale-95 cursor-pointer ${currentTheme.btnBg}`}
-                  >
-                    <Zap className="w-4 h-4 fill-current text-amber-300" />
-                    <span>{language === 'bn' ? 'কুইক বাই (ইনস্টল)' : language === 'ar' ? 'شراء سريع' : 'Quick Buy'}</span>
-                  </button>
-
-                  {/* Secondary CTA: Live Demo */}
-                  {currentSlide.demoUrl && (
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        window.open(currentSlide.demoUrl, '_blank');
                       }}
-                      className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-white/10 hover:bg-white/20 border border-white/15 backdrop-blur-md flex items-center gap-2 transition active:scale-95 cursor-pointer"
+                      className={`relative p-2 sm:p-2.5 rounded-xl border transition-all duration-150 cursor-pointer active:scale-95 shrink-0 ${
+                        isWishlisted
+                          ? isLight
+                            ? 'bg-rose-50 text-rose-600 border-rose-300'
+                            : 'bg-rose-500/20 text-rose-400 border-rose-500/40'
+                          : isLight
+                          ? 'bg-white/80 text-slate-600 hover:text-rose-600 border-slate-300/80 hover:bg-white'
+                          : 'bg-white/8 text-slate-200 hover:text-white border-white/12 hover:bg-white/18'
+                      }`}
+                      title={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
+                      aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
                     >
-                      <Play className="w-3.5 h-3.5 text-cyan-400 fill-cyan-400" />
-                      <span>{language === 'bn' ? 'লাইভ ডেমো' : language === 'ar' ? 'معاينة حية' : 'Live Demo'}</span>
-                    </button>
-                  )}
-
-                  {/* Tertiary: View Details */}
-                  {onViewProduct && (
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onViewProduct(currentSlide);
-                      }}
-                      className="p-2.5 rounded-xl text-slate-300 hover:text-white bg-white/5 hover:bg-white/15 border border-white/10 backdrop-blur-md transition cursor-pointer"
-                      title={language === 'bn' ? 'বিস্তারিত দেখুন' : 'View Details'}
-                    >
-                      <Eye className="w-4 h-4" />
-                    </button>
-                  )}
-
-                  {/* Wishlist Heart with subtle pulse feedback */}
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      if (!isWishlisted) {
-                        setRecentlyAddedId(currentSlide.id);
-                        setTimeout(() => {
-                          setRecentlyAddedId((prev) => (prev === currentSlide.id ? null : prev));
-                        }, 850);
-                      }
-                      toggleWishlist(currentSlide.id);
-                      if (triggerToast) {
-                        triggerToast(isWishlisted ? 'Removed from wishlist' : 'Added to wishlist ❤️');
-                      }
-                    }}
-                    className={`relative p-2.5 rounded-xl border backdrop-blur-md transition-all duration-150 cursor-pointer active:scale-95 ${
-                      isWishlisted 
-                        ? 'bg-rose-500/20 text-rose-400 border-rose-500/40' 
-                        : 'bg-white/5 text-slate-300 hover:text-white border-white/10 hover:bg-white/15'
-                    }`}
-                    title={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-                    aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-                  >
-                    {/* Subtle Expanding Ripple Ring on Addition */}
-                    {recentlyAddedId === currentSlide.id && (
-                      <span 
-                        aria-hidden="true" 
-                        className="absolute inset-0 rounded-xl bg-rose-500/35 animate-heart-ring pointer-events-none" 
-                      />
-                    )}
-                    <Heart 
-                      className={`w-4 h-4 transition-colors duration-200 ${
-                        recentlyAddedId === currentSlide.id
-                          ? 'fill-rose-500 text-rose-500 animate-heart-pulse drop-shadow-[0_0_6px_rgba(244,63,94,0.7)]'
-                          : isWishlisted 
-                            ? 'fill-rose-500 text-rose-500' 
+                      {recentlyAddedId === currentSlide.id && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute inset-0 rounded-xl bg-rose-500/35 animate-heart-ring pointer-events-none"
+                        />
+                      )}
+                      <Heart
+                        className={`w-3.5 h-3.5 sm:w-4 sm:h-4 transition-colors duration-200 ${
+                          recentlyAddedId === currentSlide.id
+                            ? 'fill-rose-500 text-rose-500 animate-heart-pulse'
+                            : isWishlisted
+                            ? 'fill-rose-500 text-rose-500'
                             : ''
-                      }`} 
-                    />
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-
-          {/* ---------------- NAVIGATION CONTROLS (Google Play Store Style) ---------------- */}
-          {/* Previous Button */}
-          <button
-            type="button"
-            onClick={handlePrev}
-            aria-label="Previous Slide"
-            className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/40 hover:bg-black/70 text-white border border-white/15 backdrop-blur-md flex items-center justify-center transition-all duration-200 active:scale-90 cursor-pointer z-20 shadow-lg"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-
-          {/* Next Button */}
-          <button
-            type="button"
-            onClick={handleNext}
-            aria-label="Next Slide"
-            className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/40 hover:bg-black/70 text-white border border-white/15 backdrop-blur-md flex items-center justify-center transition-all duration-200 active:scale-90 cursor-pointer z-20 shadow-lg"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
-
-          {/* ---------------- GOOGLE PLAY STYLE PROGRESS BARS & INDICATORS ---------------- */}
-          <div className="mt-6 sm:mt-8 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 z-10">
-            {/* Slide Pagination Progress Bars */}
-            <div className="flex items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
-              {slides.map((slide, idx) => {
-                const isActive = idx === currentIndex;
-                return (
-                  <button
-                    key={slide.id + idx}
-                    type="button"
-                    onClick={() => {
-                      setDirection(idx > currentIndex ? 1 : -1);
-                      setCurrentIndex(idx);
-                    }}
-                    className={`relative h-2 rounded-full overflow-hidden transition-all duration-300 cursor-pointer ${
-                      isActive ? 'w-12 sm:w-16 bg-white/20' : 'w-4 sm:w-6 bg-white/10 hover:bg-white/25'
-                    }`}
-                    title={slide.name}
-                  >
-                    {isActive && (
-                      <motion.div
-                        initial={{ width: '0%' }}
-                        animate={{ width: isPaused ? '100%' : '100%' }}
-                        transition={{ 
-                          duration: isPaused ? 0 : SLIDE_DURATION / 1000, 
-                          ease: 'linear',
-                          repeat: 0
-                        }}
-                        className={`h-full ${currentTheme.accentBg} rounded-full`}
+                        }`}
                       />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
 
-            {/* Quick Slide Index & Autoplay status */}
-            <div className="flex items-center gap-3 text-xs font-mono text-slate-300">
-              <span className="font-bold text-white">0{currentIndex + 1}</span>
-              <span className="text-slate-500">/</span>
-              <span className="text-slate-400">0{slides.length}</span>
-              <span className="text-[10px] text-slate-400 bg-white/10 px-2 py-0.5 rounded-full border border-white/5">
-                {isPaused ? '⏸ Paused' : '▶ Auto-Playing'}
-              </span>
+            {/* Bottom Progress Indicators */}
+            <div
+              className={`mt-6 pt-4 border-t flex items-center justify-between gap-4 ${
+                isLight ? 'border-slate-900/10' : 'border-white/10'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                {slides.map((slide, idx) => {
+                  const isActive = idx === currentIndex;
+                  return (
+                    <button
+                      key={`bar-${slide.id}-${idx}`}
+                      type="button"
+                      onClick={() => {
+                        setDirection(idx > currentIndex ? 1 : -1);
+                        setCurrentIndex(idx);
+                      }}
+                      className={`relative h-1.5 rounded-full overflow-hidden transition-all duration-300 cursor-pointer ${
+                        isActive
+                          ? isLight
+                            ? 'w-11 sm:w-14 bg-slate-900/12'
+                            : 'w-11 sm:w-14 bg-white/25'
+                          : isLight
+                          ? 'w-4 sm:w-5 bg-slate-900/10 hover:bg-slate-900/20'
+                          : 'w-4 sm:w-5 bg-white/15 hover:bg-white/30'
+                      }`}
+                      title={slide.name}
+                      aria-label={`Slide ${idx + 1}: ${slide.name}`}
+                    >
+                      {isActive && (
+                        <motion.div
+                          key={`prog-${currentIndex}-${isPaused}`}
+                          initial={{ scaleX: 0 }}
+                          animate={{ scaleX: 1 }}
+                          transition={{
+                            duration: isPaused ? 0 : SLIDE_DURATION / 1000,
+                            ease: 'linear'
+                          }}
+                          style={{ transformOrigin: isRtl ? 'right' : 'left' }}
+                          className={`h-full w-full ${currentTheme.accentBg} rounded-full`}
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className={`flex items-center gap-2 text-xs font-mono tabular-nums ${isLight ? 'text-slate-500' : 'text-slate-300'}`}>
+                <span className={`font-bold ${isLight ? 'text-slate-900' : 'text-white'}`}>0{currentIndex + 1}</span>
+                <span className={isLight ? 'text-slate-300' : 'text-white/30'}>/</span>
+                <span className={isLight ? 'text-slate-500' : 'text-slate-400'}>0{slides.length}</span>
+              </div>
             </div>
+          </div>
+
+          {/* RIGHT SIDE: Full Product Image Showcase */}
+          <div
+            className={`order-1 lg:order-2 lg:col-span-6 xl:col-span-6 relative min-h-[240px] sm:min-h-[300px] lg:min-h-full overflow-hidden ${
+              isLight ? 'bg-slate-100' : 'bg-slate-900/60'
+            }`}
+          >
+            <AnimatePresence initial={false} custom={direction} mode="wait">
+              <motion.div
+                key={`img-${currentSlide.id}-${currentIndex}`}
+                custom={direction}
+                variants={imageVariants}
+                initial="enter"
+                animate="center"
+                exit="exit"
+                className="relative w-full h-full min-h-[240px] sm:min-h-[300px] lg:min-h-[440px]"
+              >
+                {!imageFailed ? (
+                  <img
+                    src={currentSlide.image}
+                    alt={slideTitle}
+                    referrerPolicy="no-referrer"
+                    onError={() =>
+                      setFailedImages(prev => ({ ...prev, [currentSlide.id]: true }))
+                    }
+                    className="w-full h-full object-cover object-center absolute inset-0"
+                  />
+                ) : (
+                  <div
+                    className={`absolute inset-0 flex flex-col items-center justify-center gap-3 p-8 text-center ${
+                      isLight
+                        ? 'bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200 text-slate-600'
+                        : 'bg-gradient-to-br from-slate-800 via-slate-900 to-slate-950 text-slate-300'
+                    }`}
+                  >
+                    <Layers className="w-12 h-12 opacity-60" />
+                    <span className="text-sm font-semibold max-w-xs">{slideTitle}</span>
+                  </div>
+                )}
+
+                {/* Measured seamless edge blend into left details column */}
+                <div
+                  className={`pointer-events-none absolute inset-0 bg-gradient-to-t ${
+                    isLight
+                      ? 'from-white/30 via-transparent to-transparent'
+                      : 'from-black/45 via-transparent to-black/15'
+                  } ${isRtl ? 'lg:bg-gradient-to-l' : 'lg:bg-gradient-to-r'} ${currentTheme.leftFade} lg:to-transparent`}
+                />
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Prev / Next Navigation Controls */}
+            <button
+              type="button"
+              onClick={isRtl ? handleNext : handlePrev}
+              aria-label="Previous Slide"
+              className={`absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border backdrop-blur-md flex items-center justify-center transition-all duration-150 active:scale-90 cursor-pointer z-20 shadow-lg ${
+                isLight
+                  ? 'bg-white/80 hover:bg-white text-slate-800 border-slate-200/80'
+                  : 'bg-black/45 hover:bg-black/75 text-white border-white/15'
+              }`}
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={isRtl ? handlePrev : handleNext}
+              aria-label="Next Slide"
+              className={`absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full border backdrop-blur-md flex items-center justify-center transition-all duration-150 active:scale-90 cursor-pointer z-20 shadow-lg ${
+                isLight
+                  ? 'bg-white/80 hover:bg-white text-slate-800 border-slate-200/80'
+                  : 'bg-black/45 hover:bg-black/75 text-white border-white/15'
+              }`}
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
           </div>
         </div>
 
-        {/* ---------------- GOOGLE PLAY WEB-STYLE MINI QUICK-SELECT CARDS (Bottom Strip) ---------------- */}
-        <div className="hidden md:grid grid-cols-6 border-t border-white/10 bg-black/40 backdrop-blur-md">
+        {/* Desktop Mini Quick-Select Strip */}
+        <div
+          className={`hidden md:grid md:grid-cols-3 lg:grid-cols-6 border-t backdrop-blur-md transition-colors duration-300 ${
+            isLight
+              ? 'border-slate-900/10 bg-white/75'
+              : 'border-white/10 bg-black/35'
+          }`}
+        >
           {slides.map((slide, idx) => {
             const isActive = idx === currentIndex;
             return (
@@ -595,35 +781,42 @@ export default function StoreHeroSlider({
                   setDirection(idx > currentIndex ? 1 : -1);
                   setCurrentIndex(idx);
                 }}
-                className={`p-3 text-left transition-all duration-200 flex items-center gap-2.5 border-r border-white/5 relative group cursor-pointer ${
-                  isActive 
-                    ? 'bg-white/10 text-white' 
-                    : 'text-slate-400 hover:text-white hover:bg-white/5'
+                className={`p-3 text-start transition-colors duration-150 flex items-center gap-2.5 border-e relative cursor-pointer ${
+                  isLight
+                    ? isActive
+                      ? 'bg-white text-slate-900 border-slate-200/70'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/65 border-slate-200/60'
+                    : isActive
+                    ? 'bg-white/10 text-white border-white/5'
+                    : 'text-slate-400 hover:text-white hover:bg-white/5 border-white/5'
                 }`}
               >
-                {/* Active Top Highlight Bar */}
                 {isActive && (
-                  <motion.div 
+                  <motion.div
                     layoutId="activeSlideIndicator"
-                    className={`absolute top-0 inset-x-0 h-0.5 ${currentTheme.accentBg}`} 
+                    className={`absolute top-0 inset-x-0 h-0.5 ${currentTheme.accentBg}`}
                   />
                 )}
-                
-                {/* Mini App Icon */}
-                <img 
-                  src={slide.image} 
-                  alt={slide.name} 
-                  className={`w-7 h-7 rounded-lg object-cover border shrink-0 transition-transform ${
-                    isActive ? 'border-white/40 scale-105' : 'border-white/10'
+                <img
+                  src={slide.image}
+                  alt={slide.name}
+                  referrerPolicy="no-referrer"
+                  className={`w-8 h-8 rounded-lg object-cover border shrink-0 ${
+                    isLight
+                      ? isActive
+                        ? 'border-slate-300 shadow-xs'
+                        : 'border-slate-200'
+                      : isActive
+                      ? 'border-white/40'
+                      : 'border-white/10'
                   }`}
                 />
-
-                <div className="overflow-hidden">
+                <div className="min-w-0">
                   <p className="text-[11px] font-bold truncate leading-tight">
                     {language === 'bn' ? slide.nameBn || slide.name : slide.name}
                   </p>
-                  <p className="text-[9.5px] font-mono text-slate-400 truncate">
-                    {formatPrice(slide.price)}
+                  <p className={`text-[10px] font-mono tabular-nums truncate ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
+                    {formatPrice(slide.discountPrice || slide.price)}
                   </p>
                 </div>
               </button>

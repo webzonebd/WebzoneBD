@@ -994,7 +994,7 @@ export default function DomainPage({
                       </button>
                     ) : (
                       <a
-                        href={`https://wa.me/966570511931?text=Hello+WebzoneBD+I+would+like+to+inquire+about+the+domain+whois+of+${instantSearchResult.name}`}
+                        href={`https://wa.me/8801864000005?text=Hello+WebzoneBD+I+would+like+to+inquire+about+the+domain+whois+of+${instantSearchResult.name}`}
                         target="_blank"
                         rel="noreferrer"
                         className="px-5 py-3 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white font-bold text-xs rounded-xl transition flex items-center gap-1.5"
